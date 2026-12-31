@@ -68,6 +68,17 @@ or run anything. Anyone with the password can read every bundled skill.
 Edit skills in their own repositories, then `node scripts/sync.mjs --from <folder with the checkouts>` and `npm test`.
 `node scripts/exam.mjs` says how often the right skill is found; `match/` holds how people ask.
 
+### Automatic sync
+
+`.github/workflows/sync.yml` runs every day (and from the Actions tab). When a source's `main` has moved, it syncs, checks
+for keys, runs the tests and opens a pull request. Merging it also updates the Render server. It needs, once:
+
+1. A fine-grained token with **read-only Contents** access to the eight repositories in `sources.lock.json`, saved as the
+   Actions secret `SYNC_TOKEN`.
+2. Settings, Actions, General: **Allow GitHub Actions to create and approve pull requests**.
+
+This repository is public, so a pull request shows the new content to everyone, merged or not.
+
 ## How sure the matching is
 
 Measured with the exam: game requests 561 of 652; requests written by someone who never saw the phrasings, 75 of 99.

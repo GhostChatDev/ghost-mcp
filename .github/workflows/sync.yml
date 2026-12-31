@@ -1,0 +1,53 @@
+name: Sync sources
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: ffmpeg
+        run: command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+      - run: npm ci
+      - name: Sync from the latest main of every source
+        env:
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          if [ -z "$SYNC_TOKEN" ]; then echo "::error::Add the secret SYNC_TOKEN (see README, Automatic sync)."; exit 1; fi
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="url.https://x-access-token:${SYNC_TOKEN}@github.com/.insteadOf"
+          export GIT_CONFIG_VALUE_0="https://github.com/"
+          node scripts/update.mjs
+      - name: Test, then open a pull request when something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Nothing changed."; exit 0; fi
+          if npm test > test.log 2>&1; then result="Tests passed."; else result="TESTS FAILED. Read the run's log before merging."; fi
+          tail -n 40 test.log; rm test.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B auto/sync
+          git add -A sources.lock.json bundle
+          git commit -qm "Sync from the sources"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" auto/sync
+          body="Made by the daily sync. ${result} Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if [ "$(gh pr list --head auto/sync --state open --json number --jq length)" = "0" ]; then
+            gh pr create --base main --head auto/sync --title "Sync from the sources" --body "$body"
+          else
+            gh pr edit auto/sync --body "$body"
+          fi
+          case "$result" in TESTS*) echo "::error::$result"; exit 1 ;; esac

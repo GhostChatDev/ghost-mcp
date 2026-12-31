@@ -37,12 +37,13 @@ test("stdio with the older 1.x SDK client, and every skill file over resources",
   } finally { await c.close(); }
 });
 
-test("the skills extension lists all 268 skills with true digests", async () => {
+test("the skills extension lists every skill with true digests", async () => {
   const { skillCatalog, warnings } = await import("../src/server.mjs");
   const cat = await skillCatalog();
-  assert.equal(cat.entries.length, 268);
-  assert.deepEqual(warnings, []);
   const { catalog } = await import("../src/core/catalog.mjs");
+  assert.equal(cat.entries.length, catalog().skills.size);
+  assert.ok(cat.entries.length >= 268);
+  assert.deepEqual(warnings, []);
   const fs = await import("node:fs");
   const skill = cat.entries.find((e) => e.uri?.includes("/cv-and-letters/"));
   assert.ok(skill, "cv-and-letters is listed");
