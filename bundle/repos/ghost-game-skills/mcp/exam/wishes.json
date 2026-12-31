@@ -1,0 +1,980 @@
+{
+"ai-behavior-trees-utility-ai": [
+"my bad guys keep chasing me even when they cant see me",
+"enemy AI flip-flops between attack and flee every frame, fix it",
+"the bad guy keeps chaseing me even after i hide behind a wall, its so anoying",
+"Enemy AI keeps chasing after losing line of sight, and its state keeps switching between two actions."
+],
+"animation-and-game-feel": [
+"when i hit things it feels weak, make it punchy",
+"add squash and stretch, hitstop and screenshake to my attacks",
+"my guy's jump is stif and my hits look weak, no shake or freeze",
+"Jumps and landings look robotic; add easing, squash and freeze frames on hits."
+],
+"animejs-motion": [
+"I want my title words to fly in one after another",
+"anime.js staggered intro with SVG line drawing for my title screen",
+"my title screen just pops in, i want letters to slide in one by one",
+"Anime.js title screen: letters should cascade in and an SVG logo should draw itself."
+],
+"arcade-hero-from-clay": [
+"make me a really cool swordsman like in old arcade games",
+"detailed 90s fighting game style pixel hero with waving coat, several poses",
+"my fighter guy looks super flat, how do i make him look detialed and cool like old games",
+"Need my fighter's bitmap art to look richer: layered armor, shading and face detail, consistent pixels."
+],
+"art-styles": [
+"everything in my game looks mismatched, i want one cozy look",
+"Make a consistent low poly toon style purely in code",
+"my gmae looks messy, some stuff is 3d some is 2d, make it match",
+"Levels clash visually; need one cohesive look across all assets and scenes."
+],
+"art-styles-atlas": [
+"I want my game to look like nothing anybody has seen",
+"Need a distinct art style for my game, drawn entirely in code",
+"my game looks kinda boring, what look shoud it have? i want smth nobody has",
+"Need a visual direction for my platformer; want something distinct, not generic pixel look, blending two references."
+],
+"asset-pipeline-and-licensing": [
+"my pictures look huge in the game, and am i allowed them",
+"import these fonts and audio at correct size and log each licence",
+"my pics are huge and the game lags, how do i shrink them and track who made them",
+"Imported art is wrong scale in my scene and I need license tracking per file."
+],
+"attack-animation": [
+"my charater's sword swing looks weak and slow, make it hit hard",
+"need frame timing for a three-hit melee combo with smears and hitstop",
+"my sword swing feals weak n floaty, the hits have no oomph, how do i fix",
+"My melee swings feel sluggish; need better timing, a pause on contact, and heavier strikes."
+],
+"audio-design": [
+"the music is so loud you cant hear people talking in my game",
+"duck music under dialogue and stop footsteps sounding repetitive, mix is clipping",
+"the music is way too loud over the talking and the footstpes sound the same every time",
+"Music pumps when enemies attack, footsteps repeat exactly, mix distorts on explosions. Need a mixer plan."
+],
+"bake-sprites-from-code": [
+"my game charater has a weird dark outline and keeps jumping around",
+"render my Godot 3D model into a sprite sheet without halos",
+"my 3d guy in godot looks blury when i turn him into flat pictures for the game",
+"Godot 4 scene renders look jagged once exported as frames; want soft edges and browser preview."
+],
+"bevy-ecs": [
+"my Bevy game crashes saying something about B0001, help",
+"Bevy query conflict panic between two systems, how do I fix it",
+"rsut game keeps crashng with a conflict thing when two parts grab the same stuff",
+"Bevy build panics on overlapping data access; two functions grab the same thing mutably."
+],
+"blender-materials-and-light": [
+"my blender models look like grey plastic, make them cartoony",
+"Blender script for 3-tone cel shading with outline, same lighting everywhere",
+"my dudes look grey n like plasitc, can i make em look like a cartoon or paintin",
+"Blender renders look flat and mismatched; need one fixed lamp setup for all models, Cycles, scripted."
+],
+"blender-model-check": [
+"my downloaded character is huge and floating in my game, whats wrong",
+"check this .glb for holes, flipped faces and scale before import",
+"my sword in the game is flickring and some parts look insde out",
+"Exported .glb from Blender has flipped normals and floating parts; need to find them before import."
+],
+"blender-python-models": [
+"make me a treasure chest for my game, i cant use blender",
+"Blender python script for a low poly sword, export glb, pivot at grip",
+"my 3d chset thing is laggy, way too many pieces, can i build it with a script",
+"Need a Blender Python script for a low-poly crate with clean origins, names, poly cap, glb export."
+],
+"blender-rendering": [
+"how do i get a nice picture or video out of Blender",
+"batch render multiple cameras in Blender Cycles with GPU and denoising",
+"my 3d pics come out super grainy and take forevr to make",
+"Blender: grainy stills and slow frames; want better GPU and noise cleanup settings."
+],
+"blender-rig-and-moves": [
+"my blender character just stands there, make him walk and swing a sword",
+"rig my model by script, idle walk attack glb for Godot",
+"my guy's feet r sliding when he walks, sword swing wont loop right",
+"Godot 4 imported .glb: feet skate during walk, attack clip won't loop or resolve by name."
+],
+"blender-to-pixel-sprites": [
+"turn my 3D charcter into little pixel pictures that walk",
+"Render my .glb run animation into a pixel art sprite sheet",
+"i modled my knight in blender, how do i make him a tiny blocky run anim",
+"Need my Blender rig's walk and run actions as flat few-colour frames plus metadata."
+],
+"boss-fight-design": [
+"the big bad guy at the end is so borring, help",
+"design a boss with phases and readable attacks, mine feels unfair",
+"the big bad at the end is so dul, just stands there and takes hits",
+"Big final enemy feels dull and too cheap; needs phases and readable telegraphs."
+],
+"camera-systems": [
+"the screen shakes weird and jumps around when my guy walks",
+"Camera2D follow with deadzone and look-ahead, stop the jitter",
+"my scren view is all twitchy when my guy runs and the walls cut in",
+"Side-scroller view twitches while running; tight walls cut into the frame."
+],
+"card-game": [
+"i want to make a game where you collect cards and battle monsters",
+"data-driven card effects and seeded deck shuffling for a Balatro-like",
+"my card game keeps dealing the same cards twice in a row, its so brokn",
+"Deck game: some cards duplicate, and draws come in clumps. Need a fix."
+],
+"character-design-for-games": [
+"my hero looks boring and disapears into the background, help",
+"Design an enemy that still reads clearly at 48 pixels tall",
+"my hero blnds into the backgorund when i play, looks so borring. how do i fix him",
+"Hero gets lost against the terrain at small size, need shape and color fixes."
+],
+"cloth-hair-follow-through": [
+"my characters ponytail looks stuck on, can it swing when running",
+"Godot cape physics that trails nicely without clipping through the body",
+"my charcter's hair and cape stick like glue, they dont swng when she runs",
+"Ponytail and cape look glued on; need trailing overlapped motion plus a sprite-sheet bake option."
+],
+"combat-design": [
+"fighting in my game is just pressing one button over and over",
+"My heavy attack beats everything, how do I balance parry and dodge?",
+"my fights are just spamimng the same hit, bad guys are bags of hp",
+"Melee and gun combos feel samey; need parry, dodge and stagger so enemies force different answers."
+],
+"create-game-assets": [
+"I need pictures for my game that all look matching",
+"My AI-generated sprites have fake transparent checkerboards and mismatched styles",
+"i made my game pics with ai and the edges look weird and see-thru",
+"AI-generated character art has fake backgrounds; need a style guide, sizes and a licence log."
+],
+"defold-core": [
+"in Defold nothing happens when i click the screen",
+"Defold collection proxy never loads and on_input never fires",
+"my button doesnt reat when i click or tap, the game just ignores me",
+"Defold 1.14: clicks ignored in my script, and the second collection stays blank."
+],
+"dialogue-and-narrative": [
+"I want people in my game to talk and let me answer",
+"Branching conversations and quest text loaded from files, not hardcoded",
+"the people in my town only say one line, i want chocies where they reply back",
+"Need NPC talk with choice trees, loaded from external files, not hardcoded in the loop."
+],
+"dialogue-systems": [
+"i want people in my game to talk and give me choices",
+"Add branching conversations with Ink, including conditions and variables",
+"my npc talks in a loop and the choises lead nowhere, its so messy",
+"Choice branches in my Ink script loop forever; some paths just stop, no exit."
+],
+"dream-loop": [
+"make my game look exactly as beautiful as a concept picture",
+"dream loop this: render a target image, iterate until screenshots match",
+"i want my game to look super realistc like the pictures i make first",
+"Build my game to match a generated concept image, then check live screenshots against it."
+],
+"ebitengine-game": [
+"my Ebitengine game looks blurry and sometimes ignores my key presses",
+"Make a 2D Go game with Ebitengine and export to WASM",
+"my go game keeps ignoring my key taps and looks blurry",
+"Go Ebitengine v2 game: keys sometimes missed, scaling blurry, need WASM build."
+],
+"enemy-ai-and-behavior-trees": [
+"the bad guys just walk at me, make them act smarter",
+"my enemy if-statements are a mess, should I use a state machine?",
+"my goblins just stand there or walk into walls, their brain is dumb",
+"Enemy logic is a tangle of ifs; want something readable and testable for NPC decisions."
+],
+"engine-selection": [
+"I want to make a game, which program should I use?",
+"look at my repo and pick one engine, or tell me if plain code's enough",
+"should i use unity or godtot for my game, i dont know which is better",
+"Starting a new project; weighing Godot against Unity for a 2D mobile puzzle game."
+],
+"feel-playtest": [
+"play my game and tell me honestly if its actually done yet",
+"judge my jump and combat, pick the single worst thing to fix",
+"my games fight feels mushy, idk if its gud, can u tell me",
+"Is the fight prototype done? Need a blunt verdict: rate it, name weakest part."
+],
+"feel-tricks": [
+"jumping in my game feels unfair when i fall off edges",
+"Godot 4: add jump buffering and a little hit stop, my platformer feels stiff",
+"i walk off a ledge and still cant jump, so unfiar, any quick fix",
+"Godot 4 platformer: jumps are stiff, ledges are unfair, need one small fix."
+],
+"film-look-improve": [
+"my game looks kind of cheap and i dont know why",
+"record a minute of gameplay, score it, fix the weakest part",
+"my game looks meh and i cant tell why, its so anoying",
+"Build 47 feels flat. Compare old vs new, then fix the weakest part."
+],
+"fps-shooter": [
+"the guns in my shooting game feel weak and wimpy",
+"Hitscan or projectiles for my Doom-like, and how should recoil work?",
+"my gun is kinda usless, shots dont hit even when i aim right",
+"Our gunplay kill speed feels off; want damage drop-off and spray patterns tuned."
+],
+"free-game-assets": [
+"where can I get free sounds and pictures for my game",
+"find me CC0 low poly models and an HDRI, note the licences",
+"where can i get free stuff like models and sounds for my game witout getting sued",
+"Need CC0 or permissive textures, models and music for a temp build, licences logged."
+],
+"game-ai": [
+"my bad guys see me through walls and get stuck",
+"Need enemy patrol, chase and A* pathfinding that doesn't snag corners",
+"my zombies walk thru walls and cant find me, how do i make them chase me",
+"Enemies snag on corners and see through walls; need smarter chasing and route finding."
+],
+"game-asset-pack": [
+"I drew some little pictures and want to sell them on itch",
+"Package my tileset with licence and preview into an itch.io zip",
+"how do i bundel my game pics neatly so ppl can use them free on itch",
+"Packaging my tileset and icons for itch sale: need folder layout, licence text, and a zip script."
+],
+"game-docs": [
+"help me write down my whole game idea on one page",
+"Draft a one-page GDD and keep it updated after playtests",
+"my notes for my game are a mesy mess and i forgot what my own mechanics do",
+"Need a single-page game brief listing features, kept accurate after playtests and commits."
+],
+"game-feel": [
+"hitting enemies feels like nothing happens, make it feel punchy",
+"add screen shake, hit pause and knockback to my attack",
+"when i hit stuff in my game it looks dead, like nothing happens, make it punchier",
+"My working combat lacks impact; want screen shake, brief freeze on hits, squash and knockback."
+],
+"game-genres": [
+"i want to make a match 3 game, where do i start",
+"plan a first playable deckbuilder: core loop, mechanics and engine",
+"i wanna meke a runner game but idk what the core gamplay should be",
+"Scoping a first build of a match-3: need the core loop, three mechanics and a checklist."
+],
+"game-ideas": [
+"what game shoud i make? surprise me with something different",
+"Need a fresh game idea I can prototype in an hour",
+"i hav no clu what to mak for my game, everything feels copied",
+"Need fresh premise for a two-minute mobile loop, current concepts all feel derivative."
+],
+"game-jam": [
+"i have two days for a game contest and im behind",
+"Ludum Dare 48 hours, help me scope and decide what to cut",
+"the contst ends sundya and my game is half done, what do i cut",
+"Sixteen hours left on the deadline; my build is unplayable, what do I drop?"
+],
+"game-loop": [
+"surprise me and make a fun little game",
+"keep playtesting and polishing my existing game on your own",
+"can u build my whole game from a tiny idea and keep impruving it",
+"Need an agent to ship a playable game from a short brief, then polish it through playtests."
+],
+"game-loop-contract": [
+"my web game needs a start menu, pause and play again button",
+"add standard title, pause, game over screens and window.game to my browser game",
+"my browser game buttns keep changing names and testers get lost, so annoying",
+"Browser game needs fixed screens, button labels, global state, pause, restart, save so tests pass."
+],
+"game-planning-and-scope": [
+"i have a huge game idea and no clue where to start",
+"cut my game idea down to one buildable loop with done criteria",
+"my game idea is huge and i dont know wher to start, too many things",
+"Idea is too big; need a first playable plan: what to cut, what done means."
+],
+"game-sound-by-code": [
+"my game is totaly silent, can you make some sounds for it",
+"generate sword hit, coin and footstep wavs with plain Python",
+"my game has zreo noise, i want sword and coin sounds but i got no money lol",
+"Need generated hit, swing, step, coin and click sounds, plus a loop, no licences."
+],
+"game-ui-ux": [
+"help me plan my game's menus and health bar so they're clear",
+"design a HUD and nested pause menu that works with controller and any screen",
+"my health bar is hard to see and i cant use the menus with a controler",
+"HUD scales badly across screens; submenus unreachable by controller; health bars unreadable at a glance."
+],
+"game-visuals": [
+"can you make my game feel rainy with shiny wet streets",
+"add floating dust sparkles and moody lighting that runs on phones",
+"can u make my level feel rainy and sad, like the streets should look wet and shinny",
+"Need rain mood, wet street reflections and bounce light for night level; what's cheap on mobile?"
+],
+"godot-2d-light-and-mood": [
+"my game in Godot looks flat, make it feel like evening",
+"Godot 4 2D lamps with shadows and reflective water, runs slow",
+"my night level looks dead and kinda fake, i want it cozy",
+"Godot 4 2D level feels flat; need lamps that cast shadows, evening tones and mist for phones."
+],
+"godot-2d-movement": [
+"in Godot my guy keeps dropping through the ground, fix it",
+"Godot 4 CharacterBody2D is_on_floor() always returns false, why?",
+"my litle guy wont walk and falls right thru the ground lol",
+"Godot 4: player sits still, falls through floor, slopes ignored, jump lands wrong."
+],
+"godot-3d-essentials": [
+"my 3D game in Godot is all black, help",
+"Godot 4 3D scene renders washed out and my mesh is invisible",
+"my 3d level is all black and my hero is gone",
+"Godot 4 3D scene looks faded, sky and lights off; child node tilts the wrong way."
+],
+"godot-3d-models-in-game": [
+"the character i downloaded is huge and white in Godot",
+"Import a Blender glb into Godot 4 with collision and animations",
+"my 3d guy in godto is huge and wite and just floats above the ground",
+"Godot glTF import: model floats, shows white, and won't play its animations."
+],
+"godot-animation": [
+"my Godot guy wont move his legs when he walks",
+"Godot AnimationTree travel() does nothing, state never changes",
+"my guys walk move in godot doesnt show up, nothing happens when i press run",
+"Godot 4 state machine ignores switch requests, and the fade snaps back early."
+],
+"godot-audio": [
+"volume slider in my Godot game does nothing",
+"Godot 4 AudioStreamPlayer cuts off sfx and music won't loop",
+"the music in my game wont stop when i die and the volme thing does nothing",
+"Godot 4: sound effects ignore my master bus and the volume knob does nothing."
+],
+"godot-csharp": [
+"my Godot game in C# wont build, what is wrong",
+"Porting a GDScript player to C# in Godot 4, signals broke",
+"my platformer in godot wont compile since i switched the scrpts to c#, says errors",
+"Godot 4 .NET project exports to web fail after I ported GDScript to C#."
+],
+"godot-export": [
+"how do i turn my Godot game into something friends can play",
+"Godot web export shows a blank page and SharedArrayBuffer errors",
+"godot wont let me build my game for web, it says something about a missing thing",
+"Godot 4 browser version loads empty and console shows a cross-origin isolation complaint; what headers?"
+],
+"godot-gdscript": [
+"my Godot game shows red errors after i upgraded it",
+"Godot 4 \"Cannot infer the type\" error in my .gd script",
+"my script has a red error on line 12 and the game wont start, wat is wrong",
+"Godot 4 typed variable won't parse and my node reference is null after porting from 3.x."
+],
+"godot-gdscript-headless-testing": [
+"my Godot game checks say passed online even when it's broken",
+"run Godot 4 tests headless in GitHub Actions, fail on script errors",
+"my game check says it passed but theres red errors in the log lol why",
+"Godot 4 suite passes despite error logs; GitHub Actions job goes green wrongly."
+],
+"godot-multiplayer": [
+"i want my friend to join my Godot game over wifi",
+"Godot 4 RPC gets rejected and spawned players don't appear on client",
+"my freind joins but cant see my guy, his screen is empty, what do",
+"Godot: remote players missing on clients, remote calls rejected, state not syncing on LAN."
+],
+"godot-nodes-scenes": [
+"i moved some files in Godot and now everything is broke",
+"Godot 4 'previously freed instance' error when spawning lots of bullets",
+"every time i shoot the bullets crahs the game and it says somthing got deleted",
+"Godot 4: spawned bullets crash after their parent got deleted; how to clean up?"
+],
+"godot-physics": [
+"in Godot my guy walks straight through the walls",
+"Godot 4 Area2D body_entered never fires, is my collision mask wrong?",
+"my ball goes thru walls and the coin trigger never works",
+"Godot 4 bodies clip each other, area signal silent, raycast hits its own shooter."
+],
+"godot-resources": [
+"in Godot i change one monster and all of them change",
+"Set up item stats as custom Resources in Godot 4",
+"if i chnage one enemy stat in godot all the enemies change too, why",
+"Godot: editing one enemy config changes all enemies, suspect shared data object."
+],
+"godot-shaders": [
+"in Godot my glow effect looks all faded and weird",
+"Godot 4 .gdshader throws SHADER ERROR after porting from 3.x",
+"my glow looks fadid and weird, and the stuff behind draws on top of my guy",
+"Godot 4 shader: glow looks dull and particles draw in the wrong order."
+],
+"godot-signals-groups": [
+"in Godot my button does the thing twice every click",
+"Godot 4: tell all enemies the alarm rang without node references",
+"in godot my enemy dies twice and coinz go up 2x, wy??",
+"Godot 4: pickup handler runs twice; global messenger node, am I connecting it twice somewhere?"
+],
+"godot-sprites-from-sheet": [
+"my guy jumps around when he walks in Godot, help",
+"Godot 4: animate hero from sprite sheet and JSON, hit on exact frame",
+"my guy slides around when he jumps and his feet keep moveing weird, why",
+"Godot 4: feet slide while jumping, and attack hitboxes fire at the wrong time."
+],
+"godot-tilemap": [
+"in Godot my guy walks straight through the walls i painted",
+"Godot 4 TileMapLayer: clicking selects the wrong cell, how to fix?",
+"my godot level has no colision on the blocks and my clicks land on the wrong square",
+"Godot 4 level grid: no collision on placed blocks, and mouse clicks land on the wrong cell."
+],
+"godot-ui-control": [
+"in Godot my menu gets all squished when I resize the window",
+"Godot 4 invisible Control eating mouse clicks, gamepad can't focus buttons",
+"my menu buttons go wierd when i resize the window and the gamepad cant pick them",
+"Godot 4 HUD panel drifts on resize; gamepad focus skips buttons and invisible panel eats clicks."
+],
+"hit-sparks-and-dust": [
+"when I hit an enemy nothing happens, make it feel punchy",
+"Godot hit sparks and landing dust that don't bury the player",
+"when my guy punches a slime nothign happens lol, how do i make it look punchy",
+"Combat feels flat; need bright flashes on hits, plus little clouds when my hero lands."
+],
+"idea-to-game-plan": [
+"I have an idea for a game but where do I start",
+"My game scope keeps growing, help me cut it to something finishable",
+"got a game concept in my head but no clue wher to begin or how long it takes",
+"Got a one-line pitch; need a finishable one-pager: first room, visuals list, build order, cuts."
+],
+"ink-and-paint-figures": [
+"draw me a cute frog wizard that looks like an anime movie",
+"my code-drawn ninja looks like a stiff doll, make it hand painted",
+"my monster looks flat, i want it drawn like a storybook page with thick wobly lines",
+"Want storybook-style figures drawn in code: uneven dark outlines, soft shading, good faces, pixel option."
+],
+"ink-lines-in-3d": [
+"make my 3D game look like a hand drawn comic with black lines",
+"three.js ink outlines, thick on buildings, thin on characters, flat colors",
+"my town looks too smooth, i want thick black borders like a comik book",
+"three.js scene needs outline art: heavy black edges on buildings, thinner on characters, flat colours."
+],
+"input-systems": [
+"my character keeps walking by itself when i use a controller",
+"add rebindable controls with conflict checks and stick deadzones in Godot",
+"movement keys are wrng on french keybords, w goes to z, how do i fix it",
+"Stick drift counts as movement, jump presses get lost, need a remap screen with clash checks."
+],
+"itch-publish": [
+"my game on itch just downloads instead of playing in browser",
+"Push web and Windows builds to itch.io with butler from CI",
+"i uploaded my game to itch but it shows a white screen when u open it",
+"Web build on itch gives players a forbidden error; my upload setup seems wrong."
+],
+"level-design": [
+"people keep getting lost in my game map, how do i fix",
+"check my metroidvania gating for softlocks and keys behind their own doors",
+"people keep getting lsot in my map and the powerup is stuck behind its own door",
+"Players lose their way, and the upgrade is locked behind its own door."
+],
+"littlejs-small-games": [
+"make me a tiny game with LittleJS that runs in browsers",
+"Build a small LittleJS arcade game in one HTML file",
+"i wana make a small game for the web that loads super fast",
+"LittleJS game, want it packed into a couple files under 13kb zipped, runs in browser."
+],
+"love2d-core": [
+"my Love2D game shows a blue screen with errors",
+"Love2D pixel art looks blurry and speed changes with frame rate",
+"my love2d game looks smugdy when i resize the window, the dots look blurred",
+"LÖVE 11 game: 16px sprites go soft when scaled; need sharp nearest filtering and whole-number scale."
+],
+"menus-with-taste": [
+"my game's start screen looks boring and cheap, make it nicer",
+"Redesign my pause menu and HUD so they don't look default",
+"my menus look like old boring junk, how do i make them look cool",
+"Game menu and HUD feel generic; want consistent type, colour roles, focus rings, phone checks."
+],
+"model-on-a-web-page": [
+"i want people to spin my product in 3d on my website",
+"Embed a glb viewer on my landing page without blocking scroll",
+"i want my spinny thing from blender on my site but it slows the whole page",
+"Embedding a rotating hero in our landing site; want drag rotate, lazy loading, static fallback."
+],
+"motion-ui": [
+"make the menus in my game slide and fade nicely",
+"animate React HUD and menu transitions, respect prefers-reduced-motion",
+"the menu pop ups are super jumpy and some people get dizy from them",
+"React menus and in-game panels slide in janky; need smoother animation honoring OS motion settings."
+],
+"multiplayer-with-colyseus": [
+"I want my friend to play with me online using Colyseus",
+"Set up a Colyseus room where the server decides all movement",
+"me and my friends want to play togther online in one lobby, how do i set it up",
+"Need Colyseus server-side state so all clients see the same positions; cheating is a worry."
+],
+"music-and-audio-playback": [
+"music in my website game wont start until i click something",
+"Howler.js background music blocked by browser autoplay, how to handle it?",
+"my tunes don't start in the browser game until i click somewhere, why",
+"Howler.js sounds won't start on load in Chrome; want the browser's blocking rules handled cleanly."
+],
+"one-look-style-guide": [
+"all the pictures in my game look like they dont match",
+"make a palette and style guide, then check my sprite folder",
+"the art in my game looks like it came from 5 diferent games lol, colors evrywhere",
+"Art from three contractors clashes; need one palette and shape rules, then check AI-generated sprites."
+],
+"our-game-formula": [
+"I want to make a new game, how do we start and finish it?",
+"My project keeps growing and never ships, give me a build order",
+"my game keps getting bigger and i never ship it lol",
+"Scope keeps creeping on my side project; need a milestone order with exit checks."
+],
+"painted-duel": [
+"i want a sword fight where blocking at the right moment feels great",
+"build a Godot 4 parry duel with a boss you learn by watching",
+"my boss fight is unfair, the hits come outta nowhere and i cant block",
+"My 1v1 fight balance feels off; want fair enemy patterns, clearer telegraphs, forgiving blocks."
+],
+"painted-figures-by-code": [
+"can you paint my knight hero, i dont have a drawing programm",
+"Python script that paints my character with visible brush strokes, several poses",
+"my hero looks flatt like a sticker, can a script make him richer with shading",
+"Need a Python script that builds a shaded character from a small config file with several poses."
+],
+"painted-places-and-sound": [
+"night in my game is just black and the hits sound weak",
+"hero blends into my Godot background, and sword swings sound thin",
+"my game's sky and fight sounds feel off, the night is too dark to see anything",
+"Want a sky that shifts from dawn to midnight, distant scenery, readable nights, and punchy hit noises."
+],
+"performance-and-accessibility": [
+"my game stutters and my colorblind friend can't tell things apart",
+"keep frame budget and load size in check, add no-sound and no-color cues",
+"my game runs choppy and colorblind people cant tell the enemies apart, can u help",
+"Stutter on low-end devices; color-only enemy tells fail colorblind players; need extra cues."
+],
+"performance-optimization": [
+"my game is really choppy and slow when lots happens",
+"Unity game stutters when enemies spawn, help me profile it",
+"my gmae lags so bad on my phone, it goes choppy whenever stuff explodes",
+"Unity build slows to 30 once many enemies spawn; where's the time going?"
+],
+"phaser-2d": [
+"make me a little jumping game with Phaser for the browser",
+"Phaser scene setup with sprite physics, collisions and keyboard input",
+"how do i make my guy jmp on arrow keys in my brwser game",
+"Phaser browser game: need scene switching, sprite physics and keyboard input wired up."
+],
+"phaser-arcade-physics": [
+"in my Phaser game the player falls straight through the floor",
+"Phaser arcade physics: onFloor() always false and bullets need a pool",
+"my guy falls thru the flor and shots go right thru walls, help",
+"Phaser 4: player ignores gravity, grounded check always false, enemies pass through walls; need collision help."
+],
+"phaser-core": [
+"my Phaser game is just a black screen, what happend",
+"Phaser 4 textures undefined in create(), and HUD scene renders behind game",
+"my browser game just shows a blank dark box, nothin loads",
+"Phaser 4: blank canvas on load, sprite textures undefined inside create."
+],
+"phone-game-fit": [
+"my game is laggy on my phone and the buttons are tiny",
+"add touch controls and notch safe areas so my game works on mobile",
+"the buttons on my game r too tiny to tap on my cell and it gets super hot",
+"Taps miss buttons on small screens; notch hides HUD and the device runs hot."
+],
+"physics-tuning": [
+"the ball in my game goes straight thru the wall",
+"fast bullets tunnel and stacked boxes jitter, fix my physics settings",
+"my ball slips into walsl when it goes super fast and jumping feels like the moon",
+"Fast bullets skip past thin walls, and bodies jitter on slopes; need stability fixes."
+],
+"pixel-anime-character": [
+"draw me a little pixel anime girl with a pretty face and coat",
+"need a 64px anime hero sprite, current face looks creepy",
+"my hero's face looks creepey and he looks like some random guy lol",
+"Need 60px hero redone: expressive eyes, better hair, longer coat, less creepy."
+],
+"pixel-art-by-code": [
+"make me a little pixel hero, I can't draw at all",
+"Write a Python script that draws pixel coins and potion icons",
+"my hero looks dull and borng, can i draw coins and gems using code",
+"Need a Python script to generate loot icons, sparks and a shaded colour set, no art tools."
+],
+"pixijs-in-a-browser-game": [
+"my browser game is choppy, can PixiJS draw it faster?",
+"Use PixiJS to render sprites while my own code runs game logic",
+"my game lags on the web when lots of stuff moves on screen",
+"PixiJS draw calls choke with many moving sprites; my own game logic runs fine."
+],
+"pixijs-rendering": [
+"my PixiJS game just shows an empty screen in the browser",
+"PixiJS v8 drag stops when pointer leaves the sprite",
+"my gmae is blank when i open it and clicks dont do anything",
+"Browser game in Pixi stays empty after startup, and dragging quits at the image edge."
+],
+"platformer": [
+"jumping in my game feels floaty and i keep missing ledges",
+"Add coyote time and jump buffering to my 2D platformer",
+"my jump feels like a rock, i fall too fast and cant jump after walking off",
+"Side-scroller jump feels heavy; want a grace window after ledges and tighter gaps."
+],
+"procedural-gen": [
+"I want a new different map every time I play",
+"Seeded dungeon generator with rooms and corridors, same seed same map",
+"every time i start my dungeon game the rooms are teh same, how do i make random ones",
+"Python dungeon builder: want repeatable layouts from one number, plus loot tables that feel fair."
+],
+"procedural-world-generation": [
+"i want a new dungeon every time but always beatable",
+"seeded room generator where every level is guaranteed solvable",
+"my map is diffrent every time, i want my friends to get the same one",
+"Need same random levels every run given a number, all exits reachable."
+],
+"prototype-fast": [
+"i have a game idea, can we quickly see if its fun",
+"throwaway greybox to test if my grappling hook mechanic is fun",
+"i just want a quick test to see if my flying cat idea is fun",
+"Need a disposable build to answer one question: is the grapple fun? Nothing polished."
+],
+"puzzle": [
+"i want to make a game like candy crush",
+"sokoban with reliable undo and a solver that checks every level",
+"my match game gems dont fall after i pop them and the take back button broke",
+"Match-3 gems won't settle after clears, and my rewind feature gets out of sync."
+],
+"pygame-core": [
+"my pygame window freezes and says not responding",
+"pygame movement speed differs between computers, how do I fix it?",
+"my python game runs faster on my friends pc and the window freezes sometimes",
+"pygame-ce: movement speed varies per machine and the window hangs; need frame timing fixed in the main loop."
+],
+"real-places-with-supersplat": [
+"i filmed my street, can it be the background in my game",
+"clean up and shrink a gaussian splat .ply for Godot",
+"can i put a real strete from my town in my game as a bakground",
+"Need a realistic 3D scan of a real room for menu background; cropping and file size tips?"
+],
+"release-and-documentation": [
+"game is done, help me write the read me and credits",
+"Write README with controls, credits and only store claims I can verify",
+"about to post my game but the descripton page is empty, what do i write",
+"Release prep: need the intro doc, controls list, credit lines, and store copy I can verify."
+],
+"retro-sound-effects": [
+"i need old arcade beeps for jumping and coins, free to use",
+"generate small chiptune jump and pickup sounds for my jam game",
+"i need some 8bit bleeps for my jump and coin, free to use",
+"Need tiny chip-style noises for jumps and pickups, small file size, safe to ship commercially."
+],
+"roblox-characters": [
+"in my Roblox game running stops working after the player dies",
+"Roblox sprint script breaks on respawn and my R15 animations don't replicate",
+"my game guy stops animating after i die and come back, the run freezes",
+"Roblox Luau: sprint code fights the avatar controller after reset; animations don't replicate."
+],
+"roblox-datastores": [
+"players in my Roblox game lose their coins when they leave",
+"Roblox DataStore \"too many requests\" and items duplicating after teleport",
+"when people leave my game their coins dissapear and sumtimes items get copied",
+"Roblox saves: player coins vanish on leave, items duplicate after teleport, hitting rate limits."
+],
+"roblox-luau": [
+"my Roblox script says nil when a player joins",
+"Roblox Luau LocalScript never runs and WaitForChild keeps yielding, help debug",
+"my roblox game errrors when a player joins, says something is nothing, idk why",
+"Roblox scripting: client script runs too early, value is missing after join, type checker errors everywhere."
+],
+"roblox-networking": [
+"cheaters in my Roblox game keep giving themselves free stuff",
+"secure my Roblox RemoteEvents with server validation and rate limits",
+"cheatrs in my game keep getting free stuff and my hits dont count rite",
+"Roblox: clients can spam network calls to gain items and hits don't validate."
+],
+"roblox-physics": [
+"in my Roblox game, things shake and fall through the floor",
+"Roblox Touched events are unreliable, should I use raycasts or shapecasts?",
+"my roblox car flies off the map when i hit stuff",
+"Roblox vehicle jitters and Touched events misfire; too many parts slow the server."
+],
+"roblox-simulator-economy": [
+"upgrades in my Roblox tycoon get too cheap way too fast",
+"Balance rebirth costs and egg odds for my Roblox simulator in Luau",
+"my simulater game the upgrades get way to expensve too fast, no one will play",
+"Roblox idle game: the reset bonus feels pointless, and costs climb faster than earnings."
+],
+"roblox-studio-workflow": [
+"where do i put my script in Roblox Studio",
+"Rojo project: tags or attributes, and which side is source of truth?",
+"my game's scripts are in wierd places and the test play button does nothing",
+"Roblox: scripts keep landing in wrong containers; test runs fail after my Rojo sync."
+],
+"roblox-thumbnails": [
+"nobody clicks my Roblox game, I need a better cover picture",
+"generate a Roblox icon and thumbnails based on what top games in my genre do",
+"my game has a boriing pic for its icon, how do i make a better one",
+"Roblox game's cover art underperforms; need top niche games' art to compare and remake."
+],
+"roblox-ui": [
+"my Roblox shop menu is cut off on phones",
+"Roblox HUD resets on respawn and gamepad selection gets lost",
+"in roblox my shop buttons get cut off on my phone but fine on laptop",
+"Roblox shop window cuts off on phones, vanishes after respawn, and gamepad selection is wrong."
+],
+"roguelike": [
+"I want a game where you die and start over, but stronger",
+"Designing permadeath and meta unlocks so roguelite runs don't feel cheap",
+"my dungeon run feels unfiar, i die from stuff off screen, its so annoying",
+"Runs feel cheap; deaths come from off-screen hits. Need better run pacing and fair unlocks between tries."
+],
+"router": [
+"i want to make a little game but dont know where to start",
+"Help me build a game in Godot, not sure which guide applies",
+"i wnat to make a game but idk wich program to use for it",
+"Which tool suits a mobile 2D puzzle game, Godot or Phaser, and why?"
+],
+"rpg": [
+"help me make levels, weapons and damage for my adventure game",
+"my stats stay boosted after unequipping items, fix the modifier design",
+"my hero's attack goes up when i take off my sword, stats are wrong",
+"Stats wrong after unequipping; bonus layers double-count, damage formula and XP curve need review."
+],
+"run-jump-land-animation": [
+"my little guy looks like he's ice skating when he walks",
+"idle, run, jump and roll sprite cycles without foot sliding, how many frames?",
+"my hero slides like hes on ice when he walks, looks dumb, how do i stop it",
+"Feet slide during sprinting; need footstep sync, hop frames and touchdown frames for a 2D hero."
+],
+"save-systems": [
+"i want players to close the game and continue later",
+"old save files break after I patch the game, need migration",
+"my game progress gets scrambled when it crashes, and the resume option breaks after updates",
+"Player progress corrupts on crash and breaks after patches; want safe writes and version upgrades."
+],
+"shader-programming": [
+"how do games make a character slowly burn away and disappear?",
+"explain the math behind fresnel rim glow and port my GLSL to HLSL",
+"my ghost enemy looks glitchy and flickers on my phone, the edges look weird",
+"How do I make a fade-away effect with edge glow in GLSL, then port it to HLSL?"
+],
+"six-elements": [
+"my fire and ice powers look the same just different colour",
+"Godot 4 sword elements with distinct shapes, trails and hit effects",
+"all my spells look the same just diffrent colors, fire ice and water feel idenical",
+"Fire, ice and wind effects all read as the same burst shape; need distinct silhouettes and sounds."
+],
+"sprite-check-and-mend": [
+"my little character shakes and has a weird pink outline when walking",
+"My sprite sheet jitters and has white fringes, find the bad pixels",
+"my guy shakes and gets taller on some moves and theres weird pink dots around him",
+"Animation cells wobble in height and a white halo shows around the cutout edges."
+],
+"sprite-kit-turnarounds": [
+"i drew my car from four sides, make it turn in game",
+"use the sprite kit to make my 2D boat rotate to any angle",
+"i drew my boat from the frnt side back and top but it looks wrong when it spins",
+"Four drawings of my boat won't line up when rotating; want a spin-to-angle 2D sprite."
+],
+"sprite-sheet-packer": [
+"my charcter jumps around when the walking pictures play",
+"Pack these PNG frames into one atlas with JSON and GIF",
+"i have like 40 png frames of my guy runnign, how do i put them in one file",
+"Need a quick tool to merge 60 animation frames into one image with a JSON index."
+],
+"steam-publish": [
+"how do i put my finished game on Steam",
+"steamcmd upload fails with \"Failed to get application info\", help",
+"steam wont take my game uplaod and says somthing about the app details",
+"Steam upload fails on my content package; need build script and test version set up."
+],
+"studio-project": [
+"i started making a game and now i dont know what next",
+"starting a new game, set up a plan so I gray-box before art",
+"i have like 40 ideas for my game and no claue what to do first",
+"New game, scattered tasks, nobody knows the next step. Need a one-page plan and board."
+],
+"survival-crafting": [
+"in my survival game getting hungry is just annoying, make it fun",
+"design gathering, recipe tree, spoilage and base building for a Valheim-like",
+"making stuff is borng, i have to gather like 50 wood for a stupid chest, make it fun",
+"Our resource grind is tedious: recipes too slow and food rots too fast for the base."
+],
+"threejs-3d": [
+"make me a 3D game I can play in my web browser",
+"set up a three.js game with movement, collisions and a game loop",
+"my browser game shows up but idk how to add enemies or a score",
+"three.js scene renders fine, but no enemy AI, collision, or score logic exists yet."
+],
+"threejs-gltf-loading": [
+"my 3D character doesnt show up or move on my three.js page",
+"three.js cloned GLB models all share one skeleton, animations broken",
+"my 3d guy shows up tiney or not at all and his walk anamation never plays",
+"Three.js r187 GLTF model is invisible, animations never play and cloned characters share one skeleton."
+],
+"threejs-materials-lighting": [
+"my three.js model shows up completely black, help",
+"three.js shadows have acne and EffectComposer makes everything darker",
+"my 3d box is bleck and the shadows look all dotty and weird",
+"three.js r187: meshes render black, shadows speckled, post-processing darkens everything. Need brightness fixes."
+],
+"threejs-scene-setup": [
+"i made a three.js thing but the page is all black",
+"three.js 'Failed to resolve module specifier three' with my import map",
+"my 3d web game is a empty screen and nothing moves at all",
+"Three.js r187 page loads blank; module import errors and the frame loop never runs."
+],
+"tilemaps-and-level-design": [
+"how do I build levels out of little square blocks?",
+"Load my Tiled map with tileset and collision layers into my game",
+"i made a level in tiled but walls dont stop me",
+"Tiled map loads but walls ignored; want tileset setup and level flow sorted."
+],
+"tiles-and-room-art": [
+"my game floor looks like boring squares repeating over and over",
+"do I need 16 or 47 tiles for clean terrain edges?",
+"my level looks like graph paper, and the floor pieces show thin lines between them",
+"Level floor art shows seams and repeats; need edge, corner and decor variants plus depth layers."
+],
+"tonejs-music": [
+"can you make looping background music for my game with code",
+"Schedule a synth loop with effects in Tone.js",
+"my game music sounds like a broken toy and the beat is off",
+"Tone.js track drifts off tempo after a minute; my timing setup looks fine."
+],
+"tower-defense": [
+"my tower game is way too easy later, one tower wins everything",
+"balance wave scaling and gold economy for my Kingdom Rush style game",
+"the last waves in my tower game are impposible and the archer tower beats evrything",
+"Wave 30 is unbeatable while one sniper build trivializes waves 1 to 25; need pacing fixes."
+],
+"trailer-and-store-pictures": [
+"nobody clicks on my game, can you make a better steam picture",
+"cut a short gameplay trailer and GIFs for my Steam page",
+"no one clcks my game page, the pics look blah, how do i make them pop",
+"Need a 20-second promo video, loop GIFs and storefront pics that read at thumbnail size."
+],
+"tsparticles": [
+"add falling snow and confetti when someone wins",
+"tsParticles confetti and rain background, capped count, cleaned up on unmount",
+"i want snow and sparkels falling on my menu but it lags, too many dots",
+"tsParticles: confetti burst and falling snow lag hard; need a count limit and teardown."
+],
+"turn-based-with-boardgameio": [
+"help me make my board game where we take turns online, boardgame.io",
+"boardgame.io: define moves, turn order and phases for my strategy game",
+"my chess-like game lets both players move at the same time, i want takeing turns",
+"Board game in boardgame.io; need ordered stages, legal checks and clean game state."
+],
+"unity-and-desktop-tool-boundaries": [
+"can you build my Unity game yourself or do i have to?",
+"which Unity editor and Aseprite steps can an agent actually run?",
+"can u do the unity part for me or do i have to click it myself",
+"Can you drive Unity and my art editor from here, or do I click through it?"
+],
+"unity-animation": [
+"in Unity my character slides around instead of walking properly",
+"Unity Animator SetTrigger fires late, and upper body layer overrides legs",
+"my unity guy slides around when he walks and the jump anim never plays",
+"Unity 6 Animator: walk legs slide, jump call never fires, top-half layer overrides legs."
+],
+"unity-build-pipeline": [
+"my Unity game works in the editor but crashes once I export it",
+"script Unity IL2CPP builds in CI, MissingMethodException only in the player",
+"my game works in the editor but crashs when i export it, says something about missing method",
+"Unity 6.3 LTS export works in editor, but the shipped release throws errors about absent functions."
+],
+"unity-build-size": [
+"my Unity game is too big to upload, make it smaller",
+"Unity WebGL build over size limit, find what's bloating it",
+"my game file is way too big to donwload, it says over the limt",
+"Unity 6 WebGL build over the size limit; need texture and audio shrinks from Build Report."
+],
+"unity-csharp-scripting": [
+"Unity says missing script on my player and it stopped working",
+"Unity C# Update is allocating every frame and causing GC spikes",
+"my unity game frezes for a sec every few seconds, why is that happening",
+"Unity 6.3 LTS C#: hitches from garbage made every frame, component references vanish after folder moves."
+],
+"unity-input-system": [
+"my Unity game ignores the keyboard and controller when i press stuff",
+"migrate Input.GetAxis to Unity Input System action maps and PlayerInput",
+"my jump button does nuthing, but it still jumps when the menu is open",
+"Unity 6.3 LTS: controls do nothing; actions fire under the pause menu."
+],
+"unity-navmesh": [
+"my Unity bad guy won't chase me, he just stands there",
+"Unity NavMeshAgent gets partial paths, and how do I rebake at runtime?",
+"my unity enemy wont walk to me, it just stands there",
+"Unity 6.3 LTS enemies freeze or teleport; NavMesh baking menu vanished on me."
+],
+"unity-physics": [
+"in Unity my bad guys fall right through the floor",
+"Unity OnTriggerEnter never fires between my player and coin",
+"my enmy falls thru teh floor and goes under the map lol",
+"Unity 6 enemy tunnels through floor; trigger callback never fires, ray hits player."
+],
+"unity-scriptableobjects": [
+"in Unity my item stats stay changed after i stop playing",
+"replace my Unity singletons with ScriptableObject event channels and shared variables",
+"my item stats reset every time i stoped the game, how do i keep them",
+"Unity 6.3: global manager scripts are a mess; want item stats as editable asset files."
+],
+"unity-tilemap-2d": [
+"in Unity my guy falls through the floor tiles",
+"Unity tilemap: Rule Tiles and Composite Collider leaving gaps at runtime",
+"in unity my guy keeps falling thru the floor, theres holes between the tiles",
+"Unity 6 2D grid: player drops through floor seams; should I merge the hitboxes?"
+],
+"unreal-behavior-trees": [
+"my Unreal enemy just stands there and wont chase me",
+"UE5 MoveTo keeps failing in my Behavior Tree with Blackboard target",
+"my enemy in unreal just stares at me and never runs at me",
+"UE5 enemy goes idle, move command keeps failing; blackboard looks fine, watcher cancels suspect."
+],
+"unreal-blueprints": [
+"in Unreal my button won't open the door, it says cast failed",
+"Unreal Blueprint communication: when to use casts, interfaces or event dispatchers?",
+"my game throws a weird error and lags every frame, my nodes are a mess, help",
+"Unreal 5 node graph: a reference comes back empty and per-frame logic kills performance."
+],
+"unreal-cpp-gameplay": [
+"my Unreal game code wont compile and i dont get why",
+"Unreal C++ unresolved external symbol after adding a UPROPERTY component",
+"my c++ code in my game gives a weird link eror when i hit bild, idk why",
+"Unreal 5 C++: my new gameplay class won't link and Live Coding won't pick it up."
+],
+"unreal-enhanced-input": [
+"in Unreal my buttons stop working after my character dies",
+"UE5 Enhanced Input action triggers every frame, need proper bindings and remapping",
+"my character wont move after i respwn, the keys just stop working",
+"Unreal 5 controls: fire triggers every frame, movement dies after respawn, need setup fixed."
+],
+"unreal-niagara": [
+"in Unreal my explosion sparks dont show up at all",
+"spawn Unreal Niagara muzzle flash from C++ and set User parameters",
+"my sparks when i shoot dont show up, or they vanesh at the edge of screen",
+"Unreal 5 hit sparks: some never show, others vanish at screen edge or never stop."
+],
+"unreal-packaging": [
+"my Unreal game shows a black screen after I export it",
+"RunUAT BuildCookRun fails with BUILD FAILED, help me read the cook log",
+"my built game shows a black screen and says it failed",
+"UE5 shipping build shows black screen, one map absent, cook log errors, pak failing."
+],
+"visual-novel": [
+"i want to make a love story game where choices change the ending",
+"Ren'Py skip is running past unread lines and loading jumps to wrong spot",
+"when i open my save it drops me on the wrong line, super anoying",
+"Romance game: one ending unreachable, skip runs through unread lines, saves resume wrong."
+],
+"web-game-playtest": [
+"can you play my browser game and check if anything's broken?",
+"use Playwright to tap, score and restart my canvas game with screenshots",
+"how do i check my browser game actualy works and the restart button doesnt break it",
+"Need automated Playwright run of my canvas build: tap, score check, restart, catch console errors."
+],
+"web-game-testing": [
+"can you check all the buttons in my browser game work",
+"smoke test my web game: build, controls, console errors, save data",
+"how do i check my browser game doesnt brek when people click evrything",
+"Need an automated check that my browser game loads, hits every button, and keeps saves intact."
+],
+"web-pages-with-taste": [
+"my game website looks boring like every other AI one",
+"redesign my game's landing page so it doesnt look generated",
+"my games websight looks like a templete from 2010, evrything is boring and blue",
+"front page for my roguelike reads generic; need a clear hero screen, honest copy, and phone check."
+],
+"weight-in-every-move": [
+"my guy punches but it looks like hitting nothing",
+"Godot 4 attack animation feels weightless, feet slide and enemy doesn't react",
+"my punch hits and the guy just stnads there like nothing happened, so lame",
+"Hits feel floaty, enemies don't react, poses jerk; need timing numbers for 2D and 3D."
+],
+"world-taste": [
+"my 3D forest looks fake like a cheap demo, make it real",
+"three.js island scene needs believable sunset light, water and grass",
+"my 3d forrest looks fake, like a toy set, not somewhere real at dusk",
+"three.js forest scene looks like a toy; need believable lighting, sky, terrain and grass."
+],
+"zzfx-sound-effects": [
+"add beeps and boom sounds to my game without any sound files",
+"use ZzFX for coin and explosion sounds with a mute button",
+"i need a lazer pew and a boom but no sound files, can code make them",
+"ZzFX: need mute toggle, volume slider, presets for laser and jump, plus browser autoplay fix."
+]
+}

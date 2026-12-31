@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arc Blade: dash and slash action starter</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#2f62c8">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "phaser": "https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.esm.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="game" role="img" aria-label="A side view: a blue-armoured runner with a glowing blade, cliffs, spikes and enemies, the Warden at the end."></div>
+  <div id="hud"><div class="bar" aria-hidden="true"><div id="life"></div></div><span id="score" aria-live="polite">Score 0</span><span id="lives">Lives 3</span><span id="time">Time 300</span><span id="best">Best 0</span></div>
+  <div id="boss" hidden><span>Warden</span><div class="bar" aria-hidden="true"><div id="boss-life"></div></div></div>
+  <div id="touch"><button type="button" data-key="KeyL">Shot</button><button type="button" data-key="KeyK">Dash</button><button type="button" data-key="KeyJ">Slash</button><button type="button" data-key="Space" class="main">Jump</button></div>
+  <button id="pause-btn" type="button" data-action="pause" hidden>Pause</button>
+  <section id="screen-title" class="screen" aria-labelledby="t"><h1 id="t">Arc Blade</h1>
+    <p>Cut through the stage and beat the Warden. Dash, wall-jump up the cliff, and slash shots straight back at the gunners.</p>
+    <p class="keys">Run: arrows or A / D. Jump: Space or Z (jump at a wall to wall-jump). Slash: J or X (three hits in a row).
+      Dash: K, C or Shift (dash then jump to fly far). Shot: L or V (hold to charge, let go to fire).
+      On a phone: a finger low on the game runs toward it, high jumps; the buttons do the rest.</p>
+    <button type="button" data-action="play">Play</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Pixel</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-paused" class="screen" hidden><h2>Paused</h2><button type="button" data-action="resume">Resume</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Pixel</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-over" class="screen" hidden><h2 id="over-title">Game over</h2><p id="over-text"></p>
+    <button type="button" data-action="again">Play again</button></section>
+  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/offline.js"></script>
+</body>
+</html>

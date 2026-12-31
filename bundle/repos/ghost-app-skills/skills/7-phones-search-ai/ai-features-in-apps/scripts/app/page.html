@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Drawer</title>
+<style>
+:root { --ink: #22252b; --soft: #5b616c; --paper: #f3f5f7; --card: #fff; --line: #d3d8de; --blue: #1c4f8c; --warn: #8a3b00 }
+* { box-sizing: border-box } [hidden] { display: none !important }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper) }
+.all { max-width: 62rem; margin: 0 auto; padding: 1rem; display: grid; gap: 1.25rem }
+h1 { font-size: 1.375rem; margin: 0 } h2 { font-size: 1rem; margin: 0 0 .5rem } p { margin: 0 }
+ul { list-style: none; margin: 0; padding: 0 }
+#files li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; border-top: 1px solid var(--line); padding: .25rem 0; overflow-wrap: anywhere }
+button, textarea { font: inherit } button { min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: .375rem; background: var(--blue); color: #fff; font-weight: 600; cursor: pointer }
+button.quiet { background: none; color: var(--blue); padding: 0 .5rem } button.red { background: #9d2a1f }
+:focus-visible { outline: 3px solid #d9861a; outline-offset: 2px }
+textarea { width: 100%; padding: .625rem .75rem; border: 1px solid #7d8591; border-radius: .375rem; background: #fff }
+fieldset { border: 0; margin: 0 0 .5rem; padding: 0; display: flex; gap: 1.25rem; flex-wrap: wrap } label { display: inline-flex; gap: .375rem; align-items: center; min-height: 2.75rem }
+.row { display: flex; gap: .5rem; align-items: center; margin-top: .5rem; flex-wrap: wrap }
+#talk { display: grid; gap: .75rem; margin-bottom: 1rem }
+.me { justify-self: end; background: var(--blue); color: #fff; padding: .5rem .875rem; border-radius: .75rem; max-width: 85%; overflow-wrap: anywhere }
+.ai { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .75rem .875rem; overflow-wrap: anywhere } .ai > p { white-space: pre-wrap }
+.ai details { margin-top: .5rem; font-size: .9375rem } .ai summary { color: var(--blue); cursor: pointer } blockquote { margin: .25rem 0 0; padding-left: .75rem; border-left: 1px solid var(--line); color: var(--soft); white-space: pre-wrap }
+.warn { color: var(--warn); font-weight: 600; margin-top: .5rem !important } .small { color: var(--soft); font-size: .875rem }
+@media (min-width: 48rem) { .all { grid-template-columns: 17rem 1fr; padding: 1.5rem } header { grid-column: 1 / -1 } }
+</style>
+</head>
+<body>
+<div class="all">
+  <header><h1>Paper Drawer</h1><p class="small">Signed in as <b id="who"></b></p></header>
+  <section><h2>Your files</h2><ul id="files"></ul></section>
+  <main>
+    <div id="talk" aria-live="polite"></div>
+    <form id="form">
+      <fieldset><legend hidden>Where to look</legend><label><input type="radio" name="mode" value="files" checked> Look in my files</label><label><input type="radio" name="mode" value="chat"> Just ask</label></fieldset>
+      <label for="q" hidden>Your question</label><textarea id="q" rows="2" maxlength="2000" placeholder="How long is the guarantee of the lamp?"></textarea>
+      <div class="row"><button id="go">Ask</button><button id="stop" type="button" class="quiet" hidden>Stop</button><span class="small" id="left"></span></div>
+    </form>
+    <p class="small" style="margin-top:.75rem">Answers are written by a computer and can be wrong. Open the source before you rely on one.</p>
+  </main>
+</div>
+<script type="module">
+const $ = id => document.getElementById(id), el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e }   // textContent: an answer can never become HTML
+let stop = null
+async function me() {
+  const d = await (await fetch('/api/me')).json(); $('who').textContent = d.who; $('left').textContent = d.left > 0 ? `${Math.round(d.left / d.limit * 100)} % of today is left` : 'Used up for today'
+  $('files').replaceChildren(...d.files.map(f => { const li = el('li', '', f), b = el('button', 'quiet', 'Summary'); b.onclick = () => ask({ mode: 'summary', file: f }, `Summary of ${f}`); li.append(b); return li }))
+}
+async function ask(body, shown) {
+  if (stop) return
+  $('talk').append(el('div', 'me', shown)); const box = el('div', 'ai'), p = el('p', '', '...'); box.append(p); $('talk').append(box)
+  stop = new AbortController(); $('stop').hidden = false; $('go').disabled = true; let text = ''
+  try {
+    const res = await fetch('/api/ask', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: stop.signal })
+    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? 'That did not work.')
+    let rest = '', ended = false
+    for await (const chunk of res.body.pipeThrough(new TextDecoderStream())) {
+      const lines = (rest + chunk).split('\n\n'); rest = lines.pop()                     // a piece can end in the middle of a message
+      for (const l of lines) {
+        const m = JSON.parse(l.slice(6))
+        if (m.text) p.textContent = (text += m.text)
+        if (m.problem) { p.textContent = text ? text + ' ...' : ''; box.append(el('p', 'warn', m.problem)); ended = true }
+        if (m.done) { ended = true; if (body.question) $('q').value = ''; p.textContent = m.done.text; extras(box, m.done) }
+      }
+    }
+    if (!ended) throw new Error('The connection broke off.')
+  } catch (e) { p.textContent = text ? text + ' ...' : ''; box.append(el('p', 'warn', e.name === 'AbortError' ? 'Stopped.' : e.message)) }
+  stop = null; $('stop').hidden = true; $('go').disabled = false; await me()
+}
+function extras(box, d) {
+  for (const s of d.sources) { const t = el('details'); t.append(el('summary', '', `Source ${s.n}: ${s.file}`), el('blockquote', '', s.text)); box.append(t) }
+  if (!d.proven) box.append(el('p', 'warn', 'I could not find this in your files. It may be wrong.'))
+  if (d.propose) {
+    const row = el('div', 'row'), yes = el('button', 'red', 'Yes, delete'), no = el('button', 'quiet', 'No'), q = el('p', '', d.propose.ask); q.style.marginTop = '.75rem'
+    no.onclick = () => { row.remove(); q.textContent = 'Nothing was changed.' }
+    yes.onclick = async () => { row.remove(); const r = await fetch('/api/confirm', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: d.propose.id }) }); q.textContent = (await r.json()).text ?? 'That did not work.'; me() }
+    row.append(yes, no); box.append(q, row)
+  }
+}
+$('form').onsubmit = e => { e.preventDefault(); const q = $('q').value.trim(); if (q) ask({ mode: new FormData($('form')).get('mode'), question: q }, q) }
+$('stop').onclick = () => stop?.abort()
+$('q').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit() } }
+me()
+</script>
+</body>
+</html>

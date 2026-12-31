@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- The app icon. Edit it, then: node tools/icons.mjs <folder> (keep the drawing inside the middle 80%). -->
+  <rect width="512" height="512" fill="#1c2333"/>
+  <circle cx="170" cy="160" r="56" fill="#d9734d"/><circle cx="350" cy="210" r="38" fill="#d9734d"/><circle cx="260" cy="110" r="26" fill="#d9734d"/>
+  <circle cx="256" cy="360" r="44" fill="#4fb3ff"/>
+</svg>

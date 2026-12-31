@@ -1,0 +1,38 @@
+{
+ "title": "Handbook for the Thursday kitchen",
+ "subtitle": "For everyone who cooks, serves or washes up. Version of 5 January",
+ "author": "Thursday kitchen",
+ "lang": "en-GB",
+ "page": "A4",
+ "font": "Calibri",
+ "accent": "1F5F5B",
+ "contents": true,
+ "blocks": [
+  {"h1": "The short version"},
+  {"p": "We cook a warm meal for about **60 people** every Thursday. You come at 15:00, we eat at 18:30, and the kitchen is clean at 20:00. You need no experience. Somebody who knows the kitchen is always there."},
+  {"note": "Are you ill? Stay at home, and tell us before noon on Thursday. A cough in a kitchen goes to sixty people."},
+  {"h1": "Your evening"},
+  {"h2": "Before we cook"},
+  {"steps": ["Wash your hands for 20 seconds and tie back long hair.", "Write your name on the list at the door.", "Ask the person with the green apron what is most needed."]},
+  {"h2": "Who does what"},
+  {"p": "Each shift has four jobs. Change jobs every few weeks, so that all of us can do all of it."},
+  {"table": {"caption": "The four jobs on a Thursday", "head": ["Job", "What it is", "From", "To", "People"], "align": "llrrr", "widths": [2, 6.6, 1.2, 1.2, 1.2], "total": true, "rows": [
+   ["Cook", "Two big pots: one with meat, one without. Taste before you add salt.", "15:00", "18:15", "4"],
+   ["Set up", "Tables, chairs, water, bread. Leave a wide path for wheelchairs.", "16:30", "18:15", "3"],
+   ["Serve", "Ask about allergies first. Everybody gets the same amount, then seconds.", "18:15", "19:15", "4"],
+   ["Wash up", "Plates first, pots last. Floor when the last guest has left.", "18:45", "20:00", "3"],
+   ["Together", "", "", "", "14"]]}},
+  {"h2": "Before you go home"},
+  {"steps": ["Turn off the gas at the red handle.", "Write the leftovers and the date on the boxes.", "Take the towels to the machine."]},
+  {"h1": "Safe food"},
+  {"list": ["Raw meat has its own board: the **red** one.", "Food that stood out for more than two hours goes away.", "The fridge stays at 5 degrees or colder. Read it when you come in.", "What is in each dish stands on the card next to the pot. More in the [list of allergens](https://example.org/allergens)."]},
+  {"image": "kitchen.png", "alt": "Plan of the kitchen. Left: store and wash up. Middle: cook and serve. Right: the tables.", "caption": "Where things are", "width_cm": 13},
+  {"h1": "When something goes wrong"},
+  {"p": "Say it at once, also when it is small. Nobody is blamed for a broken plate or a burnt pot."},
+  {"table": {"caption": "What to do first", "head": ["What", "First", "Then"], "widths": [2, 5, 5], "rows": [
+   ["A cut", "Hold it under clean water, then a blue plaster.", "Throw away the food that was near it."],
+   ["A burn", "Cool, running water for 20 minutes.", "Ask the person with the green apron. When in doubt, call a doctor."],
+   ["Fire in a pan", "Turn off the gas. Put the lid on. Never water.", "Everybody out if it does not stop at once. Then call for help."],
+   ["The gas smells", "Open the windows. Touch no switch.", "Everybody out. Call from outside."]]}}
+ ]
+}

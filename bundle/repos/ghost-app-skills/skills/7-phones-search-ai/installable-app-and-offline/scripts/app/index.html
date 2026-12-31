@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leaf Log</title>
+<meta name="description" content="Write down what you see on your plants, also without internet.">
+<meta name="theme-color" content="#1f5c43">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-180.png">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header><h1>Leaf Log</h1><p id="net" role="status"></p></header>
+<main>
+  <form id="form">
+    <label for="text">What do you see?</label>
+    <textarea id="text" name="text" rows="3" maxlength="500" required placeholder="Tomato, row 2: first flower"></textarea>
+    <button>Save note</button>
+  </form>
+  <aside id="install" hidden>
+    <p id="install-text">Put Leaf Log on your home screen. It opens faster and also works in the greenhouse.</p>
+    <div class="row"><button id="install-yes">Add it</button><button id="install-no" class="quiet">Not now</button></div>
+  </aside>
+  <h2>Notes</h2>
+  <ul id="list"></ul>
+  <p id="empty">No notes yet. Write your first one above.</p>
+</main>
+<div id="update" role="status" hidden><span>A new version is ready.</span><button id="update-now">Use it now</button></div>
+<footer>Version <span id="version">dev</span></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

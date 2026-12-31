@@ -1,0 +1,23 @@
+{
+ "title": "Reed Lane Repair Table, January to April",
+ "lang": "en-GB",
+ "font": "Calibri",
+ "accent": "1F5F5B",
+ "slides": [
+  {"kind": "title", "title": "We can mend almost anything", "under": "Reed Lane Repair Table, January to April",
+   "notes": "Hello. I am here for the repair table. In five minutes I show you what we did this spring, and what stops us from doing more. (20 seconds)"},
+  {"kind": "number", "title": "Most things leave our table working", "number": "38", "words": "of 46 broken things were mended this spring",
+   "notes": "Lamps, radios, zips, bicycles. 38 of 46 went home working. Pause here. Then ask: what about the other eight? (30 seconds)"},
+  {"kind": "chart", "title": "When a repair fails, a spare part is missing", "as": "bars", "show": "No spare part", "source": "Our own list, January to April. 8 repairs that failed.",
+   "rows": [["No spare part", 6], ["Broken beyond repair", 1], ["Not enough time", 1]],
+   "notes": "Six of the eight failed for want of a part that costs less than two euros. It is not skill that we lack. (40 seconds)"},
+  {"kind": "points", "title": "Three small parts would have saved them", "points": ["Fuses for lamps and kettles", "Zips in four lengths", "Inner tubes for bicycles"], "image": "table.png", "alt": "Drawing of a repair table with a toaster, a green tool box and a lamp above it.",
+   "notes": "These three came up again and again. All of them fit in one box. (30 seconds)"},
+  {"kind": "compare", "title": "One box changes the day for a visitor", "left": {"head": "Today", "points": ["Come, wait, hear \"no part\"", "Order it alone", "Come back in a month, or never"]}, "right": {"head": "With the box", "points": ["Come and wait", "Go home with a working lamp"]},
+   "notes": "Tell the story of the woman with the lamp: she came twice and gave up. (50 seconds)"},
+  {"kind": "steps", "title": "We can be ready for the May table", "steps": [["Say yes today", "This evening"], ["Buy the parts", "By 24 April"], ["Label the box", "By 30 April"], ["Mend with it", "Saturday, 1 May"]],
+   "notes": "If we decide tonight, the box stands on the table on the first of May. (30 seconds)"},
+  {"kind": "title", "title": "We ask for 120 euros and one more person", "under": "The box of parts, and a helper on the first Saturday of each month",
+   "notes": "Say the sentence, then stop talking and wait. Questions. (rest of the time)"}
+ ]
+}

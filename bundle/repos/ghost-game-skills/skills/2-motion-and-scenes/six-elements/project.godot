@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="six elements"
+run/main_scene="res://show.tscn"
+
+[display]
+window/size/viewport_width=900
+window/size/viewport_height=560
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

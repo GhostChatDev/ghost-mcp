@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+A small seed-swap app that shows the everyday motions of an app: press, list, open and close, sheet, switch, save, message.
+Open it and tap. frames.mjs takes pictures of any of these moves at set times.
+Moves use transform and opacity; the only others are the cut of the growing picture and the line of the small tick. Someone who asked their phone for less motion gets short fades instead.
+-->
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Seed drawer</title>
+<style>
+  :root {
+    /* Four times and three curves for the whole app. Nothing else is allowed to appear. */
+    --press: 90ms; --small: 180ms; --place: 280ms; --big: 380ms;
+    --arrive: cubic-bezier(.16, 1, .3, 1); --leave: cubic-bezier(.5, 0, .9, .4); --travel: cubic-bezier(.65, 0, .35, 1);
+    --paper: #eef1e4; --ink: #1f2d24; --soft: #5d6b5c; --leaf: #2f6b46; --beet: #a32c55; --line: #d3dac5; --card: #fbfcf6;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
+  body { margin: 0; background: #cdd6c1; color: var(--ink); font: 16px/1.4 "Avenir Next", Carlito, "Segoe UI", system-ui, sans-serif }
+  #phone { position: relative; width: 100%; max-width: 430px; height: 100dvh; margin: auto; overflow: hidden; background: var(--paper) }
+  h1, h2 { margin: 0; font-family: Charter, Cambria, Caladea, Georgia, serif; line-height: 1.1; letter-spacing: -.01em }
+  h1 { font-size: 34px } h2 { font-size: 30px }
+  button { font: inherit; color: inherit; border: 0; background: none; padding: 0; text-align: left; cursor: pointer; touch-action: manipulation }
+  .screen { position: absolute; inset: 0; padding: 52px 20px 24px; overflow: auto; background: var(--paper) }
+  .lead { margin: 6px 0 20px; color: var(--soft) }
+  .row { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 14px; background: var(--card); box-shadow: 0 1px 0 var(--line) }
+  .row b { display: block; font-size: 18px } .row small { color: var(--soft); font-size: 15px } .row em { font-style: normal; color: var(--leaf); font-weight: 600 }
+  .pic { width: 64px; height: 64px; border-radius: 10px; display: block }
+  .main { width: 100%; min-height: 54px; border-radius: 14px; background: var(--leaf); color: #fff; font-weight: 600; font-size: 18px; text-align: center; display: grid; place-items: center }
+  .back { min-height: 44px; margin-bottom: 8px; color: var(--leaf); font-weight: 600 }
+  #open { background: none }
+  #open .pic { width: 100%; height: 300px; border-radius: 18px; margin-bottom: 18px }
+
+  /* PRESS: the answer comes on finger down, at once; letting go is a little slower than pressing */
+  .tap { transition: transform var(--small) var(--arrive) }
+  .tap:active, .tap.down { transform: scale(.97); transition-duration: var(--press) }
+
+  #open, #sheet, #shade { visibility: hidden }
+  #shade { position: absolute; inset: 0; background: #14201a; opacity: 0 }
+  #sheet { position: absolute; left: 0; right: 0; bottom: -40px; padding: 10px 20px 72px; border-radius: 22px 22px 0 0; background: var(--card) }
+  .grip { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 18px }
+  .choice { display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid var(--line) }
+  .switch { width: 52px; height: 32px; border-radius: 16px; background: #a9b3a0; position: relative; overflow: hidden }
+  .switch::before { content: ""; position: absolute; inset: 0; background: var(--leaf); opacity: 0; transition: opacity var(--small) }
+  .switch i { position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: #fff; transition: transform var(--small) var(--travel) }
+  .switch[aria-checked=true]::before { opacity: 1 } .switch[aria-checked=true] i { transform: translateX(20px) }
+  #sheet .main { margin-top: 18px; position: relative } #sheet .main > * { grid-area: 1 / 1 }
+  .turn { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #ffffff55; border-top-color: #fff; opacity: 0 }
+  .tick { opacity: 0 } .tick path { stroke-dasharray: 26; stroke-dashoffset: 26 }
+  @media (prefers-reduced-motion: reduce) { .tap, .switch i { transition: none } .tap:active, .tap.down { transform: none; opacity: .7 } }
+</style>
+<div id="phone">
+  <main class="screen" id="list"><h1>Seed drawer</h1><p class="lead">Five neighbours have spare seeds this week</p><div id="rows"></div></main>
+  <section class="screen" id="open" aria-label="Seed"><button class="back" id="back">Back</button><div id="big"></div>
+    <div class="text"><h2></h2><p class="lead"></p><button class="main tap" id="ask">Ask for some</button></div></section>
+  <div id="shade"></div>
+  <section id="sheet" role="dialog" aria-label="Ask for seeds"><div class="grip"></div><h2>How shall we meet?</h2>
+    <div class="choice"><span>I can come and fetch them</span><button class="switch" id="fetch" role="switch" aria-checked="false" aria-label="I can fetch them"><i></i></button></div>
+    <button class="main tap" id="send"><span class="word">Send my wish</span><span class="turn"></span>
+      <svg class="tick" width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16l6 6L24 9"/></svg></button></section>
+</div>
+<script>
+const $ = q => document.querySelector(q), css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), ms = n => parseFloat(css(n)) * (css(n).endsWith('ms') ? 1 : 1000)
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+const [ARRIVE, LEAVE, TRAVEL] = ['--arrive', '--leave', '--travel'].map(css), [SMALL, PLACE, BIG] = ['--small', '--place', '--big'].map(ms)
+
+// One helper for every move. For less motion: the same change as a short fade, nothing flies, nothing comes in a row.
+function move(e, frames, time, curve = ARRIVE, delay = 0) {
+  // A move that ends in the thing's normal look lets go of it. If it held on (fill: both), the press below would never show.
+  const end = frames.at(-1), fill = (end.opacity ?? 1) === 1 && (end.transform ?? 'none') === 'none' ? 'backwards' : 'both'
+  if (calm()) { const fades = frames.some(f => 'opacity' in f && f.opacity !== 1); frames = fades ? frames.map(f => ({ opacity: f.opacity ?? 1 })) : [{ opacity: 1 }, { opacity: 1 }]; time = Math.min(time, 120); delay = delay >= 100 ? 80 : 0; curve = 'linear' }
+  return e.animate(frames, { duration: time, easing: curve, delay, fill })
+}
+const seeds = [['Runner bean', 'Painted lady, from Odile', 'bean'], ['Beetroot', 'Striped, sweet, from Tam', 'beet'], ['Poppy', 'Paper red, from Ansel', 'poppy'], ['Marrow', 'Grows like a boat, from Ines', 'marrow'], ['Sorrel', 'Sharp as lemon, from Bo', 'sorrel']]
+const art = { bean: ['#e8c9a0', '<path d="M22 70C8 50 20 20 44 18s46 16 38 34-22 6-34 14-14 18-26 4z" fill="#b8406a"/><path d="M34 36q14-10 30 0M32 52q10-6 18-2" stroke="#f3e3cc" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+  beet: ['#cfdcb2', '<path d="M50 40Q36 6 24 10q0 20 26 30Q52 4 66 4q4 20-16 36" fill="#2f6b46"/><path d="M50 36c26 0 32 18 24 32S54 86 50 97C46 86 34 82 26 68s-2-32 24-32z" fill="#a32c55"/>'],
+  poppy: ['#f4e3b4', '<path d="M52 60Q46 80 50 100" stroke="#2f6b46" stroke-width="5" fill="none"/><path d="M50 58C20 66 6 40 24 24s26 6 26 6 14-22 32-6-2 42-32 34z" fill="#dd4b32"/><circle cx="51" cy="42" r="9" fill="#1f2d24"/>'],
+  marrow: ['#f0cfae', '<path d="M10 62C14 32 60 14 82 26s6 36-22 46-54 14-50-10z" fill="#3f7d4c"/><path d="M18 62Q40 34 84 32M28 72Q54 60 84 46" stroke="#a9c77e" stroke-width="5" fill="none" stroke-linecap="round"/>'],
+  sorrel: ['#d9d3ea', '<path d="M50 98Q50 60 50 40" stroke="#a32c55" stroke-width="5"/><path d="M50 74C14 74 24 20 50 6c26 14 36 68 0 68z" fill="#58914f"/><path d="M50 72V24" stroke="#a32c55" stroke-width="4"/>'] }
+const pic = k => `<svg class="pic" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><rect x="-200" width="500" height="100" fill="${art[k][0]}"/>${art[k][1]}</svg>`
+seeds.forEach(([name, who, k], i) => $('#rows').insertAdjacentHTML('beforeend', `<button class="row tap" id="row${i}">${pic(k)}<span><b>${name}</b><small>${who}</small></span><em>${i + 2}</em></button>`))
+
+// LIST: comes in once, 40 ms apart, never more than 6 rows in a row. The page is complete without it.
+;[...document.querySelectorAll('.row')].slice(0, 6).forEach((r, i) => move(r, [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], PLACE, ARRIVE, i * 40))
+
+// OPEN: the picture you touched grows into the page, so the eye never loses it. The words follow.
+let from
+function open(row) {
+  const [name, who, k] = seeds[+row.id.slice(3)]; from = row
+  $('#big').innerHTML = pic(k); $('#open h2').textContent = name; $('#open .lead').textContent = who + '. Sow after the last frost.'
+  $('#open').style.visibility = 'visible'
+  const a = row.querySelector('.pic').getBoundingClientRect(), big = $('#big .pic'), b = big.getBoundingClientRect()
+  move($('#list'), [{ opacity: 1 }, { opacity: 0 }], calm() ? 80 : 120, 'linear')      // the old page goes first, so two texts never lie on each other
+  // Same shape kept: scaled by width, then cut to the small picture, so that nothing is squeezed.
+  const s = a.width / b.height, cut = (b.width - b.height) / 2
+  big.style.transformOrigin = '0 0'
+  if (calm()) move(big, [{ opacity: 0 }, { opacity: 1 }], SMALL, 'linear', 120)
+  else move(big, [{ transform: `translate(${a.left - b.left - cut * s}px, ${a.top - b.top}px) scale(${s})`, clipPath: `inset(0 ${cut}px round ${10 / s}px)` }, { transform: 'none', clipPath: 'inset(0 0px round 18px)' }], BIG)
+  ;[$('#back'), ...$('#open .text').children].forEach((e, i) => move(e, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], PLACE, ARRIVE, 120 + i * 40))
+}
+// Going away is shorter than coming.
+async function close() {
+  const page = $('#open'), gone = move(page, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(24px)' }], 120, LEAVE), here = $('#list').getAnimations()
+  move($('#list'), [{ opacity: 0 }, { opacity: 1 }], SMALL, 'linear', 100); here.forEach(a => a.cancel())
+  await gone.finished; page.style.visibility = 'hidden'; gone.cancel(); from?.focus({ preventScroll: true })
+}
+
+function sheet(up) {
+  const s = $('#sheet'), d = $('#shade'), high = 'translateY(100%)'
+  if (up) s.style.visibility = d.style.visibility = 'visible'
+  const a = move(s, up ? [{ transform: high, opacity: calm() ? 0 : 1 }, { transform: 'none', opacity: 1 }] : [{ transform: 'none', opacity: 1 }, { transform: high, opacity: calm() ? 0 : 1 }], up ? BIG : SMALL + 40, up ? ARRIVE : LEAVE)
+  move(d, up ? [{ opacity: 0 }, { opacity: .45 }] : [{ opacity: .45 }, { opacity: 0 }], up ? PLACE : SMALL, 'linear')
+  if (!up) a.finished.then(() => { s.style.visibility = d.style.visibility = 'hidden' })
+}
+// SAVE: the button keeps its size. The wheel shows only if the answer takes longer than 300 ms.
+let busy = false
+async function send() {
+  if (busy) return
+  busy = true
+  const [word, turn, tick] = ['.word', '.turn', '.tick'].map(q => $('#send ' + q)), wait = window.answer ? window.answer() : new Promise(r => setTimeout(r, 1100))
+  const late = setTimeout(() => {
+    move(word, [{ opacity: 1 }, { opacity: 0 }], SMALL, 'linear'); turn.style.opacity = 1; move(turn, [{ opacity: 0 }, { opacity: 1 }], SMALL, 'linear')
+    turn.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: calm() ? 2400 : 800, iterations: Infinity })
+  }, 300)
+  await wait; clearTimeout(late)
+  word.getAnimations().forEach(a => a.cancel()); turn.getAnimations().forEach(a => a.cancel()); word.style.opacity = turn.style.opacity = 0
+  tick.style.opacity = 1
+  move(tick, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], SMALL)
+  tick.firstElementChild.animate([{ strokeDashoffset: 26 }, { strokeDashoffset: 0 }], { duration: calm() ? 1 : PLACE, easing: TRAVEL, fill: 'both' })
+  $('#send').setAttribute('aria-label', 'Sent')
+}
+document.querySelectorAll('.row').forEach(r => r.onclick = () => open(r))
+$('#back').onclick = close; $('#ask').onclick = () => sheet(true); $('#shade').onclick = () => sheet(false); $('#send').onclick = send
+$('#fetch').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true') }
+</script>
+</html>

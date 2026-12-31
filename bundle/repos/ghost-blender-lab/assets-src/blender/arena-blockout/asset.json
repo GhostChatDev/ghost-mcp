@@ -1,0 +1,11 @@
+{
+  "kind": "blockout",
+  "name": "LV_ArenaBlockout",
+  "output": "assets/arena-blockout.glb",
+  "size_m": [12, 12, 1.7],
+  "size_tolerance": 0.01,
+  "required_markers": ["spawn", "goal"],
+  "budget": { "tris": 1500, "materials": 7, "textures": 0, "kb": 150 },
+  "qa_profile": "game",
+  "export_preset": "gltf"
+}

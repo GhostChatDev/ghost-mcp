@@ -1,0 +1,128 @@
+name: Starter Checks
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: starter-checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        starter: [phaser, littlejs, platformer, tower-defense, match3, action, run-gun, metroidvania, roguelite, cinematic, fighter]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Reuse the browser from earlier checks
+        id: browser-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: starters-browser-${{ runner.os }}-playwright-1.58.2
+      # The game engines too, at the versions the pages pin: the checks then serve them from node_modules, so a slow or
+      # stalled CDN cannot fail a run (the CDN once stalled a page load past 30 s).
+      - name: Install a real browser and the game engines
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2 axe-core@4.14.1 phaser@4.2.1 littlejsengine@1.31.2
+          npx playwright install --with-deps chromium
+      - name: Keep the browser for the next check
+        if: steps.browser-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: starters-browser-${{ runner.os }}-playwright-1.58.2
+      - name: The engine is served from node_modules, not the CDN (${{ matrix.starter }})
+        env:
+          STARTER: ${{ matrix.starter }}
+        run: |
+          node -e '
+            const fs = require("fs"), dir = process.env.STARTER;
+            const pin = fs.readFileSync(dir + "/index.html", "utf8").match(/cdn\.jsdelivr\.net\/npm\/(@?[\w.-]+)@([\d.]+)\//);
+            const have = JSON.parse(fs.readFileSync("node_modules/" + pin[1] + "/package.json", "utf8")).version;
+            if (have !== pin[2]) { console.error(`${dir} pins ${pin[1]}@${pin[2]}, node_modules has ${have}: add it to the install step`); process.exit(1); }
+            console.log(`${dir}: ${pin[1]}@${pin[2]} from node_modules`);'
+      - name: Game loop contract (${{ matrix.starter }})
+        run: node tests/contract.check.mjs ${{ matrix.starter }}
+      - name: Genre rules and a playtest by the bot, with a balance report (${{ matrix.starter }})
+        run: node tests/genre.check.mjs ${{ matrix.starter }}
+      - name: Publish checks (installs, plays offline, the zip runs with no internet) (${{ matrix.starter }})
+        run: node tests/publish.check.mjs ${{ matrix.starter }}
+      - name: Quality (accessibility on every screen, keyboard only, reduced motion, size, freezes, memory) (${{ matrix.starter }})
+        run: node tests/quality.check.mjs ${{ matrix.starter }}
+      - name: The zip for itch.io or any static host
+        run: node tools/package.mjs ${{ matrix.starter }} --out dist
+      - name: Keep the zip (download it from this run)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zip-${{ matrix.starter }}
+          path: dist/*.zip
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots-${{ matrix.starter }}
+          path: test-results/
+
+  # The starters' shared files (loop, sound, the action core) must be the same in every folder that has them.
+  shared:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Shared files are identical
+        run: node tests/shared.check.mjs
+      - name: A new repository from an action starter renames every save slot and keeps only its own CI job
+        run: |
+          node tools/new-game.mjs --from action --name test-blade --title "Test Blade" --repo "$RUNNER_TEMP/test-blade"
+          cd "$RUNNER_TEMP/test-blade"
+          grep -q 'SLUG = "test-blade"' test-blade/src/main.js
+          if grep -q 'arc-blade' test-blade/src/main.js; then echo "an arc-blade save slot is left"; exit 1; fi
+          grep -q 'starter: \[test-blade\]' .github/workflows/checks.yml
+          if grep -q 'new-game.mjs --from\|shared.check' .github/workflows/checks.yml; then echo "a job for the starters is left"; exit 1; fi
+
+  # A new game made with tools/new-game.mjs, in a repository of its own, must pass every check as it is made.
+  new-game:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Reuse the browser from earlier checks
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: starters-browser-${{ runner.os }}-playwright-1.58.2
+      # The game engines too, at the versions the pages pin: the checks then serve them from node_modules, so a slow or
+      # stalled CDN cannot fail a run (the CDN once stalled a page load past 30 s).
+      - name: Install a real browser and the game engines
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.58.2 axe-core@4.14.1 phaser@4.2.1 littlejsengine@1.31.2
+          npx playwright install --with-deps chromium
+      - name: Make "Cave Run" from the platformer, as a new repository
+        run: node tools/new-game.mjs --from platformer --name cave-run --title "Cave Run" --repo "$RUNNER_TEMP/cave-run"
+      - name: Every check, inside the new repository
+        working-directory: ${{ runner.temp }}/cave-run
+        run: |
+          ln -s "$GITHUB_WORKSPACE/node_modules" node_modules
+          grep -q '"cave-run-save-v1"' cave-run/src/main.js
+          grep -q 'starter: \[cave-run\]' .github/workflows/checks.yml
+          if grep -q 'new-game.mjs --from' .github/workflows/checks.yml; then echo "the new-game job was copied"; exit 1; fi
+          for c in contract genre publish quality; do node tests/$c.check.mjs cave-run || exit 1; done

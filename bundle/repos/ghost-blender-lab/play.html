@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arena run — a playable blockout</title>
+<link rel="icon" href="data:,">
+<!-- The Blender-made level (assets/arena-blockout.glb) and crate (assets/supply-crate.glb) as a game: start at the
+     level's MK_spawn marker, reach MK_goal up the ramp, avoid the lava, crates sit in the PROP_* slots.
+     It follows the game loop contract of ghost-skills (game-loop-contract) and ghost-game-template:
+     title / playing / paused / over, buttons Play, Pause, Resume, Play again, a read-only window.game. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #dde4ea; font: 16px/1.4 system-ui, sans-serif; color: #111; }
+  canvas { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; touch-action: none; }
+  #hud { position: fixed; top: 8px; left: 8px; z-index: 1; display: flex; gap: 16px; padding: 8px 16px; font-variant-numeric: tabular-nums;
+    background: rgba(255, 255, 255, 0.85); border-radius: 8px; pointer-events: none; }
+  button { min-height: 44px; min-width: 44px; padding: 10px 24px; border: 0; border-radius: 8px; font: 600 16px system-ui, sans-serif;
+    color: #fff; background: #2f6fde; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #111; outline-offset: 2px; }
+  #pause-btn { position: fixed; top: 8px; right: 8px; z-index: 1; color: #111; background: rgba(255, 255, 255, 0.9); }
+  #pause-btn[hidden], .screen[hidden] { display: none; }
+  .screen { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px;
+    text-align: center; background: rgba(221, 228, 234, 0.78); }
+  .screen h1, .screen h2, .screen p { margin: 0; }
+  #help { position: fixed; bottom: 8px; left: 8px; right: 8px; z-index: 1; margin: 0; padding: 8px 16px; text-align: center; font-size: 14px;
+    background: rgba(255, 255, 255, 0.85); border-radius: 8px; pointer-events: none; }
+</style>
+<script type="importmap">
+  { "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+  } }
+</script>
+</head>
+<body>
+<div id="hud"><span id="time">Time: 60</span><span id="best">Best: -</span></div>
+<button id="pause-btn" type="button" data-action="pause" hidden>Pause</button>
+<p id="help">Arrow keys / WASD, or tap where to go. Reach the gold ring on the platform. Lava sends you back.</p>
+<section id="screen-title" class="screen"><h1>Arena run</h1><p>Up the ramp to the gold ring, before time runs out.</p>
+  <button type="button" data-action="play">Play</button></section>
+<section id="screen-paused" class="screen" hidden><h2>Paused</h2><button type="button" data-action="resume">Resume</button></section>
+<section id="screen-over" class="screen" hidden><h2 id="over-title">Time's up</h2><p id="over-text"></p>
+  <button type="button" data-action="again">Play again</button></section>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+// ---- tuning ----
+const STEP = 1 / 60;           // fixed simulation step
+const SPEED = 3;               // m/s
+const RADIUS = 0.25;           // the player's footprint (corners are tested)
+const STEP_UP = 0.35;          // the highest step the player can walk up; walls, crates and the platform edge are higher
+const ROUND = Math.min(600, Math.max(1, Number(new URLSearchParams(location.search).get("round")) || 60));
+const SAVE_KEY = "arena-run-save-v1";
+
+let state = {};
+try { state = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}") || {}; } catch { state = {}; }
+const save = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {} };
+
+// ---- renderer, fixed camera ----
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+renderer.domElement.setAttribute("role", "img");
+renderer.domElement.setAttribute("aria-label", "A walled arena seen from above: a ramp leads to a gold ring on a raised platform.");
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdde4ea);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9a7a, 1.4));
+const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+sun.position.set(6, 14, 8);
+scene.add(sun);
+
+// ---- level ----
+const loader = new GLTFLoader();
+const [level, crate, scout] = await Promise.all(["assets/arena-blockout.glb", "assets/supply-crate.glb", "assets/scout.glb"].map((u) => loader.loadAsync(u)));
+scene.add(level.scene);
+level.scene.updateMatrixWorld(true);
+const node = (name) => level.scene.getObjectByName(name);
+const spawn = node("MK_spawn").getWorldPosition(new THREE.Vector3());
+const goal = node("MK_goal").getWorldPosition(new THREE.Vector3());
+const solids = [];
+level.scene.traverse((o) => { if (o.isMesh) solids.push(o); });
+level.scene.traverse((o) => {
+  if (!o.isMesh && /^PROP_supply_crate_/.test(o.name)) {
+    const c = crate.scene.clone(true);
+    c.position.copy(o.getWorldPosition(new THREE.Vector3()));
+    c.quaternion.copy(o.getWorldQuaternion(new THREE.Quaternion()));
+    scene.add(c);
+    c.updateMatrixWorld(true);
+    c.traverse((m) => { if (m.isMesh) solids.push(m); });
+  }
+});
+const ring = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.07, 10, 32), new THREE.MeshLambertMaterial({ color: 0xf2b705, emissive: 0x6b4f00 }));
+ring.rotation.x = -Math.PI / 2;
+ring.position.copy(goal).add(new THREE.Vector3(0, 0.05, 0));
+scene.add(ring);
+// The player is the rigged scout (assets-src/blender/scout): Idle standing, Walk under WALK_MAX m/s, Run above,
+// cross-faded, facing the way it moves. The model faces +Z.
+const player = scout.scene;
+scene.add(player);
+const mixer = new THREE.AnimationMixer(player);
+const clips = Object.fromEntries(scout.animations.map((c) => [c.name, mixer.clipAction(c)]));
+const WALK_MAX = 2;            // m/s
+let anim = "Idle", speedNow = 0, facing = 0;
+clips.Idle.play();
+function animate(dt) {
+  const want = speedNow < 0.1 ? "Idle" : speedNow < WALK_MAX ? "Walk" : "Run";
+  if (want !== anim) { clips[want].reset().fadeIn(0.15).play(); clips[anim].fadeOut(0.15); anim = want; }
+  if (want !== "Idle") clips[want].timeScale = want === "Walk" ? Math.max(0.5, speedNow / 1.4) : speedNow / SPEED;
+  mixer.update(dt);
+}
+
+// Fixed camera framing the whole level.
+const box = new THREE.Box3().setFromObject(level.scene);
+const centre = box.getCenter(new THREE.Vector3());
+const radius = box.getSize(new THREE.Vector3()).length() / 2;
+
+// ---- the ground under a point: highest surface straight below, and whether it is lava ----
+const ray = new THREE.Raycaster();
+const DOWN = new THREE.Vector3(0, -1, 0);
+function ground(x, z) {
+  ray.set(new THREE.Vector3(x, 20, z), DOWN);
+  const hit = ray.intersectObjects(solids, false)[0];
+  return hit ? { y: hit.point.y, lava: hit.object.material?.name === "M_BLK_hazard" } : null;
+}
+// Can the player stand at (x, z) coming from height y? Every corner of the footprint must be at most STEP_UP higher.
+function standAt(x, z, y) {
+  const centreG = ground(x, z);
+  if (!centreG) return null;
+  for (const [dx, dz] of [[RADIUS, RADIUS], [RADIUS, -RADIUS], [-RADIUS, RADIUS], [-RADIUS, -RADIUS]]) {
+    const g = ground(x + dx, z + dz);
+    if (!g || g.y - y > STEP_UP) return null;
+  }
+  return centreG;
+}
+
+// ---- screens: title -> playing <-> paused -> over ----
+let screen = "title", result = null, timeLeft = ROUND, target = null, frames = 0, ready = false;
+const pos = new THREE.Vector3();
+const held = new Set();
+const pauseBtn = document.getElementById("pause-btn");
+function setScreen(next) {
+  screen = next;
+  for (const s of ["title", "paused", "over"]) document.getElementById(`screen-${s}`).hidden = s !== next;
+  pauseBtn.hidden = next !== "playing";
+  document.querySelector(`#screen-${next} button`)?.focus({ preventScroll: true });
+}
+function startRun() {
+  pos.copy(spawn);
+  target = null;
+  timeLeft = ROUND;
+  result = null;
+  setScreen("playing");
+}
+function endRun(how) {
+  result = how;
+  if (how === "won") {
+    const t = +(ROUND - timeLeft).toFixed(2);
+    if (!(state.best <= t)) { state.best = t; save(); }
+  }
+  document.getElementById("over-title").textContent = { won: "You made it", lava: "Lava!", time: "Time's up" }[how];
+  document.getElementById("over-text").textContent = how === "won" ? `${(ROUND - timeLeft).toFixed(1)} s. Best ${state.best} s.` : "Try the ramp.";
+  setScreen("over");
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("button[data-action]")?.dataset.action;
+  if (a === "play" || a === "again") startRun();
+  else if (a === "pause") setScreen("paused");
+  else if (a === "resume") setScreen("playing");
+});
+const KEYS = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
+addEventListener("keydown", (e) => {
+  if (KEYS[e.code]) { held.add(e.code); if (screen === "playing") e.preventDefault(); return; }
+  if ((e.code === "Escape" || e.code === "KeyP") && (screen === "playing" || screen === "paused")) setScreen(screen === "playing" ? "paused" : "playing");
+  else if (!(e.target instanceof HTMLButtonElement) && (e.code === "Enter" || e.code === "Space") && (screen === "title" || screen === "over")) startRun();
+});
+addEventListener("keyup", (e) => held.delete(e.code));
+addEventListener("blur", () => held.clear());
+document.addEventListener("visibilitychange", () => { if (document.hidden && screen === "playing") setScreen("paused"); });
+const ndc = new THREE.Vector2();
+renderer.domElement.addEventListener("pointerdown", (e) => {
+  if (screen !== "playing") return;
+  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(solids, false)[0];
+  if (hit) target = new THREE.Vector2(hit.point.x, hit.point.z);
+});
+
+// ---- one fixed step of the rules ----
+function move(dx, dz) {
+  const tries = [[dx, dz], [dx, 0], [0, dz]]; // slide along a wall when the straight move is blocked
+  for (const [mx, mz] of tries) {
+    if (!mx && !mz) continue;
+    const g = standAt(pos.x + mx, pos.z + mz, pos.y);
+    if (g) { pos.set(pos.x + mx, g.y, pos.z + mz); return true; }
+  }
+  return false;
+}
+function stepGame(dt) {
+  const was = pos.clone();
+  stepMove(dt);
+  const dx = pos.x - was.x, dz = pos.z - was.z, moved = Math.hypot(dx, dz) / dt;
+  speedNow += (moved - speedNow) * Math.min(1, dt * 12);     // smoothed, so one blocked step does not flicker
+  if (moved > 0.05) facing = Math.atan2(dx, dz);
+  const g = ground(pos.x, pos.z);
+  if (g?.lava) return endRun("lava");
+  if (Math.hypot(pos.x - goal.x, pos.z - goal.z) < 0.5 && Math.abs(pos.y - goal.y) < 0.3) return endRun("won");
+  timeLeft = Math.max(0, timeLeft - dt);
+  if (timeLeft === 0) endRun("time");
+}
+function stepMove(dt) {
+  let kx = 0, kz = 0;
+  for (const c of held) { kx += KEYS[c][0]; kz += KEYS[c][1]; }
+  if (kx || kz) {
+    target = null;
+    const l = Math.hypot(kx, kz);
+    move((kx / l) * SPEED * dt, (kz / l) * SPEED * dt);
+  } else if (target) {
+    const dx = target.x - pos.x, dz = target.y - pos.z, d = Math.hypot(dx, dz);
+    const sp = Math.min(SPEED, 0.6 + d * 3);                 // slow down over the last metre: the scout walks in
+    if (d < 0.05 || !move((dx / d) * Math.min(sp * dt, d), (dz / d) * Math.min(sp * dt, d))) target = null;
+  }
+}
+
+// ---- the route check: a grid search with the same standing rule (used by tools/check_play.mjs) ----
+function findPath(cell = 0.25) {
+  const key = (i, j) => `${i},${j}`;
+  const toXZ = (i, j) => [box.min.x + (i + 0.5) * cell, box.min.z + (j + 0.5) * cell];
+  const ni = Math.floor((box.max.x - box.min.x) / cell), nj = Math.floor((box.max.z - box.min.z) / cell);
+  const start = [Math.floor((spawn.x - box.min.x) / cell), Math.floor((spawn.z - box.min.z) / cell)];
+  const seen = new Map([[key(...start), { from: null, y: spawn.y, ij: start }]]);
+  const queue = [start];
+  while (queue.length) {
+    const [i, j] = queue.shift();
+    const here = seen.get(key(i, j));
+    const [x, z] = toXZ(i, j);
+    if (Math.hypot(x - goal.x, z - goal.z) < 0.4 && Math.abs(here.y - goal.y) < 0.3) {
+      const path = [];
+      for (let n = here; n; n = n.from ? seen.get(n.from) : null) path.unshift(toXZ(...n.ij));
+      return path;
+    }
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const a = i + di, b = j + dj;
+      if (a < 0 || b < 0 || a >= ni || b >= nj || seen.has(key(a, b))) continue;
+      const [nx, nz] = toXZ(a, b);
+      const g = standAt(nx, nz, here.y);
+      if (!g || g.lava) continue;
+      seen.set(key(a, b), { from: key(i, j), y: g.y, ij: [a, b] });
+      queue.push([a, b]);
+    }
+  }
+  return null;
+}
+
+// ---- read-only debug object (the checks read it; the game never does) ----
+const xyz = (v) => ({ x: +v.x.toFixed(3), y: +v.y.toFixed(3), z: +v.z.toFixed(3) });
+Object.defineProperty(window, "game", { value: Object.freeze({
+  get screen() { return screen; }, get score() { return state.best ?? 0; }, get level() { return 1; },
+  get result() { return result; }, get timeLeft() { return timeLeft; }, get ready() { return ready; }, get frames() { return frames; },
+  get player() { return xyz(pos); }, get anim() { return anim; }, get facing() { return +facing.toFixed(3); },
+  get speed() { return +speedNow.toFixed(2); }, get spawn() { return xyz(spawn); }, get goal() { return xyz(goal); },
+  findPath, // the route the check walks
+  placeAt(x, z) { // put the player somewhere standable (checks only); returns false if nobody can stand there
+    const g = ground(x, z);
+    if (!g || !standAt(x, z, g.y)) return false;
+    pos.set(x, g.y, z);
+    return true;
+  },
+  stepToward(x, z, seconds) { // walk toward (x, z) for some seconds with the game's own movement (checks only)
+    target = new THREE.Vector2(x, z);
+    for (let t = 0; t < seconds && screen === "playing" && target; t += STEP) stepGame(STEP);
+  },
+}) });
+
+// ---- loop ----
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  // Fit the level in the narrower of the two fields of view (portrait phones are narrow side to side).
+  const v = THREE.MathUtils.degToRad(camera.fov), h = 2 * Math.atan(Math.tan(v / 2) * camera.aspect);
+  const dist = (radius / Math.sin(Math.min(v, h) / 2)) * 0.8;
+  camera.position.copy(centre).add(new THREE.Vector3(0, 0.85, 0.75).normalize().multiplyScalar(dist));
+  camera.lookAt(centre);
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize);
+resize();
+pos.copy(spawn);
+const clock = new THREE.Clock();
+let acc = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.25);
+  acc += dt;
+  let stepped = 0;
+  while (acc >= STEP) { if (screen === "playing") { stepGame(STEP); stepped++; } acc -= STEP; }
+  if (screen !== "playing") speedNow = 0;
+  if (screen !== "paused") animate(screen === "playing" ? stepped * STEP : dt); // a paused scout stands still
+  player.position.set(pos.x, pos.y, pos.z);
+  player.rotation.y = facing;
+  ring.rotation.z += screen === "paused" ? 0 : 0.01;
+  document.getElementById("time").textContent = `Time: ${Math.ceil(timeLeft)}`;
+  document.getElementById("best").textContent = `Best: ${state.best ?? "-"}${state.best ? " s" : ""}`;
+  renderer.render(scene, camera);
+  frames++;
+  ready = true;
+});
+setScreen("title");
+</script>
+</body>
+</html>

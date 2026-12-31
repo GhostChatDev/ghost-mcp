@@ -1,0 +1,11 @@
+// Pictures from the page: node film.mjs film out/ [pictures]   a turn of the thing (then ffmpeg makes a video of them)
+//                         node film.mjs sprite out/ [views]     small see-through pictures from all sides, real pixels
+import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import { fileURLToPath } from "node:url";
+const { chromium } = await import("playwright").catch(() => { console.log("Needs playwright: npm install playwright && npx playwright install chromium"); process.exit(1); });
+const [what = "film", out = "out", n = what === "film" ? 120 : 8] = process.argv.slice(2), here = path.dirname(fileURLToPath(import.meta.url)), types = { ".js": "text/javascript", ".html": "text/html" };
+const server = http.createServer((q, a) => { const f = path.join(here, path.normalize(decodeURIComponent(new URL(q.url, "http://x").pathname))); if (!f.startsWith(here) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return a.writeHead(404).end(); a.writeHead(200, { "content-type": types[path.extname(f)] ?? "application/octet-stream" }); fs.createReadStream(f).pipe(a); }).listen(0, "127.0.0.1", async () => {
+  const b = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }), p = await b.newPage(), wrong = []; p.on("pageerror", (e) => wrong.push(e.message)); p.on("console", (m) => /ERROR|error/.test(m.text()) && m.type() === "error" && wrong.push(m.text().slice(0, 300)));
+  await p.goto(`http://127.0.0.1:${server.address().port}/index.html?${what === "film" ? "w=1800&h=2000" : "w=200&h=222&thick=5.6&thin=3.6&white=.8&clear=1"}`); await p.waitForFunction("window.ready", null, { timeout: 20000 }).catch(() => wrong.push("the page never got ready"));
+  fs.mkdirSync(out, { recursive: true }); if (!wrong.length) for (let i = 0; i < +n; i++) { const u = await p.evaluate((t) => { shot(t); return document.getElementById("c").toDataURL("image/png"); }, i / +n); fs.writeFileSync(path.join(out, String(i).padStart(3, "0") + ".png"), Buffer.from(u.split(",")[1], "base64")); }
+  console.log(wrong.length ? "WRONG: " + wrong[0] : `${n} pictures in ${out}`); await b.close(); server.close(); process.exitCode = wrong.length ? 1 : 0;
+});

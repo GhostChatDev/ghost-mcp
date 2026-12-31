@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Courier City: open-world city starter</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#f2b705">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud" aria-live="polite"><span id="cash">$0</span><span id="heat">Heat ☆☆☆</span><span id="strikes">Strikes left 3</span><span id="best">Best $0</span></div>
+  <div id="info"><span id="arrow" aria-hidden="true">▲</span><span id="job"></span><span id="clock"></span></div>
+  <div id="banner" aria-live="assertive"></div>
+  <div id="stick" aria-hidden="true" hidden></div>
+  <div id="touch"><button type="button" data-key="KeyH">Horn</button><button type="button" data-key="Space">Brake</button><button type="button" data-key="KeyE" class="main">Car</button></div>
+  <button id="pause-btn" type="button" data-action="pause" hidden>Pause</button>
+  <section id="screen-title" class="screen" aria-labelledby="t"><h1 id="t">Courier City</h1>
+    <p>Run parcels across a city that never ends. Take the van, beat the clock, and keep your heat down:<br>
+      take someone's car or hit someone and the police come for you. Stop next to them and you are busted.<br>
+      Move or drive: WASD or arrows. Car in or out: E. Handbrake: Space. Horn: H. Camera: mouse (click the game) or Z / C.<br>
+      On a phone: left thumb moves or drives, right thumb turns the camera.</p>
+    <button type="button" data-action="play">Play</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Low poly</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-paused" class="screen" hidden><h2>Paused</h2><button type="button" data-action="resume">Resume</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Low poly</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-over" class="screen" hidden><h2 id="over-title">Shift over</h2><p id="over-text"></p>
+    <button type="button" data-action="again">Play again</button></section>
+  <p id="no-webgl" hidden>This game needs WebGL2, which this browser does not offer.</p>
+  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/offline.js"></script>
+</body>
+</html>

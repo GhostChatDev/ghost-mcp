@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Breach Line: shooter starter</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#2f8f9d">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud" aria-live="polite"><span id="hp">Health 100</span><span id="ammo">Ammo 30 / 90</span><span id="score">Score 0</span><span id="best">Best 0</span></div>
+  <div id="info"></div>
+  <ol id="feed" aria-live="polite"></ol>
+  <div id="banner" aria-live="assertive"></div>
+  <div id="cross" aria-hidden="true"></div>
+  <div id="hurt" aria-hidden="true"></div>
+  <div id="stick" aria-hidden="true" hidden></div>
+  <div id="touch"><button type="button" data-key="KeyR">Reload</button><button type="button" data-key="Space" class="fire">Fire</button></div>
+  <button id="pause-btn" type="button" data-action="pause" hidden>Pause</button>
+  <section id="screen-title" class="screen" aria-labelledby="t"><h1 id="t">Breach Line</h1>
+    <p>Kestrel against Ashen. Take the core, clear the relay, or train on the range.<br>
+      Move: WASD or arrows. Look: mouse (click the game) or Q / E. Fire: click, Space or J. Reload: R. Walk: Shift.<br>
+      On a phone: left thumb moves, right thumb looks, buttons fire and reload.</p>
+    <button type="button" data-action="play">Play</button>
+    <div class="row"><button type="button" class="quiet" data-action="mode">Mode: Rounds</button>
+      <button type="button" class="quiet" data-action="look">Look: Low poly</button></div>
+    <div class="row"><button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-paused" class="screen" hidden><h2>Paused</h2><button type="button" data-action="resume">Resume</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Low poly</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-over" class="screen" hidden><h2 id="over-title">Game over</h2><p id="over-text"></p>
+    <button type="button" data-action="again">Play again</button></section>
+  <p id="no-webgl" hidden>This game needs WebGL2, which this browser does not offer.</p>
+  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/offline.js"></script>
+</body>
+</html>

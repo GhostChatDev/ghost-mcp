@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ink lines in 3D</title>
+<style>html,body{margin:0;height:100%;background:#e9dcc0;overflow:hidden}canvas{display:block;touch-action:none;cursor:grab}</style><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// Turn it with a finger. For film.mjs: ?w=1800&h=2000 gives a fixed size and shot(t, turn) one picture.
+import * as THREE from "three"; import { inkRenderer } from "./ink.js"; import { build } from "./old-house.js";
+const q = new URLSearchParams(location.search), fixed = q.has("w"), dpr = fixed ? 1 : Math.min(2, devicePixelRatio || 1), w = +q.get("w") || Math.round(innerWidth * dpr), h = +q.get("h") || Math.round(innerHeight * dpr), c = document.getElementById("c"), k = Math.min(w, h * 0.9) / 900;
+if (!fixed) c.style.cssText = "width:100vw;height:100dvh";
+const R = inkRenderer(c, w, h, { thick: (+q.get("thick") || 5) * k, thin: (+q.get("thin") || 1.9) * k, white: +(q.get("white") ?? 1) }), scene = new THREE.Scene(), { world, live } = build(R.part), cam = new THREE.PerspectiveCamera(24, w / h, 0.1, 200), far = Math.max(1, 0.9 * h / w); scene.add(world); R.set("clear", +q.get("clear") || 0);
+cam.position.set(0, 7.2 * far, 23 * far); cam.lookAt(0, 2.6, 0); let turn = -0.45, down = null;
+window.shot = (t, part = t) => { live(t); world.rotation.y = -0.45 + part * Math.PI * 2; R.draw(scene, cam); return true; }; shot(0); window.ready = true;
+if (!fixed) { c.onpointerdown = (e) => { down = e.clientX; c.setPointerCapture(e.pointerId); }; c.onpointermove = (e) => { if (down === null) return; turn += (e.clientX - down) * 0.008; down = e.clientX; }; c.onpointerup = c.onpointercancel = () => { down = null; };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches, loop = (t) => { if (down === null && !still) turn += 0.005; live(still ? 0 : (t / 7000) % 1); world.rotation.y = turn; R.draw(scene, cam); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+</script></html>

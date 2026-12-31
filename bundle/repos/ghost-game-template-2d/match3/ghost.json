@@ -1,0 +1,6 @@
+{
+  "genre": "match3",
+  "bot": "match3",
+  "slug": "gem-swap",
+  "engine": "phaser"
+}

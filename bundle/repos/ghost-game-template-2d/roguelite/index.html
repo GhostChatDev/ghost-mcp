@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hollow Descent: a run-based starter</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#1d3a34">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "phaser": "https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.esm.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="game" role="img" aria-label="A side view of a cave that goes down floor by floor: a caped swordsman, ghouls, bone archers, bats and brutes, gold and flasks."></div>
+  <div id="hud"><div class="bar" aria-hidden="true"><div id="life"></div></div><span id="score" aria-live="polite">Score 0</span><span id="floor">Floor 1/3</span><span id="knives">Knives 4</span><span id="time">Time 600</span><span id="best">Best 0</span></div>
+  <div id="boss" hidden><span>Warden</span><div class="bar" aria-hidden="true"><div id="boss-life"></div></div></div>
+  <div id="touch"><button type="button" data-key="KeyL">Knife</button><button type="button" data-key="KeyK">Roll</button><button type="button" data-key="KeyJ">Sword</button><button type="button" data-key="Space" class="main">Jump</button></div>
+  <div id="pick" hidden><h2>Take one boon</h2><div class="row"><button type="button"><b></b><span></span></button><button type="button"><b></b><span></span></button><button type="button"><b></b><span></span></button></div></div>
+  <button id="pause-btn" type="button" data-action="pause" hidden>Pause</button>
+  <section id="screen-title" class="screen" aria-labelledby="t"><h1 id="t">Hollow Descent</h1>
+    <p>Go down three floors of the hollow. Every run digs them in a new order. You have one life: roll through what you
+      cannot block, take one boon after each floor, and bring down the Warden at the bottom.</p>
+    <p class="keys">Move: arrows or A / D. Jump: Space or Z. Sword: J or X (three hits in a row). Roll: K, C or Shift
+      (nothing hurts you mid-roll). Knife: L or V. Boons: 1, 2, 3 or a tap. On a phone: a finger low on the game walks
+      toward it, high jumps; the buttons do the rest.</p>
+    <button type="button" data-action="play">Play</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Pixel</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-paused" class="screen" hidden><h2>Paused</h2><button type="button" data-action="resume">Resume</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Pixel</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-over" class="screen" hidden><h2 id="over-title">Game over</h2><p id="over-text"></p>
+    <button type="button" data-action="again">Play again</button></section>
+  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/offline.js"></script>
+</body>
+</html>

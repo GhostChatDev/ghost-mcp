@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- The first version: everything works, and nobody enjoys it. look.mjs finds its hard faults. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shed 12</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; color: #333; }
+  .top img { width: 100%; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 10px; }
+  .hint { color: #aaa; font-size: 11px; }
+  nav a { margin-right: 8px; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; }
+  td, th { border: 1px solid #ddd; padding: 6px; text-align: left; font-size: 13px; }
+  button { background: #7fb2e5; color: #fff; border: 0; border-radius: 4px; padding: 5px 10px; font-size: 12px; }
+  button:focus, input:focus { outline: none; }
+  button:disabled { background: #ccc; }
+  input { padding: 5px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="top"><img src="/shed.svg"></div>
+<div class="wrap">
+  <h2>Welcome to Shed 12 Tool Management</h2>
+  <nav><a href="/before">Home</a><a href="/rules">Rules</a><a href="/members">Members</a><a href="#">Help</a></nav>
+  <p class="hint">Please use the table below to manage your loans. Items marked as unavailable cannot be selected.</p>
+  <input id="q" placeholder="Search">
+  <table>
+    <thead><tr><th>ID</th><th>Item</th><th>Status</th><th>Borrower</th><th>Return date</th><th>Action</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<script>
+  const tools = [["Drill", ""], ["Ladder", ""], ["Hand saw", "Mira"], ["Wheelbarrow", ""], ["Spirit level", ""], ["Bar clamps", "Tomasz"], ["Hammer", ""], ["Spade", "You"]];
+  function show() {
+    const q = document.getElementById("q").value.toLowerCase();
+    document.getElementById("rows").innerHTML = tools.map(([n, w], i) => n.toLowerCase().includes(q) ? `<tr><td>${i + 1}</td><td>${n}</td><td>${w ? "UNAVAILABLE" : "AVAILABLE"}</td><td>${w || "null"}</td><td>${w ? "2026-12-28T00:00" : ""}</td><td><button ${w ? "disabled" : ""} onclick="take(${i})">Submit</button></td></tr>` : "").join("");
+  }
+  function take(i) { tools[i][1] = "You"; alert("Success"); show(); }
+  document.getElementById("q").oninput = show; show();
+  startStatistics();
+</script>
+</body>
+</html>

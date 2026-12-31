@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Meteor Dodge — LittleJS starter</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#d9734d">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "littlejsengine": "https://cdn.jsdelivr.net/npm/littlejsengine@1.31.2/dist/littlejs.esm.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="hud"><span id="score" aria-live="polite">Score: 0</span><span id="lives">Lives: 3</span><span id="best">Best: 0</span></div>
+  <button id="pause-btn" type="button" data-action="pause" hidden>Pause</button>
+  <section id="screen-title" class="screen" aria-labelledby="t"><h1 id="t">Meteor Dodge</h1>
+    <p>Dodge the meteors for 30 seconds. Every second counts.<br>Arrow keys or WASD, or touch and drag.</p>
+    <button type="button" data-action="play">Play</button>
+    <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+    <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></section>
+  <section id="screen-paused" class="screen" hidden><h2>Paused</h2><button type="button" data-action="resume">Resume</button>
+    <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+    <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></section>
+  <section id="screen-over" class="screen" hidden><h2 id="over-title">Game over</h2><p id="over-text"></p>
+    <button type="button" data-action="again">Play again</button></section>
+  <div id="game" role="img" aria-label="A ship at the bottom dodges meteors falling from the top."></div>
+  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/offline.js"></script>
+</body>
+</html>

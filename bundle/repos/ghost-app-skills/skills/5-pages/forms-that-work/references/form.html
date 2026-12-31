@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Example of the skill forms-that-work. Halfway Bikes is an invented shop. Works without JavaScript too: then it is one long form. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a bike repair</title>
+<style>
+  :root { --ink: #16231f; --green: #0a5a49; --quiet: #50605b; --line: #7d8c87; --bad: #b3141b; --lamp: #ffd02e; --mist: #eaf1ee }
+  * { box-sizing: border-box } [hidden] { display: none !important }
+  body { margin: 0; color: var(--ink); background: #fff; font: 1.0625rem/1.5 system-ui, "Segoe UI", Roboto, sans-serif }
+  .page { max-width: 62rem; margin: auto; padding: 1.25rem; display: grid; gap: 2.5rem }
+  h1 { font-size: 1.9rem; line-height: 1.15; margin: 0 0 1.25rem; letter-spacing: -.01em }
+  h2 { font-size: 1.35rem; margin: 0 0 1rem } h2:focus { outline: none }
+  form { max-width: 34rem }
+  .way { display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; margin: 0 0 .4rem; padding: 0; list-style: none }
+  .way li { height: .5rem; background: var(--mist); border-radius: 1rem } .way li.on { background: var(--green) }
+  .count { margin: 0 0 1.5rem; color: var(--quiet) }
+  section { margin-bottom: 1.5rem }
+  .field { margin: 0 0 1.4rem; padding: 0; border: 0; min-width: 0 }
+  label.top, legend { display: block; font-weight: 650; padding: 0; margin-bottom: .3rem }
+  .hint { color: var(--quiet); margin: 0 0 .4rem; font-size: 1rem }
+  input:not([type=radio]), select, textarea { width: 100%; font: inherit; color: inherit; background: #fff; border: 1.5px solid var(--line); border-radius: .4rem; padding: .7rem .75rem; min-height: 3.1rem }
+  textarea { display: block; min-height: 7rem; resize: vertical }
+  .pick { display: flex; align-items: center; gap: .7rem; border: 1.5px solid var(--line); border-radius: .4rem; padding: .3rem .8rem; min-height: 3.1rem; margin-bottom: .45rem; cursor: pointer }
+  .pick input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--green) }
+  .pick:has(:checked) { border-color: var(--green); background: var(--mist); box-shadow: inset 0 0 0 1px var(--green) }
+  :is(input, select, textarea, button, a):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--lamp) }
+  [aria-invalid=true]:not(fieldset) { border: 2.5px solid var(--bad) } fieldset[aria-invalid=true] { border-left: 4px solid var(--bad); padding-left: .8rem }
+  .error { color: var(--bad); font-weight: 650; margin: .35rem 0 0 } .error:empty { display: none } .error::before { content: "! "; font-weight: 900 }
+  .go { display: flex; gap: .75rem; flex-wrap: wrap }
+  button { font: inherit; font-weight: 650; min-height: 3.2rem; padding: 0 1.4rem; border-radius: .4rem; border: 2px solid var(--green); cursor: pointer; background: #fff; color: var(--green) }
+  button.main { background: var(--green); color: #fff } button[aria-disabled=true] { opacity: .65; cursor: progress }
+  .note { border-left: 6px solid var(--bad); background: #fdf0ef; padding: .8rem 1rem; margin: 0 0 1.5rem } .note:empty { display: none } .note a { color: var(--bad); font-weight: 650; display: block; padding: .3rem 0 }
+  dl { margin: 0 } dl div { display: grid; grid-template-columns: 1fr auto; padding: .65rem 0; border-bottom: 1px solid #cbd6d2 }
+  dt { color: var(--quiet) } dd { margin: 0; grid-column: 1; overflow-wrap: anywhere; white-space: pre-line } dl a { grid-area: 1 / 2 / 3; align-self: center; padding: .7rem 0 .7rem 1rem; color: var(--green) }
+  aside { background: var(--mist); border-radius: .5rem; padding: 1.25rem; align-self: start } aside h2 { font-size: 1.1rem; margin-bottom: .4rem } aside p { margin: 0 0 1rem } aside p:last-child { margin: 0 } aside a { color: var(--green); font-weight: 650; display: inline-block; padding: .55rem 0 }
+  @media (min-width: 52rem) { .page { grid-template-columns: 34rem 1fr; gap: 4rem; padding-top: 3rem } aside { margin-top: 3.9rem } }
+</style>
+</head>
+<body>
+<div class="page">
+<main id="main">
+  <h1>Book a bike repair</h1>
+  <form id="form" method="post" action="/book">
+    <div class="note" id="note" tabindex="-1"></div>
+    <div id="way" hidden><ol class="way" aria-hidden="true"><li></li><li></li><li></li><li></li></ol><p class="count" id="count"></p></div>
+    <input type="hidden" name="key" value="" autocomplete="off">
+
+    <section data-step="bike"><h2 tabindex="-1">Your bike</h2>
+      <fieldset class="field" id="kind" aria-describedby="kind-error"><legend>What kind of bike is it?</legend>
+        <label class="pick"><input type="radio" name="kind" value="City bike"> City bike</label>
+        <label class="pick"><input type="radio" name="kind" value="E-bike"> E-bike</label>
+        <label class="pick"><input type="radio" name="kind" value="Race or gravel"> Race or gravel</label>
+        <label class="pick"><input type="radio" name="kind" value="Child’s bike"> Child’s bike</label>
+        <p class="error" id="kind-error"></p></fieldset>
+      <div class="field"><label class="top" for="problem">What is wrong with it?</label>
+        <p class="hint" id="problem-hint">For example: the chain slips when I ride uphill.</p>
+        <textarea id="problem" name="problem" aria-describedby="problem-hint problem-error"></textarea><p class="error" id="problem-error"></p></div>
+    </section>
+
+    <section data-step="day"><h2 tabindex="-1">The day</h2>
+      <div class="field"><label class="top" for="day">When do you bring it?</label>
+        <p class="hint" id="day-hint">Bring it before 10:00. Most bikes are ready the same day.</p>
+        <select id="day" name="day" aria-describedby="day-hint day-error"><option value="">Choose a day</option><option>Mon 12 January</option><option>Tue 13 January</option><option>Thu 15 January</option><option>Fri 16 January</option></select>
+        <p class="error" id="day-error"></p></div>
+    </section>
+
+    <section data-step="you"><h2 tabindex="-1">You</h2>
+      <div class="field"><label class="top" for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" aria-describedby="name-error"><p class="error" id="name-error"></p></div>
+      <div class="field"><label class="top" for="email">Email</label><p class="hint" id="email-hint">We send the price here before we start.</p>
+        <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="email-hint email-error"><p class="error" id="email-error"></p></div>
+      <div class="field"><label class="top" for="phone">Phone (you can leave this empty)</label><p class="hint" id="phone-hint">Only if we have a question about the bike.</p>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-hint phone-error"><p class="error" id="phone-error"></p></div>
+    </section>
+
+    <section data-step="check" hidden><h2 tabindex="-1">Check and send</h2><dl id="answers"></dl></section>
+    <div class="go"><button class="main" id="go">Send booking</button><button type="button" id="back" hidden>Back</button></div>
+  </form>
+</main>
+<aside><h2>Rather talk?</h2><p>Call <a href="tel:+31205550142">020 555 0142</a><br>Tuesday to Saturday, 9:00 to 17:00</p><h2>What it costs</h2><p>Looking at the bike is free. You get a price by email and say yes or no.</p></aside>
+</div>
+
+<script type="module">
+import { tidy, faults } from "/rules.mjs";
+const $ = id => document.getElementById(id), form = $("form"), go = $("go"), STORE = "repair-form";
+const steps = [...form.querySelectorAll("[data-step]")], names = steps.map(s => s.dataset.step);
+const fieldsOf = step => [...new Set([...step.querySelectorAll("[name]")].map(e => e.name))];
+const values = () => tidy(Object.fromEntries(new FormData(form)));
+const LABELS = { kind: "Bike", problem: "What is wrong", day: "Day", name: "Name", email: "Email", phone: "Phone" };
+let at = 0, sending = false, pressing = false;
+
+form.noValidate = true; $("way").hidden = false; // from here on the script does the checking
+
+// keep what was typed: a reload or a closed laptop loses nothing. Never store passwords or card numbers like this.
+try {
+  const old = JSON.parse(sessionStorage.getItem(STORE) || "{}");
+  for (const [k, v] of Object.entries(old)) { const e = form.elements[k]; if (e && v) e.value = v; }
+} catch { /* storage switched off: the form works without it */ }
+const keep = () => { try { sessionStorage.setItem(STORE, JSON.stringify(Object.fromEntries(new FormData(form)))); } catch { /* same */ } };
+
+function mark(name, words) { // the message stands at the field and is read out with it
+  $(name + "-error").textContent = words || "";
+  if (words) $(name).setAttribute("aria-invalid", "true"); else $(name).removeAttribute("aria-invalid");
+}
+function firstWrong(all, list) { // shows the messages of these fields and goes to the first
+  for (const n of list) mark(n, all[n]);
+  const n = list.find(x => all[x]);
+  if (n) (form.querySelector(`[name="${n}"]:checked`) || form.querySelector(`[name="${n}"]`)).focus();
+  return n;
+}
+
+function show(name, focus = true) {
+  let to = Math.max(0, names.indexOf(name));
+  const all = faults(values()), gap = steps.findIndex(s => fieldsOf(s).some(n => all[n]));
+  if (gap >= 0 && to > gap) to = gap; // no jumping over an unfinished step
+  at = to;
+  steps.forEach((s, i) => { s.hidden = i !== at; });
+  document.querySelectorAll(".way li").forEach((li, i) => li.classList.toggle("on", i <= at));
+  $("count").textContent = `Step ${at + 1} of ${steps.length}`;
+  document.title = `${steps[at].querySelector("h2").textContent} (step ${at + 1} of ${steps.length}), book a bike repair`;
+  $("back").hidden = at === 0; go.textContent = at === steps.length - 1 ? "Send booking" : "Next"; $("note").textContent = "";
+  if (at === steps.length - 1) answers();
+  if (location.hash.slice(1) !== names[at]) history.replaceState(null, "", "#" + names[at]);
+  if (focus) steps[at].querySelector("h2").focus();
+}
+function answers() {
+  const v = values();
+  $("answers").replaceChildren(...Object.keys(LABELS).map(k => {
+    const row = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd"), a = document.createElement("a");
+    dt.textContent = LABELS[k]; dd.textContent = v[k] || "Left empty"; // textContent, so typed < and > stay letters
+    a.href = "#" + steps.find(s => fieldsOf(s).includes(k)).dataset.step; a.textContent = "Change"; a.setAttribute("aria-label", "Change: " + LABELS[k]);
+    row.append(dt, dd, a); return row;
+  }));
+}
+
+form.addEventListener("input", e => { keep(); const n = e.target.name; if (n && $(n)?.getAttribute("aria-invalid")) mark(n, faults(values())[n]); });
+// A message that appears while a finger is on the button pushes the button away, and the press is lost. So: not while pressing.
+addEventListener("pointerdown", e => { pressing = !!e.target.closest("button, a"); }); for (const over of ["click", "keydown"]) addEventListener(over, () => { pressing = false; });
+form.addEventListener("focusout", e => { const n = e.target.name; if (!pressing && n && LABELS[n] && String(values()[n])) mark(n, faults(values())[n]); }); // not on empty ones: they are not finished yet
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+$("back").onclick = () => { location.hash = names[at - 1]; };
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const all = faults(values());
+  if (firstWrong(all, fieldsOf(steps[at]).filter(n => LABELS[n]))) return;
+  if (at < steps.length - 1) { location.hash = names[at + 1]; return; }
+  if (sending) return; // second press of an eager finger
+  sending = true; go.setAttribute("aria-disabled", "true"); go.textContent = "Sending"; $("note").textContent = "";
+  try {
+    const answer = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)), headers: { accept: "application/json" }, signal: AbortSignal.timeout(15000) });
+    const data = await answer.json();
+    if (answer.ok) return done(data.number);
+    if (answer.status === 409) { $("note").textContent = data.message; $("note").focus(); return; } // sent before, then changed
+    if (answer.status !== 422) throw new Error(String(answer.status));
+    const step = steps.find(s => fieldsOf(s).some(n => data.errors[n])); // the server knows more, for example that the day is full
+    history.pushState(null, "", "#" + step.dataset.step); show(step.dataset.step, false);
+    firstWrong(data.errors, fieldsOf(step).filter(n => LABELS[n]));
+  } catch {
+    $("note").textContent = "We could not send it. Your answers are still here. Check your connection and press “Send booking” again: you will not get two bookings.";
+    $("note").focus();
+  } finally { sending = false; go.removeAttribute("aria-disabled"); go.textContent = at === steps.length - 1 ? "Send booking" : "Next"; }
+});
+function done(number) {
+  const v = values(); try { sessionStorage.removeItem(STORE); } catch { /* same */ }
+  const h = document.createElement("h1"), p = document.createElement("p");
+  h.textContent = "Your repair is booked"; h.tabIndex = -1; document.title = h.textContent;
+  p.textContent = `Booking ${number}. Bring your bike on ${v.day} before 10:00. The price comes to ${v.email} before we start.`;
+  $("main").replaceChildren(h, p); h.focus(); history.replaceState(null, "", location.pathname);
+}
+const errorsFromServer = document.querySelector("[aria-invalid]");
+if (!errorsFromServer) show(location.hash.slice(1), false);
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* Motion kit, the CSS half. Moves only transform and opacity. Colors and shapes belong to your app, not in here.
+   Times in milliseconds. The three springs are the same numbers as in motion-kit.js (made with: node scripts/check-motion.mjs springs). */
+:root {
+  --m-press: 90ms;          /* finger down: must feel like nothing */
+  --m-fast: 160ms;          /* leaving, small changes */
+  --m-base: 240ms;          /* coming in */
+  --m-page: 320ms;          /* a whole page */
+  --m-out: cubic-bezier(.16, 1, .3, 1);      /* comes in: fast, then soft */
+  --m-in: cubic-bezier(.55, 0, .85, .3);     /* leaves: slow, then gone */
+  --m-far: 14px;            /* how far things travel when they appear */
+  --m-step: 35ms;           /* one list row after the other */
+}
+
+/* 1 press: the button gives way under the finger, and comes back a little slower */
+.m-press { transition: transform var(--m-fast) var(--m-out); touch-action: manipulation; }
+.m-press:active { transform: scale(.97); transition-duration: var(--m-press); }
+
+/* 2 appear, 3 list: put class="m-list" on the parent, the first eight rows come one after the other */
+.m-appear, .m-list > * { animation: m-appear var(--m-base) var(--m-out) backwards; }
+.m-list > :nth-child(2) { animation-delay: var(--m-step); }
+.m-list > :nth-child(3) { animation-delay: calc(2 * var(--m-step)); }
+.m-list > :nth-child(4) { animation-delay: calc(3 * var(--m-step)); }
+.m-list > :nth-child(5) { animation-delay: calc(4 * var(--m-step)); }
+.m-list > :nth-child(6) { animation-delay: calc(5 * var(--m-step)); }
+.m-list > :nth-child(7) { animation-delay: calc(6 * var(--m-step)); }
+.m-list > :nth-child(n + 8) { animation-delay: calc(7 * var(--m-step)); }
+@keyframes m-appear { from { opacity: 0; transform: translateY(var(--m-far)); } }
+
+/* 4 sheet, 5 dialog: real <dialog> elements, so focus, Escape and screen readers work. Opened with openSheet() and openDialog() */
+.m-sheet, .m-dialog, .m-toasts, .m-toast { box-sizing: border-box; }
+.m-sheet, .m-dialog { border: 0; padding: 0; color: inherit; overscroll-behavior: contain; }
+.m-sheet { margin: auto auto 0; width: 100%; max-width: 560px; max-height: 88dvh; overflow: visible; }
+.m-sheet::after { content: ""; position: absolute; top: calc(100% - 1px); left: 0; right: 0; height: 60px; background: inherit; } /* no gap when the spring goes past */
+.m-dialog { margin: auto; width: calc(100% - 40px); max-width: 420px; }
+.m-grip { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.m-sheet::backdrop, .m-dialog::backdrop { background: rgb(10 18 20 / .5); opacity: 0; transition: opacity var(--m-base) linear; }
+.m-open::backdrop { opacity: 1; }
+
+/* 6 page change: changePage() sets m-forward or m-back on <html>. Both pages move, the old one less: that gives depth */
+.m-forward::view-transition-old(root) { animation: m-away-left var(--m-page) var(--m-out) both; }
+.m-forward::view-transition-new(root) { animation: m-from-right var(--m-page) var(--m-out) both; }
+.m-back::view-transition-old(root) { animation: m-away-right var(--m-page) var(--m-out) both; z-index: 1; }
+.m-back::view-transition-new(root) { animation: m-from-left var(--m-page) var(--m-out) both; }
+.m-forward::view-transition-image-pair(root), .m-back::view-transition-image-pair(root) { isolation: auto; }
+.m-forward::view-transition-old(root), .m-forward::view-transition-new(root), .m-back::view-transition-old(root), .m-back::view-transition-new(root) { mix-blend-mode: normal; }
+@keyframes m-from-right { from { transform: translateX(100%); } }
+@keyframes m-away-left { to { transform: translateX(-28%); opacity: .5; } }
+@keyframes m-from-left { from { transform: translateX(-28%); opacity: .5; } }
+@keyframes m-away-right { to { transform: translateX(100%); } }
+
+/* 7 number: count() needs digits of one width, or the line trembles */
+.m-count { font-variant-numeric: tabular-nums; }
+
+/* 8 skeleton: gray blocks in the size of what comes. A light band moves over them */
+.m-skeleton { position: relative; overflow: hidden; background: var(--m-skeleton, rgb(20 40 45 / .1)); color: transparent; border-radius: 6px; user-select: none; }
+.m-skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); animation: m-shine 1400ms ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, var(--m-shine, rgb(255 255 255 / .55)), transparent); }
+@keyframes m-shine { 60%, to { transform: translateX(100%); } }
+
+/* 9 toast: made by toast(). --m-toast-up lifts it over a bar at the bottom */
+.m-toasts { position: fixed; inset: auto 0 0; margin: 0; border: 0; background: none; width: 100%; padding: 0 16px calc(var(--m-toast-up, 16px) + env(safe-area-inset-bottom)); display: grid; gap: 8px; justify-items: center; pointer-events: none; overflow: visible; }
+.m-toast { pointer-events: auto; display: flex; align-items: center; gap: 16px; width: 100%; max-width: 480px; touch-action: none; }
+.m-toast > span { flex: 1; }
+
+/* 10 swipe away: swipeAway() moves the row, up and down stays with the page */
+.m-swipe { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+
+/* 11 success: a ring that lands and a tick out of two bars. <span class="m-success" role="img" aria-label="Saved"><i></i><i></i></span> */
+.m-success { position: relative; display: inline-block; width: 72px; height: 72px; border-radius: 50%; background: var(--m-good, #0b6e4f); animation: m-land var(--m-spring-bouncy-ms) var(--m-spring-bouncy) backwards; }
+.m-success i { position: absolute; height: 10%; border-radius: 9px; background: var(--m-good-ink, #fff); transform-origin: 0 50%; }
+.m-success i:first-child { left: 27%; top: 47%; width: 26%; transform: rotate(45deg); animation: m-tick-a 110ms 200ms linear backwards; }
+.m-success i:last-child { left: 40.5%; top: 64.5%; width: 47%; transform: rotate(-48deg); animation: m-tick-b 200ms 300ms var(--m-out) backwards; }
+@keyframes m-land { from { transform: scale(.4); opacity: 0; } }
+@keyframes m-tick-a { from { transform: rotate(45deg) scaleX(0); opacity: 0; } }
+@keyframes m-tick-b { from { transform: rotate(-48deg) scaleX(0); opacity: 0; } }
+
+/* 12 error: "no" with the head. Always together with words that say what is wrong. Started by shake() */
+.m-shake { animation: m-shake 380ms linear; }
+@keyframes m-shake { 12% { transform: translateX(-7px); } 34% { transform: translateX(6px); } 56% { transform: translateX(-4px); } 78% { transform: translateX(2px); } }
+
+/* springs as CSS */
+:root {
+  --m-spring-snappy: linear(0, 0.032, 0.109, 0.207, 0.313, 0.417, 0.514, 0.601, 0.677, 0.741, 0.795, 0.84, 0.876, 0.908, 0.93, 0.948, 0.962, 0.972, 0.98, 0.986, 0.991, 0.994, 0.996, 0.998, 0.999, 1); --m-spring-snappy-ms: 301ms; /* 520 pulls, 42 brakes */
+  --m-spring-soft: linear(0, 0.019, 0.068, 0.128, 0.204, 0.284, 0.364, 0.441, 0.508, 0.575, 0.636, 0.691, 0.735, 0.778, 0.815, 0.846, 0.874, 0.895, 0.914, 0.931, 0.944, 0.956, 0.964, 0.972, 0.978, 0.983, 0.987, 0.99, 0.993, 0.995, 0.996, 0.997, 0.998, 1); --m-spring-soft-ms: 389ms; /* 300 pulls, 32 brakes */
+  --m-spring-bouncy: linear(0, 0.044, 0.157, 0.31, 0.481, 0.65, 0.803, 0.933, 1.035, 1.106, 1.15, 1.17, 1.171, 1.157, 1.134, 1.105, 1.076, 1.047, 1.023, 1.003, 0.987, 0.977, 0.972, 0.97, 0.972, 0.975, 0.979, 0.985, 0.99, 0.994, 0.998, 1.001, 1.003, 1.004, 1.005, 1.005, 1.005, 1.004, 1.003, 1.002, 1); --m-spring-bouncy-ms: 641ms; /* 380 pulls, 19 brakes */
+}
+
+/* The person asked for less motion: nothing travels, everything still works */
+@media (prefers-reduced-motion: reduce) {
+  .m-press, .m-press:active { transition: none; transform: none; }
+  .m-appear, .m-list > *, .m-success, .m-success i, .m-shake, .m-skeleton::after { animation: none; }
+  .m-skeleton::after { opacity: 0; }
+  .m-sheet::backdrop, .m-dialog::backdrop { transition: none; }
+}

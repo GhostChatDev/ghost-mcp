@@ -1,0 +1,18 @@
+{
+  "kind": "import",
+  "name": "SM_LumpyRock",
+  "output": "assets/lumpy-rock.glb",
+  "source": {
+    "file": "source.glb",
+    "sha256": "9c9b36a2719a9dad0b67b1603137df3e50516df166b5f33bb58e58d7830c1082",
+    "made_with": "tests/make_messy_model.py in this repository (a stand-in for a model from an AI generator or a download)",
+    "licence": "MIT, this repository",
+    "author": "GhostChatDev"
+  },
+  "fit": { "axis": "z", "meters": 0.9 },
+  "size_tolerance": 0.01,
+  "decimate": true,
+  "budget": { "tris": 1200, "materials": 1, "textures": 0, "kb": 80 },
+  "qa_profile": "game",
+  "export_preset": "gltf"
+}

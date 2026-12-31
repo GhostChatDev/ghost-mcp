@@ -1,0 +1,162 @@
+<!doctype html>
+<!--
+Titles, a name line and spoken words, driven by one clock. Open it in a browser: it plays. film.mjs films it picture by picture.
+  titles.html?size=1080x1920   other shape       ?clear=1   no background, to lay over a real video       ?t=4.2   one moment
+Change only SHOW and drawBack(). Every picture is worked out from the time t alone, so any moment can be asked for in any order.
+-->
+<meta charset="utf-8"><title>Titles</title>
+<style>
+  html, body { margin: 0; background: #16222f; overflow: hidden }
+  html.clear, .clear body { background: transparent }
+  #stage { position: relative; overflow: hidden; color: #fff3e2 }
+  canvas, #dim { position: absolute; inset: 0; width: 100%; height: 100% }
+  #dim { background: #101b27; opacity: 0 }
+  .item { position: absolute; visibility: hidden }
+  .title { font: 700 calc(var(--u) * 13)/1.02 Charter, Cambria, Caladea, Georgia, serif; letter-spacing: -.02em }
+  .title small { display: block; margin-top: 1.1em; font: 500 calc(var(--v) * 3.9)/1.3 "Avenir Next", Carlito, "Segoe UI", sans-serif; letter-spacing: .01em }
+  .title i, .words b { display: inline-block; font-style: normal; white-space: pre }
+  .title p { position: relative; margin: 0; width: max-content }
+  .shore { position: absolute; left: 0; bottom: -.08em; height: max(2px, .025em); width: 100%; background: #ffd9a8; transform-origin: left }
+  .name { padding-left: calc(var(--v) * 2); font: 700 calc(var(--v) * 5.8)/1.1 Charter, Cambria, Caladea, Georgia, serif }
+  .shade { position: absolute; inset: -1.6em -4em -1.4em -3em; background: radial-gradient(closest-side, #131d29e6, #131d29b0 45%, #131d2900) }
+  .name span { position: relative; display: block; overflow: hidden; padding: .06em .1em .12em 0 }
+  .name span + span { font: 500 calc(var(--v) * 3.8)/1.2 "Avenir Next", Carlito, "Segoe UI", sans-serif }
+  .name em { display: block; font-style: normal }
+  .rake { position: absolute; left: 0; top: .1em; bottom: .1em; width: calc(var(--v) * .6); background: #ffb765; transform-origin: bottom }
+  .words { font: 700 calc(var(--u) * 11.6)/1.12 Charter, Cambria, Caladea, Georgia, serif; letter-spacing: -.015em }
+  .words div { white-space: nowrap }
+  .tall .words { font-size: calc(var(--u) * 10.6) }
+</style>
+<div id="stage"><canvas></canvas><div id="dim"></div></div>
+<script>
+const LENGTH = 14.2, FPS = 30
+// from, to: seconds. at: left and top as part of the picture. A word's number is the second its SOUND begins.
+const SHOW = [
+  { kind: 'title', from: .6, to: 5.8, at: [.09, .1], tall: [.08, .18], text: ['What the', 'tide leaves'], small: 'A film about salt, in one summer' },
+  { kind: 'name', from: 6.1, to: 9.8, at: [.09, .71], tall: [.08, .59], text: ['Inga Tolle', 'has raked salt for 41 summers'] },
+  { kind: 'words', from: 10.2, to: 14, at: [.09, .17], tall: [.08, .26],
+    lines: [[['We', 10.4], ['don’t', 10.6], ['make', 10.88], ['salt.', 11.16]], [['We', 11.8], ['wait', 12.02, 'stretch']], [['for', 12.7], ['it.', 12.88, 'drop']]] },
+]
+const ask = new URLSearchParams(location.search)
+const [W, H] = (ask.get('size') || '1920x1080').split('x').map(Number)
+const tallShape = H > W
+// Kept free, as part of width or height: left, right, top, bottom. Phone apps lay buttons over tall videos.
+const SAFE = tallShape ? { l: .07, r: .13, t: .13, b: .22 } : { l: .05, r: .05, t: .05, b: .05 }
+const EARLY = .07       // words start to move this much before their sound, so they stand when it is heard
+
+const stage = document.getElementById('stage'), pen = stage.querySelector('canvas').getContext('2d'), dim = document.getElementById('dim')
+stage.style.cssText = `width:${W}px;height:${H}px;--u:${tallShape ? W * .0086 : H * .01}px;--v:${tallShape ? W * .0112 : H * .01}px`
+stage.classList.toggle('tall', tallShape)
+Object.assign(pen.canvas, { width: W, height: H })
+if (ask.get('clear')) document.documentElement.classList.add("clear")
+
+const clamp = v => Math.min(1, Math.max(0, v))
+const part = (t, from, secs) => clamp((t - from) / secs)
+const arrive = k => 1 - (1 - k) ** 4                       // fast in, soft landing
+const leave = k => k ** 3                                  // slow start, gone
+const pop = k => 1 + 2.4 * (k - 1) ** 3 + 1.4 * (k - 1) ** 2   // a little too far, then back
+const add = (to, tag, cls, text) => { const e = to.appendChild(document.createElement(tag)); if (cls) e.className = cls; if (text) e.textContent = text; return e }
+
+const MAKE = {
+  title(s, box) {                    // the shore line runs along, and letters stay where it has been
+    const letters = []
+    const block = add(box, 'p')
+    for (const line of s.text) { const row = add(block, 'div'); for (const c of line) letters.push(add(row, 'i', '', c)) }
+    const shore = add(block, 'div', 'shore'), small = s.small && add(box, 'small', '', s.small)
+    let where
+    return t => {
+      where ||= letters.map(e => (e.offsetLeft + e.offsetWidth / 2) / block.offsetWidth)   // measured once, when the font stands
+      const run = part(t, s.from, 1.1), out = part(t, s.to - .4, .4), tide = 1.2 * (1 - (1 - run) ** 2)
+      letters.forEach((e, i) => {
+        const k = arrive(clamp((tide - where[i]) / .2))
+        e.style.transform = `translateY(${(1 - k) * .28}em)`; e.style.opacity = clamp(k * 1.5) * (1 - leave(out))
+      })
+      shore.style.transform = `scaleX(${Math.min(1, tide) * (1 - arrive(part(t, s.from + 1.15, .7)))})`
+      shore.style.transformOrigin = t < s.from + 1.15 ? 'left' : 'right'
+      if (small) small.style.opacity = arrive(part(t, s.from + 1.25, .6)) * (1 - leave(out))
+    }
+  },
+  name(s, box) {                     // a mark stands up, the name comes out from behind it, the job follows
+    const shade = add(box, 'div', 'shade'), mark = add(box, 'div', 'rake'), rows = s.text.map(x => add(add(box, 'span'), 'em', '', x))
+    return t => {
+      const out = part(t, s.to - .35, .25)
+      shade.style.opacity = part(t, s.from - .1, .4) * (1 - part(t, s.to - .35, .35))
+      mark.style.transform = `scaleY(${arrive(part(t, s.from, .3)) * (1 - leave(part(t, s.to - .2, .2)))})`
+      rows.forEach((e, i) => { e.style.transform = `translateX(${(arrive(part(t, s.from + .16 + i * .1, .45)) - 1 - leave(out)) * 104}%)` })
+    }
+  },
+  words(s, box) {                    // each word stands when it is heard; the finished line steps back for the next one
+    const rows = s.lines.map(line => { const row = add(box, 'div'); return line.map(([w, at, how], i) => ({ e: add(row, 'b', '', w + (i < line.length - 1 ? ' ' : '')), at, how })) })
+    return t => rows.forEach((row, r) => {
+      const next = rows[r + 1]?.[0].at, back = r === 0 && next ? part(t, next - .1, .3) : 0
+      row.forEach(({ e, at, how }) => {
+        const start = at - EARLY, k = part(t, start, .16), out = part(t, s.to - .3, .3)
+        const y = how === 'drop' ? -(1 - clamp((t - start) / .16) ** 2) * .5 : (1 - arrive(k)) * .22
+        e.style.opacity = clamp(k * 2.5) * (1 - .55 * back) * (1 - leave(out))
+        e.style.transform = `translateY(${y}em) scale(${how === 'drop' ? 1 : .86 + .14 * pop(k)})`
+        e.style.transformOrigin = 'left bottom'
+        if (how === 'stretch') e.style.letterSpacing = `${.17 * (1 - (1 - part(t, at + .1, 1.1)) ** 2) - .015}em`   // the word takes as long as the waiting
+      })
+    })
+  },
+}
+const items = SHOW.map(s => {
+  const box = add(stage, 'div', 'item ' + s.kind), at = tallShape ? s.tall : s.at
+  box.style.left = at[0] * W + 'px'; box.style.top = at[1] * H + 'px'
+  return { s, box, draw: MAKE[s.kind](s, box) }
+})
+
+function drawBack(t) {               // salt pans before sunrise: a stand-in for your own film
+  const far = H * .56, c = pen, fill = (style, f) => { c.fillStyle = style; c.beginPath(); f(); c.fill() }
+  c.clearRect(0, 0, W, H)
+  const sky = c.createLinearGradient(0, 0, 0, far)
+  ;[[0, '#1c2f45'], [.68, '#465a74'], [.91, '#c98d7f'], [1, '#f3b887']].forEach(([k, v]) => sky.addColorStop(k, v))
+  c.fillStyle = sky; c.fillRect(0, 0, W, far)
+  const sunX = W * .72, sunY = far + H * .02 - t * H * .0022
+  const glow = c.createRadialGradient(sunX, sunY, 0, sunX, sunY, H * .5)
+  glow.addColorStop(0, '#ffe3b0dd'); glow.addColorStop(.12, '#ffc98a77'); glow.addColorStop(1, '#ffc98a00')
+  c.fillStyle = glow; c.fillRect(0, 0, W, far)
+  fill('#ffedc9', () => c.arc(sunX, sunY, H * .034, 0, 7))
+  fill('#3b4457', () => { c.moveTo(0, far); for (let x = 0; x <= W; x += W / 60) c.lineTo(x, far - H * (.012 + .01 * Math.sin(x / W * 9) + .006 * Math.sin(x / W * 23))); c.lineTo(W, far) })
+  c.fillStyle = '#27303d'; c.fillRect(0, far, W, H - far)                                    // earth walls
+  const drift = t * .006, depth = [0, .05, .13, .26, .47, .8, 1.4]
+  for (let r = 0; r < depth.length - 1; r++) {
+    const y0 = far + (H - far) * (depth[r] + .012 * (r + 1)) , y1 = far + (H - far) * depth[r + 1]
+    const w0 = .16 + depth[r] * .9, w1 = .16 + depth[r + 1] * .9
+    for (let n = -9; n < 10; n++) {
+      const X = (k, w) => W * (.6 + (n + k + (r % 2) * .5 - drift) * w * .78), sun = Math.exp(-(((X(.5, w0) - sunX) / (W * .2)) ** 2))
+      const water = c.createLinearGradient(0, y0, 0, y1)
+      water.addColorStop(0, `rgb(${196 + 50 * sun},${142 + 60 * sun},${126 + 25 * sun})`); water.addColorStop(1, `rgb(${96 + 90 * sun - r * 6},${104 + 45 * sun - r * 5},${124 + 5 * sun})`)
+      fill(water, () => { c.moveTo(X(.04, w0), y0); c.lineTo(X(.96, w0), y0); c.lineTo(X(.96, w1), y1); c.lineTo(X(.04, w1), y1) })
+    }
+  }
+  for (const [x, size] of [[.5, .035], [.575, .042], [.67, .05], [.785, .06], [.93, .072]]) {     // heaps of salt, near ones bigger
+    const px = W * x - t * W * .0016 * size / .05, py = far + H * size * 2.3, s = H * size
+    fill('#1f293755', () => c.ellipse(px - s * .5, py + s * .04, s * 1.7, s * .16, 0, 0, 7))
+    fill('#a9a5b4', () => { c.moveTo(px - s * 1.15, py); c.quadraticCurveTo(px - s * .3, py - s * .55, px, py - s); c.quadraticCurveTo(px + s * .3, py - s * .55, px + s * 1.15, py) })
+    fill('#ffe2c2', () => { c.moveTo(px, py - s); c.quadraticCurveTo(px + s * .3, py - s * .55, px + s * 1.15, py); c.lineTo(px + s * .25, py); c.quadraticCurveTo(px + s * .12, py - s * .5, px, py - s) })
+  }
+}
+
+function seek(t) {
+  if (!ask.get('clear')) drawBack(t)
+  dim.style.opacity = .62 * Math.max(...SHOW.filter(s => s.kind === 'words').map(s => arrive(part(t, s.from, .6)) * (1 - part(t, s.to - .1, .3))), 0) * (ask.get('clear') ? 0 : 1)
+  for (const { s, box, draw } of items) { box.style.visibility = t >= s.from - .1 && t <= s.to ? 'visible' : 'hidden'; if (box.style.visibility === 'visible') draw(t) }
+}
+
+function check() {                   // reading time and safe edges, for every item
+  return items.map(({ s, box }) => {
+    const all = s.kind === 'words' ? s.lines.flat().map(w => w[0]).join(' ') : [...s.text, s.small || ''].join(' ').trim()
+    const steady = { title: s.from + 1.1, name: s.from + .5, words: s.lines?.flat().at(-1)[1] }[s.kind], gone = s.to - .35
+    const need = s.kind === 'words' ? .6 : Math.max(1.2, .4 + all.length / 17), have = gone - steady
+    seek(gone - .02)
+    const lines = [...box.querySelectorAll(s.kind === 'name' ? 'em' : 'i, b, small')].map(e => e.getBoundingClientRect())
+    const l = Math.min(...lines.map(b => b.left)) / W, r = 1 - Math.max(...lines.map(b => b.right)) / W, top = Math.min(...lines.map(b => b.top)) / H, b = 1 - Math.max(...lines.map(b => b.bottom)) / H
+    const beats = s.lines?.flat().map(w => w[1]) || [], tooFast = beats.some((v, i) => i && v - beats[i - 1] < .15)
+    return { text: all, need: +need.toFixed(2), have: +have.toFixed(2), edges: [l, r, top, b].map(v => +v.toFixed(3)), ok: have >= need && l >= SAFE.l - .002 && r >= SAFE.r && top >= SAFE.t && b >= SAFE.b && !tooFast }
+  })
+}
+window.film = { length: LENGTH, fps: FPS, width: W, height: H, seek, check, ready: document.fonts.ready }
+if (ask.get('t')) seek(+ask.get('t'))
+else if (!ask.get('film')) { const t0 = performance.now(); (function play(now) { seek(((now - t0) / 1000) % LENGTH); requestAnimationFrame(play) })(t0) }
+</script>

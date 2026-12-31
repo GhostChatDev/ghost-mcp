@@ -1,0 +1,90 @@
+<!doctype html><meta charset="utf-8"><title>Baked sprite player</title>
+<style>body{margin:0;background:#1c1e2e;color:#dde;font:14px sans-serif;text-align:center}canvas{max-width:100%;touch-action:none}</style>
+<canvas id="c"></canvas>
+<p>Arrows or A / D walk. Space or a tap: the blow. L: draw the foot line.</p>
+<script>
+// Made by make_player.py, which puts the sheet and its JSON in here, so the file opens from disk (no server, no fetch).
+const DATA = /*DATA*/null, IMAGE = "/*IMAGE*/";
+const W = 640, H = 360, GROUND = 290, WATER = 318, EDGE = 420;
+const SURFACES = [[0, EDGE, GROUND, "stone"], [EDGE, W, WATER, "water"]];
+const c = document.getElementById("c"), g = c.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2.5);
+c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px";
+const sheet = new Image(); sheet.src = IMAGE;
+
+function sits(x, y, touch = 4) {                       // the same rule as sits.py
+  let top = Infinity, kind = "";
+  for (const [x0, x1, t, k] of SURFACES) if (x >= x0 && x < x1 && t - y >= -touch && t < top) { top = t; kind = k; }
+  if (top === Infinity) return ["fall", null];
+  return top - y > touch ? ["fall", top] : [kind === "water" ? "ring" : "dust", top];
+}
+const hero = { x: 150, face: 1, clip: "idle", frame: 0, t: 0, gone: 0 }, keys = {};
+let drops = [], rings = [], lines = false, blow = false;
+const other = Object.keys(DATA.clips).find(n => n !== "idle" && n !== "walk");
+addEventListener("keydown", e => { keys[e.key] = true; if (e.key === " ") { blow = true; e.preventDefault(); } if (e.key === "l") lines = !lines; });
+addEventListener("keyup", e => keys[e.key] = false);
+c.addEventListener("pointerdown", () => blow = true);
+const rec = i => DATA.frames[DATA.clips[hero.clip].frames[i]];
+function play(n) { hero.clip = n; hero.frame = 0; hero.t = 0; hero.gone = 0; }
+
+function tick() {                                       // 60 a second
+  const way = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0);
+  if (blow && other && hero.clip !== other) play(other);
+  blow = false;
+  if (way && hero.clip !== other && DATA.clips.walk) {
+    if (hero.clip !== "walk") play("walk");
+    const w = DATA.clips.walk, n = w.frames.length;
+    hero.face = way; hero.x = Math.max(30, Math.min(EDGE - 25, hero.x + w.travel * way)); hero.gone += w.travel;
+    hero.frame = Math.floor(hero.gone / (w.cycle / n)) % n;            // by distance: the feet do not slide
+  } else {
+    if (hero.clip === "walk") play("idle");
+    const cl = DATA.clips[hero.clip];
+    if (++hero.t >= rec(hero.frame).ticks) {
+      hero.t = 0;
+      if (hero.frame + 1 === cl.frames.length && !cl.loop) play("idle");
+      else {
+        hero.frame = (hero.frame + 1) % cl.frames.length;
+        const p = cl.points && cl.points[hero.frame].tip;
+        if (p && cl.hit && hero.frame === cl.hit[cl.hit.length - 1])   // water is drawn by code from the tip
+          for (let i = 0; i < 30; i++) drops.push({ x: hero.x + p[0] * hero.face, y: GROUND + p[1],
+            vx: hero.face * (2.4 + Math.random() * 1.6), vy: Math.random() * 1.4 - 0.4 });
+      }
+    }
+  }
+  drops = drops.filter(d => {
+    const floor = sits(d.x, d.y)[1];                    // ask from where it was, then see if it went past
+    d.vy += 0.34; d.x += d.vx; d.y += d.vy;
+    if (floor === null || d.y < floor) return d.y < H;
+    if (sits(d.x, floor)[0] === "ring" && rings.length < 9 && !rings.some(r => Math.abs(r.x - d.x) < 9 && r.age < 8))
+      rings.push({ x: d.x, y: floor, age: 0 });
+    return false;
+  });
+  rings = rings.filter(r => ++r.age < 55);
+}
+
+function draw() {
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.fillStyle = "#57508a"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#24466a"; g.fillRect(EDGE, WATER, W - EDGE, H - WATER);
+  g.fillStyle = "#4b4663"; g.fillRect(0, GROUND, EDGE, H - GROUND);
+  g.fillStyle = "#0b061a66"; g.beginPath(); g.ellipse(hero.x, GROUND + 2, 30, 5, 0, 0, 7); g.fill();
+  for (const r of rings) {
+    g.strokeStyle = `rgba(214,242,255,${Math.min(1, 1.5 * (1 - r.age / 55))})`; g.lineWidth = 1.5;
+    for (const k of [1, 0.58]) { const rx = (7 + r.age * 0.85) * k; g.beginPath(); g.ellipse(r.x, r.y, rx, rx * 0.2, 0, 0, 7); g.stroke(); }
+  }
+  const f = rec(hero.frame);
+  g.save(); g.translate(Math.round(hero.x), GROUND); g.scale(hero.face, 1);
+  g.drawImage(sheet, f.x, f.y, f.w, f.h, -f.px, -f.py, f.w, f.h); g.restore();   // px, py = the feet inside the piece
+  g.strokeStyle = "#bfe6ff"; g.lineWidth = 2.5; g.lineCap = "round";
+  for (const d of drops) { g.beginPath(); g.moveTo(d.x - d.vx, d.y - d.vy); g.lineTo(d.x, d.y); g.stroke(); }
+  if (lines) { g.fillStyle = "#ff0"; g.fillRect(hero.x - 60, GROUND, 120, 1); g.fillRect(hero.x, GROUND - 8, 1, 16); }
+}
+
+let last = null, owed = 0;
+function loop(now) {
+  if (last !== null) owed = Math.min(owed + (now - last) * 0.06, 6);
+  last = now;
+  for (; owed >= 1; owed--) tick();
+  draw(); requestAnimationFrame(loop);
+}
+sheet.onload = () => requestAnimationFrame(loop);
+</script>

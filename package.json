@@ -1,0 +1,32 @@
+{
+  "name": "ghost-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One MCP server for the Ghost skills, game starters, sound, 3D and checks.",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "ghost": "src/cli.mjs"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "gltf-validator": "2.0.0-dev.3.10"
+  },
+  "optionalDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.58.2"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "littlejsengine": "1.31.2",
+    "phaser": "4.2.1",
+    "three": "0.187.0"
+  }
+}

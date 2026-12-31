@@ -1,0 +1,10 @@
+{
+  "name": "SM_SpinGem",
+  "output": "assets/spin-gem.glb",
+  "size_m": [0.44, 0.44, 0.48],
+  "size_tolerance": 0.02,
+  "budget": { "tris": 100, "materials": 2, "textures": 0, "kb": 40 },
+  "animations": [{ "name": "Idle", "seconds": 2, "loop": true }],
+  "qa_profile": "game",
+  "export_preset": "gltf"
+}

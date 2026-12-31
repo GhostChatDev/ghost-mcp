@@ -1,0 +1,10 @@
+{
+  "test": ["node", "--test"],
+  "breaks": [
+    { "name": "no limit for the fee", "file": "rules.mjs", "find": ", MOST_CENTS)", "put": ", 1e9)", "seenBy": "never more than 10 euros" },
+    { "name": "one free day too many", "file": "rules.mjs", "find": "late - FREE_DAYS", "put": "late - 2", "seenBy": "two days late" },
+    { "name": "anybody can delete a tool", "file": "app.mjs", "find": "where id = $1 and owner_id = $2\"", "put": "where id = $1 and $2::int > 0\"", "seenBy": "a stranger cannot" },
+    { "name": "one tool lent twice", "file": "schema.sql", "find": "create unique index one_open_loan", "put": "create index one_open_loan", "seenBy": "ten people press" },
+    { "name": "the button asks the wrong address", "file": "app.mjs", "find": "\"/borrow\"", "put": "\"/lend\"", "seenBy": "on his phone" }
+  ]
+}

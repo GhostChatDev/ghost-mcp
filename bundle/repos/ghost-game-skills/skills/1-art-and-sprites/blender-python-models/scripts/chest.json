@@ -1,0 +1,26 @@
+{
+  "name": "chest", "height": 0.62, "budget": 1200,
+  "palette": {
+    "wood": ["#7a4526", "#c07c44"], "dark wood": ["#4a2718", "#7d4a2e"], "iron": ["#39415a", "#8a96b0"],
+    "gold": ["#c07a1c", "#ffdc6a"], "hole": ["#1a1420", "#2a2030"]
+  },
+  "joints": {"Box": {"at": [0, 0, 0]}, "Lid": {"at": [0, 0.25, 0.37], "in": "Box"}},
+  "parts": [
+    {"in": "Box", "shape": "box", "colour": "wood", "size": [0.8, 0.46, 0.31], "at": [0, 0, 0.205], "bevel": 0.02},
+    {"in": "Box", "shape": "box", "colour": "dark wood", "size": [0.86, 0.52, 0.07], "at": [0, 0, 0.065], "bevel": 0.015},
+    {"in": "Box", "shape": "box", "colour": "dark wood", "size": [0.11, 0.11, 0.06], "at": [0.36, -0.2, 0.03], "bevel": 0.012, "mirror": true},
+    {"in": "Box", "shape": "box", "colour": "dark wood", "size": [0.11, 0.11, 0.06], "at": [0.36, 0.2, 0.03], "bevel": 0.012, "mirror": true},
+    {"in": "Box", "shape": "box", "colour": "iron", "size": [0.09, 0.5, 0.28], "at": [0.26, 0, 0.225], "bevel": 0.012, "mirror": true},
+    {"in": "Box", "shape": "box", "colour": "gold", "size": [0.15, 0.05, 0.13], "at": [0, -0.24, 0.27], "bevel": 0.015},
+    {"in": "Box", "shape": "box", "colour": "hole", "size": [0.03, 0.02, 0.06], "at": [0, -0.262, 0.265]},
+    {"in": "Box", "shape": "box", "colour": "hole", "size": [0.72, 0.38, 0.01], "at": [0, 0, 0.36]},
+    {"in": "Box", "shape": "ball", "colour": "gold", "size": [0.6, 0.3, 0.1], "at": [0, 0, 0.355], "sides": 10, "rows": 6},
+    {"in": "Lid", "shape": "box", "colour": "dark wood", "size": [0.86, 0.52, 0.06], "at": [0, 0, 0.395], "bevel": 0.015},
+    {"in": "Lid", "shape": "plate", "colour": "wood", "thick": 0.8, "at": [0, 0, 0.415], "turn": [0, 0, 90], "bevel": 0.015,
+     "outline": [[-0.23, 0], [0.23, 0], [0.212, 0.075], [0.163, 0.135], [0.088, 0.173], [0, 0.185], [-0.088, 0.173], [-0.163, 0.135], [-0.212, 0.075]]},
+    {"in": "Lid", "shape": "plate", "colour": "iron", "thick": 0.09, "at": [0.26, 0, 0.415], "turn": [0, 0, 90], "bevel": 0.01, "mirror": true,
+     "outline": [[-0.255, 0], [0.255, 0], [0.235, 0.085], [0.18, 0.15], [0.097, 0.192], [0, 0.205], [-0.097, 0.192], [-0.18, 0.15], [-0.235, 0.085]]},
+    {"in": "Lid", "shape": "box", "colour": "gold", "size": [0.11, 0.04, 0.09], "at": [0, -0.262, 0.38], "bevel": 0.012},
+    {"in": "Lid", "shape": "ball", "colour": "gold", "size": [0.025, 0.02, 0.025], "at": [0.26, -0.27, 0.395], "sides": 6, "rows": 4, "mirror": true}
+  ]
+}

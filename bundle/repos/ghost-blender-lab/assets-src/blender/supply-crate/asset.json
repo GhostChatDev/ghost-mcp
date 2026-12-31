@@ -1,0 +1,9 @@
+{
+  "name": "SM_SupplyCrate",
+  "output": "assets/supply-crate.glb",
+  "size_m": [0.82, 0.82, 0.8],
+  "size_tolerance": 0.01,
+  "budget": { "tris": 300, "materials": 2, "textures": 0, "kb": 60 },
+  "qa_profile": "game",
+  "export_preset": "gltf"
+}

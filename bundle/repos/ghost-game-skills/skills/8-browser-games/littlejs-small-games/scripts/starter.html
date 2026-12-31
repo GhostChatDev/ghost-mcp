@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frame</title>
+<style>html,body{margin:0;height:100%;background:#20242e;overflow:hidden;touch-action:none;font:600 18px system-ui}button{font:inherit;min-width:64px;min-height:56px;padding:0 22px;border:0;border-radius:14px;background:#e8ecf4;color:#20242e;touch-action:none}button:focus-visible{outline:3px solid #ffcf6b}
+#menu{position:fixed;inset:0;display:grid;place-content:center;z-index:9}#pause{position:fixed;top:12px;right:12px;z-index:9}#touch{position:fixed;left:12px;right:12px;bottom:12px;display:flex;gap:12px;z-index:9}#touch :last-child{margin-left:auto}[hidden]{display:none!important}@media(pointer:fine){#touch{display:none!important}}</style>
+<body><div id="menu"><button id="go">Play</button></div><button id="pause" hidden>Pause</button><div id="touch" hidden><button data-key="ArrowLeft">Left</button><button data-key="ArrowRight">Right</button><button data-key="Space">Jump</button></div>
+<script type="module">
+// An empty frame for LittleJS 1.31, no game: screens, buttons, keys and fingers, pause, a grey hero who runs and jumps well, and window.game for the checks.
+// Your idea goes into startRun() and rules(); call over() when a run ends. Then draw instead of grey boxes. Needs a server (npx serve), not file://.
+import { engineInit, vec2, rgb, drawRect, keyIsDown, keyWasPressed, setCameraScale, setCameraPos, setInputPreventDefault, setPaused, setShowSplashScreen, mainCanvasSize } from "https://cdn.jsdelivr.net/npm/littlejsengine@1.31.11/dist/littlejs.esm.min.js";
+// The numbers of the feel: turn them with feel_panel.mjs (skill feel-tricks), measure them with feel_probe.mjs (skill feel-playtest, high=up). World units and seconds; a step is 1/60 s.
+const FEEL = { speed: 9, start: 90, stop: 110, jump: 17, rise: 45, fall: 70, cut: 5, early: 8, late: 6 }, STEP = 1 / 60, WIDE = 16, HIGH = 12, EDGE = 7;
+const $ = (id) => document.getElementById(id), fingers = new Set(); let screen = "title", score = 0, hero;
+
+function startRun() { score = 0; hero = { x: 0, y: 0, vx: 0, vy: 0, ground: true, air: 0, press: 99, rose: false }; }  // everything that a run changes begins here
+function rules() {                                                                                           // 60 times a second, only while playing
+  move(); if (hero.y < -HIGH) startRun(); // he fell: here he is only put back
+}
+function move() {
+  const h = hero, held = (k) => keyIsDown(k) || fingers.has(k), way = (held("ArrowRight") ? 1 : 0) - (held("ArrowLeft") ? 1 : 0), jump = held("Space") || held("ArrowUp"), goal = way * FEEL.speed;
+  const most = (way && way * h.vx >= 0 ? FEEL.start : FEEL.stop) * STEP; h.vx += Math.max(-most, Math.min(most, goal - h.vx));                   // turning round is as quick as stopping
+  h.press = jump && !h.held ? 0 : h.press + 1; h.held = jump; h.air = h.ground ? 0 : h.air + 1; if (h.ground) h.rose = false;
+  if (h.press <= FEEL.early && h.air <= FEEL.late && !h.rose) { h.vy = FEEL.jump; h.rose = true; h.press = 99; }                                // a little too early or too late still counts
+  if (h.rose && !jump && h.vy > FEEL.cut) h.vy = FEEL.cut; h.vy -= (h.vy > 0 ? FEEL.rise : FEEL.fall) * STEP;                                    // a short press jumps low, falling is quicker
+  const was = h.y; h.x += h.vx * STEP; h.y += h.vy * STEP; h.ground = was >= 0 && h.y <= 0 && Math.abs(h.x) < EDGE; if (h.ground) h.y = h.vy = 0;
+}
+function show(next) { screen = next; setPaused(next === "paused"); $("menu").hidden = next === "playing"; $("pause").hidden = $("touch").hidden = next !== "playing"; $("go").textContent = { title: "Play", paused: "Resume", over: "Play again" }[next] ?? ""; fingers.clear(); if (next !== "playing") $("go").focus(); else document.activeElement?.blur(); }
+const go = () => { if (screen !== "paused") startRun(); show("playing"); }, pause = () => { if (screen === "playing") show("paused"); }, over = () => show("over");
+$("go").onclick = go; $("pause").onclick = pause; document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+for (const b of document.querySelectorAll("[data-key]")) { b.onpointerdown = (e) => { b.setPointerCapture(e.pointerId); fingers.add(b.dataset.key); }; b.onpointerup = b.onpointercancel = () => fingers.delete(b.dataset.key); b.oncontextmenu = (e) => e.preventDefault(); }
+
+function update() { setCameraScale(Math.min(mainCanvasSize.x / WIDE, mainCanvasSize.y / HIGH)); setCameraPos(vec2(0, 2)); if (keyWasPressed("Escape")) pause(); if (screen === "playing") rules(); }
+function render() { drawRect(vec2(0, -5), vec2(EDGE * 2, 10), rgb(.32, .36, .45)); if (hero) drawRect(vec2(hero.x, hero.y + .8), vec2(.9, 1.6), rgb(.9, .92, .96)); }
+setInputPreventDefault(false); setShowSplashScreen(false); startRun(); show("title"); await engineInit(() => {}, update, () => {}, render, () => {}); // preventDefault off: Tab and Space must reach the buttons
+window.game = { ready: true, get screen() { return screen; }, get score() { return score; }, hero: { get x() { return hero.x; }, get y() { return hero.y; }, get ground() { return hero.ground; } }, start: go, over };
+</script></body></html>

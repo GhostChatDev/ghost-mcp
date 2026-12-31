@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!-- Example of the skill dashboards-and-tables. Halfway Bikes and all people in it are invented. The data is made in the page;
+     in your app the function ask() is a request to your server. Try ?demo=slow, ?demo=empty and ?demo=error in the address. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repairs</title>
+<style>
+  :root { --ink: #16231f; --green: #0a5a49; --quiet: #50605b; --line: #cbd6d2; --edge: #7d8c87; --bad: #b3141b; --mist: #eaf1ee; --lamp: #ffd02e }
+  * { box-sizing: border-box } [hidden] { display: none !important }
+  body { margin: 0; color: var(--ink); background: #fff; font: 1rem/1.45 system-ui, "Segoe UI", Roboto, sans-serif }
+  .page { max-width: 72rem; margin: auto; padding: 1rem 1.25rem 3rem }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; margin-bottom: 1rem }
+  h1 { font-size: 1.8rem; margin: 0; letter-spacing: -.01em } h2 { font-size: 1.15rem; margin: 0 }
+  .quiet, .numbers small { color: var(--quiet); font-size: .95rem } p { margin: 0 }
+  a, button { color: var(--green) } :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--lamp) }
+  button, select, input { font: inherit; min-height: 2.75rem; border: 1.5px solid var(--edge); border-radius: .4rem; background: #fff; padding: 0 .8rem }
+  button { cursor: pointer; font-weight: 600 } button:disabled { opacity: .45; cursor: default }
+  /* the few numbers */
+  .numbers { display: grid; grid-template-columns: 1fr 1fr; border-block: 2px solid var(--ink); margin-bottom: 2rem }
+  .numbers > * { padding: .8rem .9rem .9rem; color: inherit; text-decoration: none; min-height: 7rem } .numbers > :nth-child(even) { border-left: 1px solid var(--line) } .numbers > :nth-child(n+3) { border-top: 1px solid var(--line) }
+  .numbers b { display: block; font-size: 2.1rem; line-height: 1.15; letter-spacing: -.02em } .numbers small { display: block }
+  .numbers a span { text-decoration: underline; text-underline-offset: 3px } .numbers .alarm { background: #fdf0ef } .numbers .alarm b { color: var(--bad) }
+  .work { display: grid; gap: 2.5rem }
+  /* the chart */
+  .plot { position: relative; margin: 1.1rem 0 1.9rem 1.8rem; height: 11rem }
+  .grid { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line) } .grid i { position: absolute; right: 100%; margin-right: .5rem; transform: translateY(-50%); font-style: normal; font-size: .9rem; color: var(--quiet) }
+  .bars { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px }
+  .bar { position: relative; display: flex; align-items: flex-end; border: 0; padding: 0; background: none; min-height: 0; border-radius: 0 }
+  .bar i { display: block; width: 100%; background: var(--green); border-radius: 3px 3px 0 0 } .bar.part i { background: repeating-linear-gradient(135deg, var(--green) 0 3px, #fff 3px 6px); border: 1.5px solid var(--green); border-bottom: 0 }
+  .bar small { position: absolute; top: calc(100% + .3rem); left: 0; white-space: nowrap; color: var(--quiet); font: 400 .9rem system-ui } .bar:last-child small { left: auto; right: 0 }
+  .bar em { position: absolute; bottom: calc(100% + .3rem); left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font: 400 .95rem system-ui; padding: .25rem .6rem; border-radius: .3rem; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 2 }
+  .bar:nth-child(-n+3) em { left: 0; transform: none } .bar:nth-last-child(-n+3) em { left: auto; right: 0; transform: none } .bar:hover em, .bar:focus em { opacity: 1 } .bar:hover i { opacity: .8 }
+  details summary { cursor: pointer; padding: .5rem 0; color: var(--green); font-weight: 600 } details td, details th { text-align: left; padding: .2rem 1.2rem .2rem 0; font-weight: 400 }
+  /* the table */
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .8rem 0 } .tools label { display: grid; gap: .2rem; font-size: .95rem; color: var(--quiet) } .tools input, .tools select { width: 100%; color: var(--ink); font-size: 1rem }
+  .found { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem }
+  table.list { border-collapse: collapse; width: 100% } .list.old { opacity: .5 }
+  .list th button { border: 0; padding: 0; background: none; text-align: left } .list .num { text-align: right; font-variant-numeric: tabular-nums } .list td { overflow-wrap: anywhere }
+  .state { white-space: nowrap; font-weight: 600 } .state::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border: 2px solid currentColor; border-radius: 50%; margin-right: .45rem; vertical-align: -.08rem }
+  .state.working::before { background: linear-gradient(90deg, currentColor 50%, #0000 50%) } .state:is(.ready, .collected)::before { background: currentColor } .state.collected { color: var(--quiet) } .state.late { color: var(--bad) } .state.late::before { content: "!"; border: 0; font-weight: 900; font-size: 1.15rem; line-height: .7rem; text-align: center }
+  .ghost { display: block; height: 1rem; min-width: 4rem; margin-block: .25rem; border-radius: .3rem; background: var(--mist) }
+  .box { background: var(--mist); border-radius: .5rem; padding: 1.5rem; margin-block: .5rem } .box p { margin: .3rem 0 1rem } .box button { background: #fff }
+  .pages { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: 1rem }
+  @media (max-width: 47.99rem) { /* phone: each row becomes a small card, same words, same order for a screen reader */
+    .list, .list tbody { display: block } .list thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+    .list tr { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; padding: .75rem 0; border-top: 1px solid var(--line) }
+    .list td, .list th[scope=row] { padding: 0; text-align: left } .list .who { grid-area: 1 / 1; font-weight: 650 } .list .stat { grid-area: 1 / 2; text-align: right } .list .what { grid-area: 2 / 1 } .list .num { grid-area: 2 / 2 } .list .due { grid-area: 3 / 1; color: var(--quiet) } .list th.no[scope=row] { grid-area: 3 / 2; text-align: right; font-weight: 400; color: var(--quiet) }
+    .list .due::before { content: "Promised " } .list .no::before { content: "No. " } .list td:has(.ghost)::before { content: none } .tools :first-child { grid-column: 1 / 3 }
+  }
+  @media (min-width: 48rem) {
+    .numbers { grid-template-columns: repeat(4, 1fr) } .numbers > :nth-child(n) { border-top: 0 } .numbers > :nth-child(n+2) { border-left: 1px solid var(--line) }
+    .tools { grid-template-columns: 16rem 13rem } .phone-only { display: none !important }
+    .list th, .list td { text-align: left; padding: .65rem 1rem .65rem 0; border-top: 1px solid var(--line); vertical-align: top } .list thead th { border: 0; color: var(--quiet); font-weight: 600; padding-block: 0 } .list tbody th { font-weight: 400 } .list :is(th, td):last-child { padding-right: 0 } .list th.num button { width: 100%; text-align: right }
+  }
+  @media (min-width: 68rem) { .work { grid-template-columns: 1fr 21rem; gap: 3.5rem } }
+</style>
+</head>
+<body><div class="page">
+<header><h1>Repairs</h1><p class="quiet" id="when"></p></header>
+<nav class="numbers" id="numbers" aria-label="The shop today"></nav>
+<div class="work">
+  <main>
+    <h2>Repair list</h2>
+    <form class="tools" id="tools" role="search">
+      <label>Search name, work or number <input name="q" type="search" autocomplete="off"></label>
+      <label>Show <select name="status"><option value="open">In the shop</option><option value="late">Late</option><option value="waiting">Waiting</option><option value="working">Being repaired</option><option value="ready">Ready</option><option value="collected">Collected</option><option value="all">All</option></select></label>
+      <label class="phone-only">Order <select name="order"><option value="promised">Promised date</option><option value="-price">Highest price</option><option value="who">Name</option><option value="-no">Newest first</option></select></label>
+    </form>
+    <div class="found"><p id="found" role="status"></p><button type="button" id="export" disabled>Download CSV</button></div>
+    <div id="list"></div>
+    <div class="pages" id="pages" hidden><button type="button" id="prev">Previous</button><span id="page"></span><button type="button" id="next">Next</button></div>
+  </main>
+  <section class="week"><h2>Repairs finished per week</h2><div class="plot" id="plot"></div><p class="quiet">The striped week is not over yet. The shop was closed in the week of 22 December.</p>
+    <details><summary>The same as a table</summary><table><thead><tr><th scope="col">Week of</th><th scope="col">Finished</th></tr></thead><tbody id="weeks"></tbody></table></details></section>
+</div></div>
+
+<script type="module">
+/* ---- invented data, always the same ---- */
+const TODAY = "2026-01-15", DAY = 864e5, iso = t => new Date(t).toISOString().slice(0, 10), plus = (d, n) => iso(Date.parse(d) + n * DAY);
+const demo = new URLSearchParams(location.search).get("demo");
+let seed = 7; const rnd = n => (seed = seed * 16807 % 2147483647) % n, pick = a => a[rnd(a.length)];
+const PEOPLE = ["Noor van Dijk", "Tomasz Wiśniewski", "Adaeze Okafor", "Jo", "Mina Sørensen", "Luca Ferrari", "Bartholomew Featherstonehaugh-Cholmondeley", "Ines Duarte", "Kwame Mensah", "Yuki Tanaka", "Pia Lindqvist", "Omar Haddad"];
+const WORK = [["New chain and cassette", 7800], ["Brakes adjusted", 2400], ["Flat tire", 1950], ["Rear wheel trued", 3200], ["Battery does not charge", 14900], ["Big service", 9500], ["Gears slip", 4100]];
+const all = demo === "empty" ? [] : Array.from({ length: 168 }, (_, i) => {
+  let came = plus("2025-10-27", Math.floor(i * 80 / 168)); if (came >= "2025-12-19" && came < "2025-12-29") came = plus("2025-12-29", rnd(4));
+  const [what, cost] = pick(WORK), days = 1 + rnd(6), promised = plus(came, 4 + rnd(4)); let done = plus(came, days); if (done >= "2025-12-22" && done < "2025-12-29") done = "2025-12-30";
+  const ready = done <= TODAY && !(i > 130 && rnd(9) === 0), old = plus(done, 5) < TODAY;
+  return { no: 2101 + i, who: pick(PEOPLE), what, price: cost + rnd(9) * 100, came, promised, done: ready ? done : null, status: ready ? (old || rnd(3) === 0 ? "collected" : "ready") : rnd(2) ? "working" : "waiting" };
+});
+window.REPAIRS = all; // so that a test can count again by itself
+/* ---- one meaning for each word, used everywhere ---- */
+const isOpen = r => r.status !== "collected", isLate = r => !r.done && r.promised < TODAY; // promised for today is not late yet
+const euro = c => new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100);
+const round = c => euro(Math.round(c / 100) * 100);
+const day = d => new Date(d + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const middle = a => { const s = a.toSorted((x, y) => x - y), n = s.length; return n ? (s[(n - 1) >> 1] + s[n >> 1]) / 2 : null; };
+const el = (tag, more = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(more)) k in e && k !== "role" ? e[k] = v : e.setAttribute(k, v); e.append(...kids); return e; };
+const $ = id => document.getElementById(id);
+
+/* ---- four numbers: two to act on, two to compare ---- */
+function numbers() {
+  const span = (from, to) => all.filter(r => r.done && r.done > from && r.done <= to), now = span(plus(TODAY, -28), TODAY), before = span(plus(TODAY, -56), plus(TODAY, -28));
+  const days = l => middle(l.map(r => (Date.parse(r.done) - Date.parse(r.came)) / DAY)), sum = l => l.reduce((s, r) => s + r.price, 0), late = all.filter(isLate).length;
+  const cell = (id, big, name, small, to, alarm) => el(to ? "a" : "div", { ...(to ? { href: to } : {}), id, className: alarm ? "alarm" : "" }, el("span", {}, name), el("b", {}, big), el("small", {}, small));
+  $("numbers").replaceChildren(
+    cell("late", String(late), "Late", late ? "promised before today, not ready" : "nothing is late", "?status=late", late > 0),
+    cell("open", String(all.filter(isOpen).length), "In the shop", `${all.filter(r => r.status === "ready").length} of them ready to collect`, "?status=open"),
+    cell("days", now.length ? `${days(now)} days` : "No data", "Time until ready", before.length ? `middle value, last 4 weeks. Before that ${days(before)}` : "middle value, last 4 weeks"),
+    cell("money", now.length ? round(sum(now)) : "No data", "Finished work", before.length ? `last 4 weeks. Before that ${round(sum(before))}` : "last 4 weeks"));
+  $("when").textContent = "Thursday 15 January, 14:20. Whole shop, tax included.";
+}
+/* ---- the chart: from zero, empty weeks stay, the unfinished week looks unfinished ---- */
+function chart() {
+  document.querySelector(".week").hidden = !all.length; // an empty frame with zeros tells nobody anything
+  const first = "2025-10-27", weeks = Array.from({ length: 12 }, (_, i) => plus(first, i * 7)).map(from => ({ from, n: all.filter(r => r.done && r.done >= from && r.done < plus(from, 7)).length, part: plus(from, 7) > TODAY }));
+  const top = Math.max(10, Math.ceil(Math.max(...weeks.map(w => w.n)) / 10) * 10);
+  $("plot").replaceChildren(...[0, 1, 2].map(i => el("div", { className: "grid", style: `bottom:${i * 50}%` }, el("i", {}, String(top * i / 2)))),
+    el("div", { className: "bars" }, ...weeks.map((w, i) => { const b = el("button", { type: "button", className: "bar" + (w.part ? " part" : "") }, el("i", { style: `height:${w.n / top * 100}%` }), el("em", {}, `${day(w.from)}: ${w.n} finished${w.part ? " so far" : ""}`)); if (i % 4 === 0 || i === 11) b.append(el("small", { ariaHidden: "true" }, day(w.from))); return b; })));
+  $("weeks").replaceChildren(...weeks.map(w => el("tr", {}, el("th", { scope: "row" }, day(w.from)), el("td", {}, w.n + (w.part ? " so far" : "")))));
+}
+/* ---- the list: everything you chose stands in the address ---- */
+const SIZE = 10, SORTS = ["no", "who", "what", "promised", "price", "status"], tools = $("tools").elements;
+const read = () => { // never trust the address: only known words get through
+  const p = new URLSearchParams(location.search), order = p.get("order") || "promised", known = [...tools.status.options].map(o => o.value);
+  return { q: (p.get("q") || "").slice(0, 80), status: known.includes(p.get("status")) ? p.get("status") : "open", order: SORTS.includes(order.replace("-", "")) ? order : "promised", page: Math.max(1, parseInt(p.get("page")) || 1) };
+};
+function go(change, replace) {
+  const next = { ...read(), page: 1, ...change }, p = new URLSearchParams(); // another filter starts at page 1
+  if (demo) p.set("demo", demo);
+  for (const [k, normal] of [["q", ""], ["status", "open"], ["order", "promised"], ["page", 1]]) if (next[k] !== normal) p.set(k, next[k]); // short addresses
+  history[replace ? "replaceState" : "pushState"](null, "", p.size ? "?" + p : location.pathname); load();
+}
+function choose({ q, status, order }) { // on the server this is SQL with where, order by, limit
+  const word = q.trim().toLowerCase(), key = order.replace("-", ""), way = order[0] === "-" ? -1 : 1;
+  return all.filter(r => (status === "all" || (status === "open" ? isOpen(r) : status === "late" ? isLate(r) : r.status === status)) && (!word || `${r.no} ${r.who} ${r.what}`.toLowerCase().includes(word)))
+    .sort((a, b) => way * (typeof a[key] === "number" ? a[key] - b[key] : a[key].localeCompare(b[key])) || a.no - b.no); // the number last, so equal rows never change places
+}
+async function ask(want) { // stands for fetch("/api/repairs?...")
+  await new Promise(r => setTimeout(r, demo === "slow" ? 1500 : want.q.length === 1 ? 400 : 60));
+  if (demo === "error" && !window.mended) throw new Error("503");
+  const rows = choose(want), pages = Math.max(1, Math.ceil(rows.length / SIZE)), page = Math.min(want.page, pages);
+  return { total: rows.length, pages, page, rows: rows.slice((page - 1) * SIZE, page * SIZE) };
+}
+const COLS = [["no", "No."], ["who", "Customer"], ["what", "Work"], ["status", "State"], ["promised", "Promised"], ["price", "Price"]], NAMES = { waiting: "Waiting", working: "Being repaired", ready: "Ready", collected: "Collected" };
+function table(want, rows) { // the roles keep it a table for screen readers when CSS turns rows into cards
+  const head = COLS.map(([k, name]) => { const on = want.order.replace("-", "") === k, down = want.order[0] === "-"; return el("th", { scope: "col", role: "columnheader", className: k === "price" ? "num" : "", ...(on ? { "aria-sort": down ? "descending" : "ascending" } : {}) }, el("button", { type: "button", onclick: () => go({ order: (on && !down ? "-" : "") + k }) }, name + (on ? down ? " ↓" : " ↑" : ""))); });
+  const line = r => { const late = isLate(r); return el("tr", { role: "row" }, el("th", { scope: "row", role: "rowheader", className: "no" }, String(r.no)), el("td", { role: "cell", className: "who" }, r.who), el("td", { role: "cell", className: "what" }, r.what), el("td", { role: "cell", className: "stat" }, el("span", { className: "state " + (late ? "late" : r.status) }, late ? "Late" : NAMES[r.status])), el("td", { role: "cell", className: "due" }, day(r.promised)), el("td", { role: "cell", className: "num" }, euro(r.price))); };
+  const ghost = () => el("tr", { role: "row" }, ...["no", "who", "what", "stat", "due", "num"].map(c => el("td", { className: c }, el("span", { className: "ghost" }))));
+  return el("table", { className: "list", role: "table", "aria-label": "Repairs", ariaBusy: rows ? "false" : "true" }, el("thead", { role: "rowgroup" }, el("tr", { role: "row" }, ...head)), el("tbody", { role: "rowgroup" }, ...(rows ? rows.map(line) : Array.from({ length: 6 }, ghost))));
+}
+const box = (title, words, button, act) => el("div", { className: "box" }, el("h2", {}, title), el("p", {}, words), ...(button ? [el("button", { type: "button", onclick: act }, button)] : []));
+let turn = 0;
+async function load() {
+  const mine = ++turn, want = read(), old = $("list").querySelector(".list");
+  if (document.activeElement !== tools.q) tools.q.value = want.q; tools.status.value = want.status; tools.order.value = want.order;
+  if (old) old.classList.add("old"); else { $("found").textContent = "Loading"; $("list").replaceChildren(table(want)); } // gray lines only the first time
+  let got; try { got = await ask(want); } catch { got = null; }
+  if (mine !== turn) return; // a newer question is on its way: this answer is too old
+  $("export").disabled = !got?.total; $("pages").hidden = !got || got.pages < 2;
+  const back = document.activeElement?.closest?.("th")?.cellIndex;
+  if (!got) { $("found").textContent = ""; $("list").replaceChildren(box("The list did not load", "The numbers above are fine. Your filters are kept.", "Try again", () => { window.mended = true; load(); })); return; }
+  $("found").textContent = got.total === 1 ? "1 repair" : `${got.total} repairs`; $("export").textContent = got.total ? `Download ${got.total} as CSV` : "Download CSV";
+  $("page").textContent = `Page ${got.page} of ${got.pages}`; $("prev").disabled = got.page === 1; $("next").disabled = got.page === got.pages;
+  $("list").replaceChildren(got.total ? table(want, got.rows) : !all.length ? box("No repairs yet", "The first one appears here as soon as somebody books.", "Add a repair", () => { location.href = "/repairs/new"; }) : box("Nothing fits these filters", want.q ? `No repair with “${want.q}” in this list.` : "Good news, perhaps.", "Show all repairs", () => go({ q: "", status: "all" })));
+  if (back >= 0) $("list").querySelectorAll("thead button")[back]?.focus();
+}
+/* ---- the file: all chosen rows, not only this page ---- */
+const csvCell = v => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s) && typeof v !== "number") s = "'" + s; return /[",\n\r]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s; }; // a name like =1+1 must not run in a spreadsheet
+$("export").onclick = () => {
+  const rows = choose(read()).map(r => [r.no, r.who, r.what, isLate(r) ? "late" : r.status, r.promised, (r.price / 100).toFixed(2)].map(csvCell).join(","));
+  const a = el("a", { download: `repairs-${read().status}-${TODAY}.csv`, href: URL.createObjectURL(new Blob(["\ufeff" + ["number,customer,work,state,promised,price_eur", ...rows].join("\r\n")], { type: "text/csv" })) }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+window.csvCell = csvCell;
+$("tools").onsubmit = e => e.preventDefault(); tools.q.oninput = () => go({ q: tools.q.value }, true); // typing does not fill the history
+tools.status.onchange = () => go({ status: tools.status.value }); tools.order.onchange = () => go({ order: tools.order.value });
+$("prev").onclick = () => go({ page: read().page - 1 }); $("next").onclick = () => go({ page: read().page + 1 });
+$("numbers").onclick = e => { const a = e.target.closest("a"); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); go({ q: "", status: new URLSearchParams(a.search).get("status") }); $("tools").scrollIntoView({ block: "nearest" }); } };
+onpopstate = load; numbers(); chart(); load();
+</script>
+</body></html>

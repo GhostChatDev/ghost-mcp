@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ghost-game-skills": {
+      "command": "node",
+      "args": ["/FULL/PATH/ghost-game-skills/mcp/server.mjs", "--game", "/FULL/PATH/my-game"]
+    }
+  }
+}

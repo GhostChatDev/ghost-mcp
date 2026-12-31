@@ -1,0 +1,22 @@
+# Names a skill may use that are not files under skills/: made by or in the game, a studio's terminal door, or
+# part of another project (the sprite kit, the game templates, an engine). check.py fails on any other name it cannot find.
+../report.json AGENTS.md ARCHITECTURE.md BRIEF.md CHANGELOG.md CHECKLIST.md CONTRIBUTING.md CREDITS.md
+DESIGN.md Events.gd GAME/game/hero_hurt.gd GDD.md GhostChatDev/ghost-game-template/tests/base.check.mjs
+JAM.md LICENSE.md LICENSE.txt Log.txt MOTION.md NAME.json OUT/hero.json OUT/style.json OUT/tug_strip.json
+OUT_FOLDER/boss.json OUT_FOLDER/moves.json OUT_FOLDER/plan.json PATH/report.json PRODUCT.md
+Packages/manifest.json Packages/packages-lock.json ProjectSettings/ProjectVersion.txt README.md
+ROOMS.md Report.txt action_buffer.gd after.json ai_state.gd art/style.json assets/characters.json
+assets/i18n/en.json before.json boss.json build.py build.txt bundles/slim/README.md chase_state.gd
+check_views.py clips.json coin.gd d.defold.com/stable/info.json d.json default.project.json
+design.md economy.json fx.json game-design.md game/keeper_body.gd ghost-game-template-2d/tests/lib.mjs
+ghost-game-template/tests/break.check.mjs girl.json global.json hero.json implementation.md info.json
+ja.json kit/draw/tools/draw.gd layout.json level.gd logs/cloud_log.txt main.py manifest.json mine.json
+my.json my.txt numbers.json package.json packages-lock.json palette.json pickup.json place.voxel.json
+plan.json plan.md report.json save.json sensor_3d.gd sheet_template.py shots.json smoke.mjs
+sourcemap.json ferry.json tale.json specs/NNN-name/spec.md sprite_stack.gd state_machine.gd steam_appid.txt steering.gd
+story.json style.json testing.md tests/base.check.mjs tests/game.check.mjs tests/publish.check.mjs
+tests/quality.check.mjs tests/test_ai_examples.py timings.json tools/audit_bindings.gd tools/icons.mjs
+tools/measure_jump.gd tools/package.mjs tools/rate_probe.gd tools/save_roundtrip_test.gd tools/tunnel_test.gd
+unityengine/rigidbody2d/addforce.md waves.json wizard.json
+studio.mjs tools/godot/cli.mjs
+.dream-loop/assets.json .dream-loop/fal-jobs.json briefs.json references.md refs/CREDITS.md report.md tools/capture.mjs tools/refs.mjs

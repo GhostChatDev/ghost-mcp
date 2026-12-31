@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import { temp } from "./helpers.mjs";
+
+test("install, status and remove keep what else is there", async () => {
+  const home = temp(), project = temp();
+  process.env.HOME = home; process.env.CODEX_HOME = path.join(home, ".codex"); delete process.env.XDG_CONFIG_HOME;
+  const { main } = await import("../src/install.mjs");
+  const said = [], say = (s) => said.push(s);
+  fs.writeFileSync(path.join(project, ".mcp.json"), JSON.stringify({ mcpServers: { other: { command: "x" } } }));
+  fs.mkdirSync(process.env.CODEX_HOME);
+  const toml = 'model = "m"\n\n[mcp_servers.other]\ncommand = "x"\n';
+  fs.writeFileSync(path.join(process.env.CODEX_HOME, "config.toml"), toml);
+  assert.equal(main(["install", "all", "--project", project], say), 0);
+  assert.ok(!fs.existsSync(path.join(project, "opencode.json")), "nothing is written without --write");
+  for (let i = 0; i < 2; i++) assert.equal(main(["install", "all", "--project", project, "--write"], say), 0);
+  const mcp = JSON.parse(fs.readFileSync(path.join(project, ".mcp.json")));
+  assert.deepEqual(Object.keys(mcp.mcpServers), ["other", "ghost"]);
+  const after = fs.readFileSync(path.join(process.env.CODEX_HOME, "config.toml"), "utf8");
+  assert.equal(after.match(/\[mcp_servers\.ghost\]/g).length, 1);
+  assert.ok(after.startsWith(toml.trim()));
+  said.length = 0;
+  main(["status", "--project", project], say);
+  assert.equal(said.filter((s) => / added /.test(s) && !/not added/.test(s)).length, 8);
+  assert.equal(main(["remove", "all", "--project", project, "--write"], say), 0);
+  assert.deepEqual(Object.keys(JSON.parse(fs.readFileSync(path.join(project, ".mcp.json"))).mcpServers), ["other"]);
+  assert.equal(fs.readFileSync(path.join(process.env.CODEX_HOME, "config.toml"), "utf8").trim(), toml.trim());
+  fs.writeFileSync(path.join(project, "opencode.json"), "{ // comment\n}");
+  assert.equal(main(["install", "opencode", "--project", project, "--write"], say), 1);
+  assert.equal(fs.readFileSync(path.join(project, "opencode.json"), "utf8"), "{ // comment\n}");
+  assert.equal(main(["install", "nope", "--project", project], say), 1);
+});

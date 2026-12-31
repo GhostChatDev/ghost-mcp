@@ -1,0 +1,50 @@
+{
+  "name": "drake", "height": 1.0, "budget": 4000,
+  "palette": {
+    "skin": ["#1c7a72", "#6fdca4"], "belly": ["#e0a860", "#ffeebc"], "horn": ["#9a6248", "#fff2d6"], "wing": ["#d0463c", "#ffb158"],
+    "white": ["#eef4f6", "#ffffff"], "dark": ["#14182b", "#252a52"], "spot": ["#125a5c", "#2c9a86"]
+  },
+  "joints": {
+    "Body": {"at": [0, 0, 0]}, "Head": {"at": [0, -0.03, 0.5], "in": "Body"}, "Tail": {"at": [0, 0.16, 0.2], "in": "Body"},
+    "ArmL": {"at": [0.16, -0.06, 0.42], "in": "Body"}, "LegL": {"at": [0.12, 0.0, 0.2], "in": "Body"}, "WingL": {"at": [0.09, 0.15, 0.42], "in": "Body"}
+  },
+  "parts": [
+    {"in": "Body", "shape": "tube", "colour": "skin", "sides": 14, "steps": 3,
+     "rings": [[0, 0.02, 0.07, 0.08, 0.08], [0, 0.02, 0.13, 0.19, 0.18], [0, 0.02, 0.25, 0.225, 0.21], [0, 0, 0.4, 0.17, 0.16], [0, -0.03, 0.55, 0.15, 0.13], [0, -0.05, 0.62, 0.12, 0.1]]},
+    {"in": "Body", "shape": "ball", "colour": "belly", "size": [0.33, 0.24, 0.4], "at": [0, -0.106, 0.285], "turn": [-8, 0, 0], "sides": 14, "rows": 9},
+    {"in": "Body", "shape": "box", "colour": "wing", "size": [0.05, 0.12, 0.11], "top": 0.15, "at": [0, 0.2, 0.41], "turn": [-55, 0, 0], "bevel": 0.008},
+    {"in": "Body", "shape": "box", "colour": "wing", "size": [0.05, 0.12, 0.1], "top": 0.15, "at": [0, 0.25, 0.29], "turn": [-75, 0, 0], "bevel": 0.008},
+
+    {"in": "Head", "shape": "ball", "colour": "skin", "size": [0.46, 0.4, 0.37], "at": [0, -0.06, 0.7], "sides": 14, "rows": 9},
+    {"in": "Head", "shape": "ball", "colour": "skin", "size": [0.3, 0.27, 0.19], "at": [0, -0.23, 0.655], "sides": 12, "rows": 8},
+    {"in": "Head", "shape": "ball", "colour": "belly", "size": [0.27, 0.25, 0.13], "at": [0, -0.215, 0.6], "sides": 12, "rows": 6},
+    {"in": "Head", "shape": "ball", "colour": "dark", "size": [0.026, 0.02, 0.036], "at": [0.055, -0.347, 0.695], "turn": [0, 25, 0], "sides": 8, "rows": 5, "mirror": true},
+    {"in": "Head", "shape": "ball", "colour": "white", "size": [0.13, 0.066, 0.16], "at": [0.128, -0.205, 0.765], "turn": [-12, 0, 28], "sides": 12, "rows": 6, "mirror": true},
+    {"in": "Head", "shape": "ball", "colour": "dark", "size": [0.084, 0.045, 0.114], "at": [0.121, -0.231, 0.762], "turn": [-12, 0, 24], "sides": 10, "rows": 6, "mirror": true},
+    {"in": "Head", "shape": "ball", "colour": "white", "size": [0.03, 0.02, 0.038], "at": [0.108, -0.256, 0.792], "sides": 6, "rows": 4, "mirror": true},
+    {"in": "Head", "shape": "ball", "colour": "spot", "size": [0.15, 0.07, 0.042], "at": [0.13, -0.2, 0.848], "turn": [-10, 12, 28], "sides": 8, "rows": 5, "mirror": true},
+    {"in": "Head", "shape": "tube", "colour": "horn", "sides": 7, "steps": 2, "rings": [[0.12, 0.02, 0.83, 0.045], [0.16, 0.07, 0.9, 0.036], [0.175, 0.13, 0.955, 0.022], [0.17, 0.17, 1.0, 0.003]], "mirror": true},
+    {"in": "Head", "shape": "plate", "colour": "wing", "thick": 0.022, "bevel": 0.006, "at": [0.2, 0.0, 0.7], "turn": [0, -14, 28], "mirror": true,
+     "outline": [[0, -0.06], [0.09, -0.07], [0.075, -0.02], [0.16, 0.0], [0.11, 0.04], [0.17, 0.12], [0.07, 0.1], [0, 0.07]]},
+    {"in": "Head", "shape": "box", "colour": "wing", "size": [0.05, 0.13, 0.12], "top": 0.15, "at": [0, 0.0, 0.905], "turn": [-20, 0, 0], "bevel": 0.008},
+    {"in": "Head", "shape": "box", "colour": "wing", "size": [0.05, 0.13, 0.12], "top": 0.15, "at": [0, 0.13, 0.815], "turn": [-65, 0, 0], "bevel": 0.008},
+
+    {"in": "ArmL", "shape": "tube", "colour": "skin", "sides": 8, "steps": 2, "rings": [[0.13, -0.05, 0.43, 0.045], [0.19, -0.08, 0.4, 0.056], [0.235, -0.13, 0.33, 0.048], [0.245, -0.185, 0.29, 0.045], [0.245, -0.215, 0.28, 0.02]], "mirror": true},
+    {"in": "ArmL", "shape": "ball", "colour": "horn", "size": [0.026, 0.05, 0.026], "at": [0.222, -0.222, 0.285], "turn": [20, 0, 0], "sides": 5, "rows": 4, "mirror": true},
+    {"in": "ArmL", "shape": "ball", "colour": "horn", "size": [0.026, 0.05, 0.026], "at": [0.264, -0.222, 0.285], "turn": [20, 0, 0], "sides": 5, "rows": 4, "mirror": true},
+
+    {"in": "LegL", "shape": "ball", "colour": "skin", "size": [0.18, 0.24, 0.24], "at": [0.15, 0.0, 0.16], "sides": 10, "rows": 7, "mirror": true},
+    {"in": "LegL", "shape": "tube", "colour": "skin", "sides": 8, "steps": 2, "rings": [[0.165, 0.06, 0.05, 0.03, 0.025], [0.165, 0.03, 0.055, 0.07, 0.054], [0.168, -0.08, 0.05, 0.08, 0.05], [0.17, -0.15, 0.04, 0.06, 0.036]], "mirror": true},
+    {"in": "LegL", "shape": "ball", "colour": "horn", "size": [0.04, 0.07, 0.044], "at": [0.17, -0.165, 0.026], "sides": 6, "rows": 4, "mirror": true},
+    {"in": "LegL", "shape": "ball", "colour": "horn", "size": [0.04, 0.07, 0.044], "at": [0.12, -0.15, 0.026], "sides": 6, "rows": 4, "mirror": true},
+    {"in": "LegL", "shape": "ball", "colour": "horn", "size": [0.04, 0.07, 0.044], "at": [0.22, -0.15, 0.026], "sides": 6, "rows": 4, "mirror": true},
+
+    {"in": "Tail", "shape": "tube", "colour": "skin", "sides": 10, "steps": 2, "rings": [[0, 0.1, 0.2, 0.13], [0, 0.27, 0.12, 0.09], [0, 0.42, 0.1, 0.06], [0, 0.53, 0.17, 0.042], [0, 0.56, 0.28, 0.028], [0, 0.54, 0.34, 0.015]]},
+    {"in": "Tail", "shape": "plate", "colour": "wing", "thick": 0.024, "bevel": 0.007, "at": [0, 0.54, 0.33], "turn": [0, 0, 90],
+     "outline": [[-0.02, 0], [0.02, 0], [0.1, 0.06], [0.06, 0.09], [0.05, 0.16], [0, 0.24], [-0.05, 0.16], [-0.06, 0.09], [-0.1, 0.06]]},
+
+    {"in": "WingL", "shape": "plate", "colour": "wing", "thick": 0.02, "bevel": 0.006, "at": [0.072, 0.152, 0.42], "turn": [0, -10, 32], "mirror": true,
+     "outline": [[0, -0.03], [0.07, -0.06], [0.1, -0.02], [0.17, -0.05], [0.19, 0.01], [0.28, 0.0], [0.27, 0.12], [0.2, 0.21], [0.1, 0.12], [0, 0.05]]},
+    {"in": "WingL", "shape": "tube", "colour": "skin", "sides": 6, "steps": 2, "rings": [[0.072, 0.152, 0.45, 0.02], [0.152, 0.202, 0.52, 0.022], [0.242, 0.257, 0.645, 0.014], [0.254, 0.266, 0.68, 0.004]], "mirror": true}
+  ]
+}

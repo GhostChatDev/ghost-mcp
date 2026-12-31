@@ -1,0 +1,23 @@
+# A young baker coming from the oven with the first loaf.
+name: baker
+seed: 9
+body: stout 1.24, tall 0.95, age 27
+skin: #e8ae88
+eyes: #4f6b3a
+hair: #b4561f, short
+hat: #e9e2d0, scarf
+shirt: #5f8f8a
+trousers: #5b5478
+apron: #e6d3a8, patch #b8562f
+boots: #4d3527
+belt: #8c3b32
+thing: peel, loaf
+
+pose offer: face glad, hand_r -0.15 0.55 0.20, aim 0.16 0.34 1, hand_l 0.07 0.56 0.22, lean 5, nod 4, tilt 10, turn -6, foot_r -0.10 0.045 0.07, foot_l 0.11 0.045 -0.03
+pose stride: face keen, view 55, foot_r -0.070 0.110 -0.20, foot_l 0.075 0.045 0.20, lean 10, crouch 0.012, hand_r -0.23 0.55 0.07, aim -0.22 1 -0.30, hand_l 0.25 0.50 -0.12, sway -0.05, flap 0.025
+pose cheer: face glad, hand_l 0.28 0.90 0.06, hand_r -0.27 0.50 0.10, aim -0.38 1 0.05, tilt 10, turn -10, nod -5, foot_l 0.13 0.045 0.02, foot_r -0.11 0.13 -0.07, flap 0.02
+
+# the overhead slap with the peel (bake_painted uses these three)
+pose windup: face effort, hand_r -0.25 0.80 -0.06, aim -0.30 0.85 -0.75, hand_l 0.22 0.62 0.16, lean -9, turn -14, nod -4, crouch 0.012, foot_r -0.10 0.045 -0.07, foot_l 0.10 0.045 0.08, flap -0.015
+pose hit: face effort, hand_r -0.10 0.50 0.24, aim 0.55 -0.62 0.66, hand_l 0.24 0.56 -0.10, lean 22, turn 12, nod 4, crouch 0.055, foot_r -0.10 0.045 -0.10, foot_l 0.10 0.045 0.15, sway -0.05, flap 0.03
+pose settle: face glad, hand_r -0.11 0.48 0.23, aim 0.56 -0.55 0.68, hand_l 0.23 0.52 -0.07, lean 18, turn 9, crouch 0.045, foot_r -0.10 0.045 -0.10, foot_l 0.10 0.045 0.15, sway -0.01

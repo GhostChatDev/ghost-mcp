@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- Example of the skill landing-page-that-sells. Kilnbell is an invented app: change every word to what is true for yours. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilnbell: potters hear when the kiln is open</title>
+<meta name="description" content="Kilnbell keeps the firing list of a shared pottery studio and writes to each member when their pots are out of the kiln.">
+<style>
+  :root { --ground: #f1f5f4; --ink: #1c2230; --cobalt: #1f3283; --celadon: #b4d4c7; --quiet: #4d5766; --line: #c6d1ce; --heat: #f0702f }
+  * { box-sizing: border-box }
+  html { scroll-behavior: smooth }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 1.0625rem/1.6 system-ui, "Segoe UI", Roboto, sans-serif }
+  h1, h2, h3 { font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif; color: var(--cobalt); line-height: 1.12; margin: 0; text-wrap: balance }
+  h1 { font-size: clamp(2.3rem, 1.4rem + 3.9vw, 4.1rem); letter-spacing: -.02em }
+  h2 { font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.4rem); margin-bottom: 1.25rem }
+  h3 { font-size: 1.2rem; margin-bottom: .3rem }
+  p { margin: 0 0 1rem; max-width: 62ch }
+  a { color: var(--cobalt) }
+  :focus-visible { outline: 3px solid var(--heat); outline-offset: 3px }
+  .wide { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem }
+  header { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem }
+  .name { font: 700 1.25rem Charter, "Bitstream Charter", Cambria, serif; color: var(--cobalt) }
+  header a { display: inline-block; padding: .6rem 0 }
+  .main { display: inline-block; background: var(--cobalt); color: #fff; font-weight: 650; text-decoration: none; padding: .95rem 1.5rem; border-radius: .4rem }
+  .main:hover { background: #16256a }
+  .under { font-size: 1rem; color: var(--quiet); margin: .6rem 0 0 }
+  .first { display: grid; gap: 2rem; padding-block: 1.25rem 3.5rem }
+  .first p.what { font-size: 1.2rem; margin: 1rem 0 1.5rem }
+  section { padding-block: 3.5rem }
+  section.wide + section.wide { padding-top: 0 }
+  /* the kiln */
+  .kiln { background: #dfe7e4; border-radius: 1.2rem 1.2rem .5rem .5rem; padding: 1rem 1rem 1.1rem }
+  .kiln figcaption, .state { font-size: 1rem }
+  .state { display: flex; justify-content: space-between; margin: 0 0 .7rem; font-weight: 600; max-width: none }
+  .room { background: #2b1c18; border-radius: .8rem .8rem .2rem .2rem; box-shadow: inset 0 0 5rem 1rem var(--heat); transition: box-shadow 1.2s; display: block; width: 100%; height: auto }
+  .open .room { box-shadow: inset 0 0 0 0 var(--heat) }
+  .told { list-style: none; margin: .8rem 0 0; padding: 0 }
+  .told li { background: #fff; border-radius: .2rem .8rem .8rem .8rem; padding: .45rem .8rem; margin-bottom: .45rem; font-size: 1rem; line-height: 1.4 }
+  .told li.wait { background: none; box-shadow: inset 0 0 0 1px #a9bbb5 }
+  .told b { color: var(--cobalt) }
+  .kiln button { font: inherit; font-weight: 600; min-height: 2.9rem; padding: 0 1.1rem; border: 2px solid var(--cobalt); color: var(--cobalt); background: none; border-radius: .4rem; cursor: pointer; margin-top: .8rem }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .room { transition: none } }
+  /* the rest */
+  .proof { background: var(--celadon) }
+  .proof dl { margin: 0; display: grid; gap: 1.5rem }
+  .proof dt { font-weight: 700 } .proof dd { margin: 0; max-width: 46ch }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 1.75rem }
+  .steps li { counter-increment: s; padding-left: 3.2rem; position: relative }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: -.35rem; font: 700 2.4rem/1 Charter, "Bitstream Charter", Cambria, serif; color: var(--cobalt) }
+  .steps p { margin: 0 }
+  .price table { border-collapse: collapse; width: 100%; margin-bottom: 1.5rem }
+  .price th, .price td { text-align: left; vertical-align: top; padding: .8rem .75rem .8rem 0; border-top: 1px solid var(--line) }
+  .price thead > tr > * { border: 0; font-size: 1.1rem }
+  .price thead b { display: block; font: 700 1.6rem Charter, "Bitstream Charter", Cambria, serif; color: var(--cobalt) }
+  .price tbody th { font-weight: 500; color: var(--quiet); width: 27% }
+  details { border-top: 1px solid var(--line) } details:last-of-type { border-bottom: 1px solid var(--line) }
+  summary { font-weight: 650; padding: .9rem 0; cursor: pointer } details p { margin-bottom: 1.1rem }
+  .last { background: var(--cobalt); color: #fff } .last h2 { color: #fff } .last .main { background: #fff; color: var(--cobalt) } .last .under { color: #dfe6ff }
+  footer { padding-block: 1.5rem; display: flex; flex-wrap: wrap; gap: .25rem 1.75rem } footer a { padding: .6rem 0 }
+  @media (min-width: 56rem) {
+    .first { grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; padding-block: 2rem 5rem }
+    section { padding-block: 5rem }
+    .proof dl, .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem }
+    .two { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem }
+  }
+</style>
+</head>
+<body>
+<header class="wide"><span class="name">Kilnbell</span><a href="#price">Price</a></header>
+
+<main>
+<div class="wide first">
+  <div>
+    <h1>Every potter knows when their pots are out.</h1>
+    <p class="what">Kilnbell keeps the firing list of your shared studio and writes to each member when the kiln is open.</p>
+    <a class="main" href="/sign-up">Set up your kiln</a>
+    <p class="under">Free for one kiln. No card needed.</p>
+  </div>
+  <figure class="kiln" id="kiln" style="margin:0">
+    <p class="state"><span id="now">Glaze firing, still hot</span><span id="heat">1,222 °C</span></p>
+    <svg class="room" viewBox="0 0 480 250" role="img" aria-label="A kiln with two shelves: two bowls, a vase, three mugs">
+      <g fill="#cdb9a6"><rect x="20" y="118" width="440" height="8"/><rect x="20" y="232" width="440" height="8"/></g>
+      <g fill="#b4d4c7"><path d="M52 78h92c0 22-16 40-32 40H84c-16 0-32-18-32-40z"/><path d="M160 86h80c0 18-14 32-28 32h-24c-14 0-28-14-28-32z"/></g>
+      <path fill="#6f8fe0" d="M352 28h32c-2 14 2 20 14 30 18 16 16 44-6 60h-48c-22-16-24-44-6-60 12-10 16-16 14-30z"/>
+      <g fill="#f3efe6"><path d="M70 178h46v54H70z"/><path d="M150 178h46v54h-46z"/><path d="M230 178h46v54h-46z"/></g>
+      <g fill="none" stroke="#f3efe6" stroke-width="7"><path d="M116 190c20-4 20 28 0 26"/><path d="M196 190c20-4 20 28 0 26"/><path d="M276 190c20-4 20 28 0 26"/></g>
+      <g fill="#fff" font-family="system-ui, sans-serif" font-size="22"><text x="150" y="68" text-anchor="middle">Mina</text><text x="408" y="58">Joost</text><text x="310" y="212">Adaeze</text></g>
+    </svg>
+    <button type="button" id="open">Open the kiln</button>
+    <ul class="told" id="told" aria-live="polite">
+      <li class="wait"><b>Mina</b> waits for two bowls.</li><li class="wait"><b>Joost</b> waits for a vase.</li><li class="wait"><b>Adaeze</b> waits for three mugs.</li>
+    </ul>
+  </figure>
+</div>
+
+<!-- Proof. A new product has no customers yet, so nothing here claims any. Later: one real quote with a full name, place and
+     a written yes of that person, as <figure><blockquote>...</blockquote><figcaption>Name, studio, month</figcaption></figure>. -->
+<section class="proof"><div class="wide">
+  <h2>Check us before you trust us</h2>
+  <dl>
+    <div><dt>The messages above are the real ones</dt><dd>Your members read exactly those words. You can change them for your studio.</dd></div>
+    <div><dt>Your list stays yours</dt><dd>Take it out as a table file on any day, on the free plan too.</dd></div>
+    <div><dt>It does not run your kiln</dt><dd>Kilnbell never switches anything on or off. A person looks, opens the door and presses the button.</dd></div>
+  </dl>
+</div></section>
+
+<section class="wide">
+  <h2>How a firing goes</h2>
+  <ol class="steps">
+    <li><h3>Write down who is in</h3><p>Pick the members and the shelf while you load. A full kiln takes about two minutes.</p></li>
+    <li><h3>Fire as you always do</h3><p>Members see the day it comes out, so nobody phones to ask.</p></li>
+    <li><h3>Press “Kiln is open”</h3><p>Each member gets one message with their pieces and the shelf to look on.</p></li>
+  </ol>
+</section>
+
+<section class="wide price two" id="price">
+  <h2>Price</h2>
+  <div>
+    <table>
+      <thead><tr><td></td><th scope="col">One kiln <b>Free</b></th><th scope="col">Studio <b>€12 a month</b></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Kilns</th><td>1</td><td>Up to 4</td></tr>
+        <tr><th scope="row">Members</th><td>30</td><td>As many as you have</td></tr>
+        <tr><th scope="row">Messages</th><td>By email</td><td>By email and text message</td></tr>
+        <tr><th scope="row">Stop</th><td>Any day, in the settings</td><td>Any month, in the settings</td></tr>
+      </tbody>
+    </table>
+    <p>Tax is in the price. Nothing goes from free to paid by itself.</p>
+    <a class="main" href="/sign-up">Set up your kiln</a>
+  </div>
+</section>
+
+<section class="wide two" id="questions">
+  <h2>Questions studios ask</h2>
+  <div>
+    <details><summary>Do members have to install something?</summary><p>No. They get an email. Only the person who loads the kiln needs an account.</p></details>
+    <details><summary>What if a member has no email?</summary><p>On the Studio plan they can get a text message. On the free plan, print the list and hang it on the door.</p></details>
+    <details><summary>Can we use it for bisque and glaze?</summary><p>Yes. You name each firing yourself, and a piece can be in both.</p></details>
+    <details><summary>What happens to our list when we stop?</summary><p>You can take it out first. Thirty days after you close the account we delete it.</p></details>
+    <details><summary>Who answers when something breaks?</summary><p>We do, by email, on working days. There is no phone line.</p></details>
+  </div>
+</section>
+
+<section class="last"><div class="wide">
+  <h2>Ready before your next firing</h2>
+  <p>Add your kiln and your members. The first list takes about ten minutes.</p>
+  <a class="main" href="/sign-up">Set up your kiln</a>
+  <p class="under">Free for one kiln. No card needed.</p>
+</div></section>
+</main>
+<footer class="wide"><a href="/privacy">What we store</a><a href="/terms">Terms</a><a href="mailto:hello@kilnbell.example">hello@kilnbell.example</a></footer>
+
+<script>
+  const told = document.getElementById("told"), button = document.getElementById("open"), first = told.innerHTML;
+  const say = (id, words) => { document.getElementById(id).textContent = words };
+  button.onclick = () => {
+    const open = document.getElementById("kiln").classList.toggle("open");
+    say("now", open ? "Kiln is open" : "Glaze firing, still hot"); say("heat", open ? "38 °C" : "1,222 °C");
+    say("open", open ? "Close it again" : "Open the kiln");
+    // innerHTML only for fixed words like these. Names that people typed go in with textContent, or they can bring a script along.
+    told.innerHTML = open ? "<li><b>To Mina</b> Your two bowls are out. Top shelf, left.</li><li><b>To Joost</b> Your vase is out. Top shelf, right.</li><li><b>To Adaeze</b> Your three mugs are out. Bottom shelf.</li>" : first;
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[
+  { "id": "elm-row", "garden": "Elm Row Garden", "week": 24, "litres": [84, 60, 96, 0, 72, 120, 54],
+    "helpers": [{ "name": "Ines", "evenings": 4 }, { "name": "Tomasz", "evenings": 2 }, { "name": "Bea", "evenings": 1 }], "needsHelpOn": "Thursday" },
+  { "id": "north-dock", "garden": "North Dock Allotments", "week": 24, "litres": [210, 0, 340, 180, 0, 415, 260],
+    "helpers": [{ "name": "Maximiliane", "evenings": 5 }], "needsHelpOn": "Tuesday" }
+]

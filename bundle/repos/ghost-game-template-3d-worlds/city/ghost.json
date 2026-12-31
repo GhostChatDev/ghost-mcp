@@ -1,0 +1,7 @@
+{
+  "genre": "city",
+  "bot": "city",
+  "slug": "courier-city",
+  "engine": "three",
+  "touch": { "from": [0.22, 0.72], "to": [0.38, 0.72] }
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,"><title>Bell &amp; Spoke: jobs today</title>
+<link rel="stylesheet" href="motion-kit.css">
+<style>
+  /* The look of this one app. Yours is different; the kit stays the same. */
+  :root { --board: #d5e0e2; --hole: #b9c9cc; --ink: #12211f; --soft: #44575a; --paper: #fff; --petrol: #0b5553; --go: #ff6b2c; --bad: #b3261e; --m-good: var(--petrol); --m-toast-up: 88px; }
+  * { box-sizing: border-box; margin: 0 } [hidden] { display: none !important; }
+  html { background: var(--board); }
+  body { min-height: 100dvh; color: var(--ink); font: 500 17px/1.4 "Avenir Next", Inter, "Segoe UI", system-ui, sans-serif; background: var(--board) radial-gradient(circle, var(--hole) 2px, transparent 2.5px) 0 0 / 26px 26px; overflow-x: hidden; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 120px; }
+  h1, h2 { line-height: 1.05; letter-spacing: -.03em; font-weight: 800; text-wrap: balance; }
+  h1 { font-size: 44px } h2 { font-size: 28px }
+  button, input { font: inherit; color: inherit; }
+  button { border: 0; background: none; cursor: pointer; min-height: 48px; border-radius: 12px; font-weight: 700; }
+  :focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; }
+  .main { background: var(--go); padding: 0 22px; }
+  .plain { background: var(--paper); padding: 0 18px; }
+  .danger { background: var(--bad); color: #fff; padding: 0 22px; }
+  .head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 8px 0 22px; }
+  .head p { color: var(--soft); margin-top: 6px; } .sum { font-weight: 800; color: var(--petrol); }
+
+  /* A job is the paper tag that hangs on the bike: a strip in the bike's color with a punched hole */
+  .jobs { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .job { display: grid; grid-template-columns: 92px 1fr 56px; align-items: center; min-height: 92px; background: var(--paper); border-radius: 14px; overflow: hidden; cursor: pointer; }
+  .strip { position: relative; align-self: stretch; display: grid; place-items: center; background: var(--bike); color: #fff; }
+  .strip::before { content: ""; position: absolute; left: 9px; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--board); }
+  .strip svg { width: 68px; }
+  .job .name { display: block; width: 100%; text-align: left; padding: 10px 8px 10px 14px; border-radius: 8px; font-weight: 500; line-height: 1.3; color: var(--soft); }
+  .job b { display: flex; justify-content: space-between; gap: 10px; color: var(--ink); font-size: 18px; } .job b + span { display: block; } .job time { font-variant-numeric: tabular-nums; }
+  .job .done { width: 48px; height: 48px; display: grid; place-items: center; }
+  .job .done i { width: 28px; height: 28px; border: 2.5px solid var(--petrol); border-radius: 50%; }
+  .job[aria-hidden] { cursor: default } .job[aria-hidden] .strip { background: #e6edee; }
+  .job[aria-hidden] .m-skeleton { height: 16px; margin: 7px 14px; }
+  .empty { padding: 40px 12px; text-align: center; color: var(--soft); }
+  .bar { position: fixed; inset: auto 0 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; justify-content: center; }
+  .bar .main { width: 100%; max-width: 528px; min-height: 56px; }
+
+  .big { margin: 4px 0 20px; border-radius: 20px; background: var(--bike); color: #fff; display: grid; place-items: center; padding: 34px; } .big svg { width: min(100%, 300px); }
+  .facts { margin: 16px 0 26px; background: var(--paper); border-radius: 14px; } .facts div { display: flex; justify-content: space-between; gap: 20px; padding: 13px 16px; }
+  .facts div + div { border-top: 1px solid var(--board); } dt { color: var(--soft) } dd { font-weight: 700; text-align: right; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; } .row > * { flex: 1 }
+
+  .m-sheet { background: var(--paper); border-radius: 22px 22px 0 0; color: var(--ink); }
+  .m-grip { padding: 12px 20px 4px; } .m-grip::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 9px; background: #a9babd; margin: 0 auto 14px; }
+  .inner { padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); display: grid; gap: 14px; }
+  label { font-weight: 700; display: grid; gap: 6px; } input { height: 52px; border: 2px solid #7d9194; border-radius: 12px; padding: 0 14px; background: #fff; width: 100%; font-weight: 500; }
+  input[aria-invalid=true] { border-color: var(--bad); } .why { color: var(--bad); font-weight: 600; min-height: 24px; }
+  .saved { display: grid; justify-items: center; gap: 14px; padding: 34px 0 44px; }
+  .m-dialog { background: var(--paper); border-radius: 20px; color: var(--ink); } .m-dialog .inner { padding: 24px; }
+  .m-toast { background: var(--ink); color: #fff; border-radius: 14px; padding: 6px 8px 6px 18px; min-height: 60px; } .m-toast button { color: #ffb38f; padding: 0 14px; } .m-toast :focus-visible { outline-color: #ffb38f; }
+</style>
+</head>
+<body>
+<main id="page"></main>
+
+<dialog class="m-sheet" id="new" aria-labelledby="new-title">
+  <div class="m-grip"><h2 id="new-title">New job</h2></div>
+  <form class="inner" id="form" novalidate>
+    <label>Whose bike? <input name="who" autocomplete="off" aria-describedby="why"></label>
+    <p class="why" id="why" role="alert"></p>
+    <button class="main m-press">Hang up the tag</button>
+  </form>
+  <div class="inner saved" id="saved" hidden></div>
+</dialog>
+
+<dialog class="m-dialog" id="ask" aria-labelledby="ask-title">
+  <div class="inner"><h2 id="ask-title">Throw away this tag?</h2><p>The job and its price are gone. The bike stays in the shop.</p>
+    <div class="row"><button class="plain m-press" id="keep" style="background:var(--board)">Keep it</button><button class="danger m-press" id="throw">Throw away</button></div></div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bike" viewBox="0 0 100 60"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="20" cy="40" r="16"/><circle cx="80" cy="40" r="16"/><path d="M20 40 36 17H70L48 40ZM48 40 33 9M27 9H40M80 40 68 8H77"/></g></symbol></svg>
+
+<script type="module">
+import { changePage, close, count, go, moveList, openDialog, openSheet, shake, swipeAway, toast, whenSlow } from "./motion-kit.js";
+const page = document.querySelector("#page"), $ = (q) => document.querySelector(q);
+let jobs = [
+  { id: 1, who: "Rosa", work: "Rear brake, new cable", price: 38, at: "14:00", bike: "#0b5553" },
+  { id: 2, who: "Mr Okafor", work: "Puncture, back wheel", price: 16, at: "14:30", bike: "#c23b22" },
+  { id: 3, who: "Lina", work: "Gears slip on hills", price: 45, at: "16:00", bike: "#23418f" },
+  { id: 4, who: "Post office", work: "Cargo bike, full check", price: 95, at: "17:30", bike: "#6b4b12" },
+];
+let earned = 184, scroll = 0;
+const euro = (n) => `€${Math.round(n)}`, bike = `<svg viewBox="0 0 100 60" aria-hidden="true"><use href="#bike"/></svg>`;
+const safe = (t) => Object.assign(document.createElement("i"), { textContent: t }).innerHTML;
+
+function tag(job) {
+  const li = Object.assign(document.createElement("li"), { className: "job" });
+  li.style.setProperty("--bike", job.bike);
+  li.innerHTML = `<span class="strip">${bike}</span><button class="name"><b>${safe(job.who)} <time>${job.at}</time></b><span>${safe(job.work)}</span></button><button class="done m-press" aria-label="Done: ${safe(job.who)}"><i></i></button>`;
+  li.onclick = (e) => e.target.closest(".done") ? finish(job, li, true) : detail(job);
+  swipeAway(li, () => finish(job, li));
+  return li;
+}
+async function finish(job, li, slide) {
+  const list = li.parentNode, at = jobs.indexOf(job);
+  if (at < 0) return;
+  jobs.splice(at, 1);
+  if (slide) await go(li, { transform: "translateX(110%)", opacity: 0 });
+  moveList(list, () => { li.remove(); if (!jobs.length) list.innerHTML = `<li class="empty">All bikes are done. Lock up.</li>`; });
+  count($(".sum"), earned += job.price, { show: euro });
+  toast(`${job.who}: done`, { action: "Undo", onAction() {
+    jobs.splice(at, 0, job); count($(".sum"), earned -= job.price, { show: euro });
+    if ($("#jobs")) moveList($("#jobs"), () => { $("#jobs .empty")?.remove(); $("#jobs").insertBefore(tag(job), $("#jobs").children[at] ?? null); });
+  } });
+}
+function home() {
+  page.innerHTML = `<div class="head"><div><h1>Today</h1><p>Earned <span class="sum m-count" data-value="${earned}">${euro(earned)}</span></p></div><button class="plain m-press" id="load">Load again</button></div>
+    <ul class="jobs m-list" id="jobs"></ul><div class="bar"><button class="main m-press" id="add">New job</button></div>`;
+  $("#jobs").append(...jobs.map(tag));
+  $("#add").onclick = () => { $("#form").hidden = false; $("#saved").hidden = true; $("#form").reset(); told(""); openSheet($("#new")); };
+  $("#load").onclick = async () => {
+    const list = $("#jobs"), wait = `<li class="job" aria-hidden="true"><span class="strip"></span><span><span class="m-skeleton" style="display:block;width:45%"></span><span class="m-skeleton" style="display:block;width:80%"></span></span></li>`;
+    await whenSlow(new Promise((r) => setTimeout(r, 1200)), () => { list.classList.remove("m-list"); list.ariaBusy = "true"; list.innerHTML = wait.repeat(Math.max(1, jobs.length)); });
+    list.removeAttribute("aria-busy"); list.removeAttribute("style"); list.classList.add("m-list"); list.replaceChildren(...jobs.map(tag));
+  };
+}
+function detail(job) {
+  scroll = scrollY;
+  changePage(() => {
+    page.innerHTML = `<button class="plain m-press" id="back">Back</button><div class="big" style="--bike:${job.bike};margin-top:16px">${bike}</div><h1 tabindex="-1">${safe(job.who)}</h1>
+      <dl class="facts"><div><dt>Work</dt><dd>${safe(job.work)}</dd></div><div><dt>Ready at</dt><dd>${job.at}</dd></div><div><dt>Price</dt><dd>${euro(job.price)}</dd></div></dl>
+      <div class="row"><button class="plain m-press" id="del" style="color:var(--bad)">Throw away the tag</button></div>`;
+    page.querySelector("h1").focus({ preventScroll: true });
+    $("#back").onclick = back; $("#del").onclick = () => openDialog($("#ask"));
+    $("#throw").onclick = async () => { jobs = jobs.filter((j) => j !== job); await close($("#ask")); await back(); toast(`${job.who}: tag thrown away`); };
+  });
+}
+const back = () => changePage(() => { home(); $("#jobs").classList.remove("m-list"); scrollTo(0, scroll); }, { back: true });
+$("#keep").onclick = () => close($("#ask"));
+
+const who = $("#form").who, told = (why) => { $("#why").textContent = why; who.setAttribute("aria-invalid", Boolean(why)); };
+who.oninput = () => told("");
+$("#form").onsubmit = (e) => {
+  e.preventDefault();
+  if (!who.value.trim()) { told("Write a name, so we know whose bike it is."); shake(who); who.focus(); return; }
+  const job = { id: Date.now(), who: who.value.trim().slice(0, 30), work: "Have a look", price: 20, at: "18:00", bike: "#7a2f6b" };
+  $("#form").hidden = true; $("#saved").hidden = false;
+  $("#saved").innerHTML = `<span class="m-success" role="img" aria-label="Saved"><i></i><i></i></span><h2>The tag hangs</h2>`;
+  setTimeout(async () => { await close($("#new")); jobs.push(job); if ($("#jobs")) moveList($("#jobs"), () => { $("#jobs .empty")?.remove(); $("#jobs").append(tag(job)); }); }, 1100);
+};
+home();
+</script>
+</body>
+</html>

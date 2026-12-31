@@ -1,0 +1,24 @@
+# An old man who lights the lamps at dusk.
+name: lantern_keeper
+seed: 4
+body: stout 1.02, age 68
+skin: #dca07c
+eyes: #44708a
+hair: #c9c4bd, short
+beard: #d6d0c6, full
+hat: #3d4a63, brim, band #a8452f
+coat: #b4573c, long, low 0.22, trim #e3b55a
+scarf: #3f8f83
+trousers: #6e6a4e
+boots: #5a3a2a
+belt: #4b3022
+thing: lantern
+
+pose raise: face surprised, hand_r -0.29 0.80 0.14, aim -0.30 1 0.22, hand_l 0.22 0.58 0.15, nod -12, turn -10, tilt 7, foot_r -0.11 0.045 0.04, foot_l 0.12 0.045 -0.03
+pose walk: face glad, view 52, foot_r -0.075 0.045 0.22, foot_l 0.075 0.105 -0.21, lean 9, crouch 0.016, hand_l 0.22 0.47 0.18, hand_r -0.22 0.47 0.14, aim 0.00 1 1.20, sway -0.055, flap 0.022
+pose peer: face keen, view 45, lean 22, crouch 0.045, nod -6, turn 10, foot_r -0.12 0.045 0.13, foot_l 0.11 0.045 -0.10, hand_r -0.21 0.47 0.27, aim -0.04 0.55 1, hand_l 0.22 0.52 -0.06, tilt 9
+
+# a swing of the lamp pole
+pose windup: face effort, hand_r -0.26 0.74 -0.08, aim -0.45 0.85 -0.55, hand_l 0.21 0.56 0.14, lean -8, turn -14, crouch 0.012, foot_r -0.10 0.045 -0.07, foot_l 0.10 0.045 0.08
+pose hit: face effort, hand_r -0.10 0.52 0.22, aim 0.55 -0.12 0.72, hand_l 0.24 0.55 -0.09, lean 18, turn 12, crouch 0.045, foot_r -0.10 0.045 -0.10, foot_l 0.10 0.045 0.14, sway -0.05, flap 0.03
+pose settle: face keen, hand_r -0.11 0.51 0.21, aim 0.54 -0.05 0.72, hand_l 0.22 0.52 -0.06, lean 14, turn 9, crouch 0.038, foot_r -0.10 0.045 -0.10, foot_l 0.10 0.045 0.14

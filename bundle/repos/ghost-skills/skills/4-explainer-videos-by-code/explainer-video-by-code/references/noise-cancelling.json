@@ -1,0 +1,42 @@
+{
+  "size": [1280, 720], "fps": 30, "sound": "hum.wav", "soundVolume": 0.6,
+  "captionSize": 42, "captionBottom": 5,
+  "ground": "#ff7a59",
+  "captionInk": [["s1", "#1b1b3a"], ["s3", "#1b1b3a"], ["s3+0.3", "#ffffff"]],
+  "scenes": [
+    {"seconds": 4, "say": "A plane hums. That hum is a wave of air, push and pull."},
+    {"seconds": 4, "say": "The headphones hear it, and play the same wave upside down."},
+    {"seconds": 4, "say": "Push meets pull. What is left is almost nothing."}
+  ],
+  "items": [
+    {"kind": "wave", "x": 290, "y": [["s2+1.2", 370], ["s2+2", 275]], "w": 600, "length": 200, "speed": 1.1, "stroke": "#1b1b3a", "stroke-width": 13,
+      "amp": [[0, 0], ["s1+1.2", 85, "out"], ["s2+1.2", 85], ["s2+2", 62]], "to": [["s1+0.5", 0], ["s1+2.1", 1, "lin"]]},
+    {"kind": "wave", "x": 290, "y": 440, "w": 600, "length": 200, "speed": 1.1, "stroke": "#ffffff", "stroke-width": 13,
+      "amp": -62, "from": [["s2+1.5", 1], ["s2+2.7", 0, "lin"]], "show": [["s2+1.49", 0], ["s2+1.5", 1, "hold"]]},
+
+    {"kind": "circle", "x": 160, "y": 360, "radius": 138, "fill": "#1b1b3a", "scale": [[0, 0.8], ["s1+0.5", 1, "back"]]},
+    {"kind": "circle", "x": 160, "y": 360, "radius": 114, "fill": "#ffd9cc"},
+    {"kind": "path", "x": 160, "y": 360, "fill": "#1b1b3a", "turn": [[0, 0], [12, 2900, "lin"]],
+      "d": "M0 0C26 -30 20 -78 -6 -105C18 -104 38 -98 52 -91C50 -56 34 -22 0 0ZM0 0C40 2 73 -33 78 -70C93 -51 100 -31 104 -16C75 4 38 13 0 0ZM0 0C23 32 72 37 104 18C97 41 87 59 77 71C43 61 14 38 0 0ZM0 0C-10 38 16 79 51 92C29 102 8 105 -7 105C-21 72 -21 35 0 0ZM0 0C-36 16 -52 62 -40 97C-61 86 -77 72 -86 59C-69 29 -40 5 0 0ZM0 0C-35 -19 -80 -2 -101 29C-105 6 -104 -15 -100 -30C-66 -36 -29 -28 0 0ZM0 0C-7 -39 -49 -64 -86 -61C-70 -79 -53 -91 -39 -97C-13 -74 4 -40 0 0Z"},
+    {"kind": "circle", "x": 160, "y": 360, "radius": 24, "fill": "#ff7a59"},
+
+    {"kind": "circle", "x": 1040, "y": 360, "radius": 132, "fill": "#ffd9cc", "stroke": "#1b1b3a", "stroke-width": 12},
+    {"kind": "path", "x": 1040, "y": 360, "stroke": "#1b1b3a", "stroke-width": 12, "d": "M-70 -52L-34 -34M70 -52L34 -34M-62 -6L-30 -6M62 -6L30 -6", "show": [["s2+2.5", 1], ["s2+2.8", 0]]},
+    {"kind": "path", "x": 1040, "y": 360, "stroke": "#1b1b3a", "stroke-width": 12, "d": "M-46 62Q-23 40 0 60T46 58", "show": [["s2+2.5", 1], ["s2+2.8", 0]]},
+    {"kind": "path", "x": 1040, "y": 360, "stroke": "#1b1b3a", "stroke-width": 12, "d": "M-64 -14Q-48 2 -32 -14M64 -14Q48 2 32 -14M-40 46Q0 78 40 46", "show": [["s2+2.5", 0], ["s2+2.8", 1]]},
+    {"kind": "path", "x": 1040, "y": [["s2+0.1", -60], ["s2+0.9", 360, "back"]], "stroke": "#ffffff", "stroke-width": 26, "d": "M-146 -8C-150 -212 150 -212 146 -8", "show": [["s2", 0], ["s2+0.1", 1, "lin"]]},
+    {"kind": "rect", "x": 894, "y": [["s2+0.1", -40], ["s2+0.9", 372, "back"]], "w": 56, "h": 124, "round": 26, "fill": "#ffffff", "show": [["s2", 0], ["s2+0.1", 1, "lin"]]},
+    {"kind": "rect", "x": 1186, "y": [["s2+0.1", -40], ["s2+0.9", 372, "back"]], "w": 56, "h": 124, "round": 26, "fill": "#ffffff", "show": [["s2", 0], ["s2+0.1", 1, "lin"]]},
+
+    {"kind": "text", "text": "the hum", "x": 590, "y": [["s2+1.2", 210], ["s2+2", 140]], "font-size": 64, "font-weight": 800, "fill": "#1b1b3a", "show": [["s1+1.6", 0], ["s1+2", 1]]},
+    {"kind": "text", "text": "the hum, upside down", "x": 590, "y": 556, "font-size": 56, "font-weight": 800, "fill": "#1b1b3a", "show": [["s2+2.2", 0], ["s2+2.6", 1]]},
+
+    {"kind": "circle", "x": 894, "y": 372, "fill": "#14213d", "radius": [["s3-0.2", 0], ["s3+0.6", 1100, "in"]]},
+    {"kind": "wave", "x": -10, "w": 1300, "length": 260, "speed": 1.1, "amp": 100, "stroke": "#ff7a59", "stroke-width": 13,
+      "y": [["s3+0.9", 210], ["s3+2", 330]], "show": [["s3+0.3", 0], ["s3+0.6", 1], ["s3+1.9", 1], ["s3+2.5", 0.22]]},
+    {"kind": "wave", "x": -10, "w": 1300, "length": 260, "speed": 1.1, "amp": -100, "stroke": "#ffffff", "stroke-width": 13,
+      "y": [["s3+0.9", 450], ["s3+2", 330]], "show": [["s3+0.3", 0], ["s3+0.6", 1], ["s3+1.9", 1], ["s3+2.5", 0.22]]},
+    {"kind": "wave", "x": -10, "w": 1300, "length": 260, "speed": 1.1, "amp": 5, "stroke": "#ffe08a", "stroke-width": 16, "y": 330, "show": [["s3+1.9", 0], ["s3+2.3", 1]]},
+    {"kind": "text", "text": "what you hear", "x": 640, "y": 150, "font-size": 64, "font-weight": 800, "fill": "#ffe08a", "show": [["s3+2.2", 0], ["s3+2.6", 1]]}
+  ]
+}

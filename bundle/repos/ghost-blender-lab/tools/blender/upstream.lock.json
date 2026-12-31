@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/EL4CTEO/blender-skills",
+  "commit": "ab601e27a247c18773924188eb580f81c561b249",
+  "licence": "MIT, Copyright (c) 2026 EL4CTEO (tools/blender/vendor/LICENSE)",
+  "vendored": {
+    "blender-asset-qa/scripts/_bpyx.py": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+    "blender-asset-qa/scripts/qa_check.py": "25622654b48111a350a5b5461c064a7437175e1bde9d2b3c56dcbac8bfcfe1d3",
+    "blender-asset-qa/scripts/review_shots.py": "3eccdd90612d776eb1e6656f7eba9d9536f9b2644012e7d20f3e260d1f2e553b",
+    "blender-export-pipelines/scripts/_bpyx.py": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+    "blender-export-pipelines/scripts/export_asset.py": "7eb97e2f25a328c3044a00c9882eb0ea199993d581a0c623a0408e51285abf48",
+    "blender-game-optimization/scripts/_bpyx.py": "90f44d70198b199cd922e4e57f7e55c56a3041d3a498ef7d444b019f9795d2ff",
+    "blender-game-optimization/scripts/mesh_stats.py": "6f48790b87b90cd15d4c20e6884dcfedf9aa65292f4afcc7fad9fcf7eb8216bc"
+  },
+  "blender": "bpy 5.3.0 from PyPI, Python 3.13, pinned with hashes in requirements-blender.txt"
+}

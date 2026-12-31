@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- One explainer video as one page. Every picture is made by seek(t) from the JSON below and from nothing else:
+     no Date, no Math.random, no CSS animation, no picture that "remembers" the one before.
+     film.mjs puts your JSON in here. Opened by hand the page plays; click = stop or go on, arrow keys = one picture. -->
+<html lang="en"><meta charset="utf-8"><title>Explainer</title>
+<meta name="viewport" content="width=device-width">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  #stage{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+  svg{display:block;position:absolute;inset:0}
+  #cap{position:absolute;left:8%;right:8%;text-align:center;font-weight:600;line-height:1.25;text-wrap:balance}
+</style>
+<div id="stage"><svg id="svg"></svg><div id="cap"></div></div>
+<script type="application/json" id="data">{"size":[1280,720],"fps":30,"scenes":[{"seconds":1,"say":""}],"items":[]}</script>
+<script>
+const V = JSON.parse(document.getElementById('data').textContent);
+const [W, H] = V.size, NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('svg'), cap = document.getElementById('cap'), stage = document.getElementById('stage');
+stage.style.cssText += `width:${W}px;height:${H}px`;
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+const FONT = V.font || 'Inter, "Helvetica Neue", Arial, "Liberation Sans", sans-serif';
+cap.style.cssText += `;font-family:${FONT};font-size:${V.captionSize || Math.round(Math.min(W, H) * .05)}px;bottom:${V.captionBottom ?? 7}%`;
+
+// ---- the clock: scene starts, and times written as "s2+0.5" (half a second into scene 2)
+const starts = [0]; for (const s of V.scenes) starts.push(starts.at(-1) + s.seconds);
+const SECONDS = starts.at(-1);
+const time = v => {
+  if (typeof v === 'number') return v;
+  const m = /^s(\d+)([+-][\d.]+)?$/.exec(v.replace(/\s/g, ''));
+  if (!m || !(m[1] - 1 in starts)) throw Error('time not understood: ' + v);
+  return starts[m[1] - 1] + Number(m[2] || 0);
+};
+const EASE = {
+  lin: x => x, in: x => x ** 3, out: x => 1 - (1 - x) ** 3, inout: x => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2,
+  back: x => 1 + 2.7 * (x - 1) ** 3 + 1.7 * (x - 1) ** 2, hold: x => x < 1 ? 0 : 1,
+};
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, k) => typeof a === 'number' ? a + (b - a) * k
+  : /^#/.test(a) && /^#/.test(b) ? 'rgb(' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * k)) + ')' : k < 1 ? a : b;
+// a track is a plain value, or a list of keys [time, value, how to arrive]
+function at(track, t) {
+  if (!Array.isArray(track)) return track;
+  if (t <= track[0][0]) return track[0][1];
+  for (let i = 1; i < track.length; i++) if (t < track[i][0]) {
+    const [t0, a] = track[i - 1], [t1, b, e = 'inout'] = track[i];
+    return mix(a, b, EASE[e]((t - t0) / (t1 - t0)));
+  }
+  return track.at(-1)[1];
+}
+
+// ---- the kinds of thing. A new kind = one more function (element, values now, t)
+const num = (n, d = 0) => { const [a, b] = n.toFixed(d).split('.'); return a.replace(/\B(?=(\d{3})+$)/g, ' ') + (b ? '.' + b : ''); };
+const KINDS = {
+  text: ['text', (e, v) => { if (e.textContent !== v.text) e.textContent = v.text; }],
+  count: ['text', (e, v) => { e.textContent = (v.before || '') + num(v.value, v.digits) + (v.after || ''); }],
+  circle: ['circle', (e, v) => set(e, 'r', v.radius)],
+  rect: ['rect', (e, v) => { set(e, 'x', -v.w / 2); set(e, 'y', -v.h / 2); set(e, 'width', Math.max(0, v.w)); set(e, 'height', Math.max(0, v.h)); set(e, 'rx', v.round || 0); }],
+  path: ['path', (e, v) => set(e, 'd', v.d)],
+  wave: ['path', (e, v, t) => {                       // from x 0 to v.w, seen from v.from to v.to (0..1)
+    let d = '';
+    const a = (v.from || 0) * v.w, b = (v.to ?? 1) * v.w;
+    for (let x = a; x <= b; x += 4) {
+      const p = 2 * Math.PI * (x / v.length - t * (v.speed || 0));
+      d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + (-v.amp * (.86 * Math.sin(p) + .14 * Math.sin(2 * p + 1))).toFixed(2);
+    }
+    set(e, 'd', d || 'M0 0');
+  }],
+};
+const set = (e, k, v) => e.setAttribute(k, v);
+const NOTPAINT = new Set(['kind', 'x', 'y', 'scale', 'turn', 'show', 'draw', 'text', 'd', 'radius', 'w', 'h', 'round', 'amp', 'length', 'speed', 'from', 'to', 'value', 'digits', 'before', 'after']);
+const items = (V.items || []).map(it => {
+  if (!KINDS[it.kind]) throw Error('unknown kind: ' + it.kind);
+  const [tag, draw] = KINDS[it.kind], e = document.createElementNS(NS, tag);
+  if (tag === 'text') { set(e, 'font-family', FONT); set(e, 'text-anchor', 'middle'); set(e, 'dominant-baseline', 'central'); }
+  if (it.stroke && !it.fill) set(e, 'fill', 'none');
+  if (it.stroke) { set(e, 'stroke-linecap', 'round'); set(e, 'stroke-linejoin', 'round'); }
+  if ('draw' in it) set(e, 'pathLength', 1);
+  svg.append(e);
+  const tracks = Object.entries(it).map(([k, v]) => [k, Array.isArray(v) ? v.map(([a, ...r]) => [time(a), ...r]) : v]);
+  for (const [k, v] of tracks) if (Array.isArray(v)) v.forEach((key, i) => { if (i && key[0] < v[i - 1][0]) throw Error(`keys of ${k} go back in time in ${JSON.stringify(it).slice(0, 80)}`); });
+  return { e, draw, tracks };
+});
+const tr = v => Array.isArray(v) ? v.map(([a, ...r]) => [time(a), ...r]) : v;
+const ground = tr(V.ground || '#ffffff'), capInk = tr(V.captionInk || '#111111');
+
+// ---- captions: one sentence each; a long one is halved at a comma or where one breathes, so that no word stands alone
+const WEAK = /^(a|an|the|to|of|in|on|at|by|for|from|with|and|or|but|if|as|is|are|was|be|my|your|his|her|its|our|their|this|that|not|no|very)$/i;
+function halve(s, max) {
+  if (s.length <= max) return [s];
+  const w = s.split(' '); let best = [1e9, 1];
+  for (let i = 1; i < w.length; i++) {
+    const a = w.slice(0, i).join(' ').length, cost = Math.abs(2 * a - s.length) - (/[,;:]$/.test(w[i - 1]) ? 14 : 0) + (WEAK.test(w[i - 1]) ? 14 : 0);
+    if (cost < best[0]) best = [cost, i];
+  }
+  return w.length < 2 ? w : [...halve(w.slice(0, best[1]).join(' '), max), ...halve(w.slice(best[1]).join(' '), max)];
+}
+const CAPS = V.scenes.flatMap((s, i) => {
+  if (!s.say) return [];
+  const max = V.captionLetters || 44, parts = [];
+  for (const x of s.say.trim().replace(/\s+/g, ' ').split(/(?<=[.!?]) /).flatMap(x => halve(x, max))) {
+    const last = parts.at(-1);                         // "No error." goes with its neighbour, a question stands alone
+    if (last && !/\?$/.test(last) && Math.min(last.length, x.length) < 14 && (last + ' ' + x).length <= max) parts[parts.length - 1] += ' ' + x;
+    else parts.push(x);
+  }
+  const all = parts.reduce((a, p) => a + p.length + 6, 0), long = s.spoken || s.seconds * .92;
+  let a = starts[i] + (s.voiceAt || 0);
+  return parts.map(p => { const b = a + long * (p.length + 6) / all, c = { a, b, text: p }; a = b; return c; });
+});
+
+function seek(t) {
+  stage.style.background = at(ground, t);
+  for (const { e, draw, tracks } of items) {
+    const v = {}; for (const [k, tk] of tracks) v[k] = at(tk, t);
+    const show = v.show ?? 1;
+    if (show <= .001 || ('draw' in v && v.draw <= .001) || v.scale === 0) { e.style.display = 'none'; continue; }
+    e.style.display = '';
+    draw(e, v, t);
+    set(e, 'transform', `translate(${v.x || 0} ${v.y || 0}) rotate(${v.turn || 0}) scale(${v.scale ?? 1})`);
+    set(e, 'opacity', show);
+    if ('draw' in v) set(e, 'stroke-dasharray', `${v.draw} 2`);
+    for (const k in v) if (!NOTPAINT.has(k)) set(e, k, v[k]);
+  }
+  const c = CAPS.find(c => t >= c.a && t < c.b);
+  cap.textContent = c && V.captions !== false ? c.text : ''; cap.style.color = at(capInk, t);
+}
+// words that leave the picture or lie on the captions (film.mjs asks twice a second)
+window.spill = () => {
+  const box = e => e.getBoundingClientRect(), c = cap.textContent && box(cap), bad = [];
+  for (const { e } of items) if (e.tagName === 'text' && e.style.display !== 'none' && +e.getAttribute('opacity') > .5) {
+    const b = box(e);
+    if (b.left < W * .02 || b.right > W * .98 || b.top < 0 || b.bottom > H) bad.push(`"${e.textContent}" leaves the picture`);
+    else if (c && b.bottom > c.top + 4 && b.top < c.bottom - 4) bad.push(`"${e.textContent}" lies on the captions`);
+  }
+  return bad;
+};
+window.seek = seek; window.FILM = { seconds: SECONDS, fps: V.fps, size: V.size, captions: CAPS };
+seek(0);
+
+// ---- only for looking by hand. Filming opens the page with #film and never comes here.
+if (location.hash !== '#film') {
+  const fit = () => { const k = Math.min(innerWidth / W, innerHeight / H); stage.style.transform = `translate(${(innerWidth - W * k) / 2}px,${(innerHeight - H * k) / 2}px) scale(${k})`; };
+  let t = 0, on = !matchMedia('(prefers-reduced-motion: reduce)').matches, was = performance.now();
+  const go = n => { if (on) t = (t + (n - was) / 1000) % SECONDS; was = n; seek(t); requestAnimationFrame(go); };
+  onresize = fit; fit(); requestAnimationFrame(go);
+  onclick = () => { on = !on; };
+  onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { on = false; t = Math.min(SECONDS, Math.max(0, t + d / V.fps)); } };
+}
+</script></html>

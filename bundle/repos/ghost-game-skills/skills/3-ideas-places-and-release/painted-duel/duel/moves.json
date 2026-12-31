@@ -1,0 +1,54 @@
+{
+ "about": "All lengths in body heights (H), all times in steps (60 a second). Change numbers here, then run duel/test.gd.",
+ "arena": [0.3, 11.7],
+ "hero": {"health": 100, "walk": 0.045, "coyote": 6, "keep": {"attack": 6, "other": 6},
+  "balance": {"most": 100, "back": 20, "waits": 40, "low": 0.5},
+  "takes": {"block": [14, 22, 36, 48], "hit": [8, 12, 20, 26], "repel": 3},
+  "window": [10, 7, 4, 0], "whole_after": 30, "through": 0.25, "sits": 30},
+ "moves": {
+  "tip":    {"weight": "mid", "damage": 8, "startup": 5, "active": 3, "recovery": 14, "reach": 1.3, "steps_in": 0.3, "go_on": 8, "go_on_miss": 11, "jump": 7, "roll": 7, "next": "swing", "wait": "thrust"},
+  "swing":  {"weight": "mid", "damage": 8, "startup": 6, "active": 3, "recovery": 14, "reach": 1.3, "steps_in": 0.26, "go_on": 9, "go_on_miss": 12, "jump": 8, "roll": 8, "next": "great", "wait": "thrust"},
+  "great":  {"weight": "finisher", "damage": 18, "startup": 15, "active": 4, "recovery": 28, "reach": 1.55, "steps_in": 0.55, "jump": 27, "roll": 25},
+  "thrust": {"weight": "finisher", "damage": 17, "startup": 10, "active": 4, "recovery": 20, "reach": 1.6, "steps_in": 0.8, "jump": 22, "roll": 18}
+ },
+ "weights": {"light": {"stop": 3, "trauma": 0.28, "kick": 1.4}, "mid": {"stop": 4, "trauma": 0.44, "kick": 1.9},
+             "heavy": {"stop": 6, "trauma": 0.60, "kick": 2.6}, "finisher": {"stop": 8, "trauma": 0.76, "kick": 3.0}},
+ "ways": {"duel": {"window": 1.0, "damage": 1.0, "pace": 1.0}, "journey": {"window": 1.6, "damage": 0.75, "pace": 1.15},
+          "story": {"window": 2.4, "damage": 0.35, "pace": 1.35}},
+ "foes": {
+  "gatekeeper": {"name": "Gatekeeper", "seals": 2, "health": 300, "balance": {"most": 250, "back": 12, "waits": 60, "low": 0.1},
+   "takes": {"repel": [11, 15, 21, 26], "ward": 0.12, "hit": 0.35, "thrust": 46, "sweep": 40, "grab": 40},
+   "rest": [34, 66], "wards": [2, 3], "lets": 2, "kneels": 120, "keeps": 1.05, "waits_at": 1.55, "walk": 0.028,
+   "blows": {
+    "tap":   {"kind": "plain", "damage": 9, "weight": "mid", "active": 4, "reach": 1.4},
+    "crush":  {"kind": "plain", "damage": 14, "weight": "heavy", "active": 5, "reach": 1.4},
+    "pike":  {"kind": "thrust", "damage": 14, "weight": "heavy", "active": 5, "reach": 1.7, "comes": 1.1},
+    "mow":   {"kind": "sweep", "damage": 13, "weight": "heavy", "active": 5, "reach": 1.45},
+    "clutch":{"kind": "grab", "damage": 16, "weight": "heavy", "active": 6, "reach": 1.15, "comes": 0.5}
+   },
+   "rows": [
+    {"id": "two taps",    "often": 4, "warn": 32, "blows": ["tap", "tap"], "beats": [22], "open": 46},
+    {"id": "held breath", "often": 3, "warn": 36, "blows": ["tap", "crush"], "beats": [40], "open": 56},
+    {"id": "roll call",   "often": 3, "warn": 34, "blows": ["tap", "tap", "tap", "crush"], "beats": [18, 18, 26], "open": 54},
+    {"id": "tap and mow", "often": 3, "warn": 32, "blows": ["tap", "mow"], "beats": [48], "open": 50},
+    {"id": "pendulum",    "often": 2, "warn": 30, "blows": ["tap", "tap", "tap", "tap"], "beats": [19, 19, 19], "open": 48},
+    {"id": "pike",        "often": 2, "warn": 46, "blows": ["pike"], "beats": [], "open": 50, "to": 2.6},
+    {"id": "clutch",      "often": 2, "warn": 50, "blows": ["clutch"], "beats": [], "open": 50}
+   ],
+   "answers": [{"id": "answer", "often": 1, "warn": 20, "blows": ["tap"], "beats": [], "open": 30},
+               {"id": "answer twice", "often": 1, "warn": 22, "blows": ["tap", "tap"], "beats": [20], "open": 34}]
+  },
+  "teacher": {"name": "Patient Master", "teacher": true, "teaches": 3, "seals": 1, "health": 100, "balance": {"most": 160, "back": 8, "waits": 90, "low": 0.5},
+   "takes": {"repel": [11, 15, 21, 26], "ward": 0.0, "hit": 0.0, "thrust": 46, "sweep": 40, "grab": 40},
+   "rest": [60, 70], "wards": [99, 99], "lets": 2, "kneels": 240, "keeps": 1.05, "waits_at": 1.4, "walk": 0.02,
+   "blows": {"slow": {"kind": "plain", "damage": 2, "weight": "light", "active": 4, "reach": 1.4}},
+   "rows": [{"id": "lesson", "often": 1, "warn": 54, "blows": ["slow", "slow", "slow"], "beats": [44, 44], "open": 60}],
+   "answers": []
+  }
+ },
+ "crowd": {"most": 2, "gap": 24, "expires": 260, "apart": 0.42, "body": 0.55,
+  "small": {"balance": {"most": 34, "back": 5, "waits": 90, "low": 0.5}, "repel": 18, "hit": 0.5, "kneels": 110, "reels": 40, "health": 16},
+  "biter":  {"kind": "plain", "warn": 40, "damage": 5, "weight": "light", "reach": 0.9},
+  "leaper": {"kind": "grab",  "warn": 52, "damage": 8, "weight": "mid", "reach": 0.9}
+ }
+}

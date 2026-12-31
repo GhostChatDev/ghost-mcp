@@ -1,0 +1,107 @@
+- `app-idea-to-plan`: i have an app idea / where do i start with my idea / plan the first version / my idea is too big / mvp
+- `choose-the-stack`: which framework / which language should i use / what tools to build with / react or something else / what database and hosting
+- `project-setup`: start a new project / set up the folders / scaffold the app / linting and one command to run
+- `screens-and-flows`: what pages do i need / user flow / plan the screens / empty state and loading state / what does the page show when there is no data / wireframe
+- `database-design`: what tables do i need / data model / schema / how to store customers and orders / relations between tables
+- `database-migrations`: add a column / rename a table / change the schema without losing data / migration
+- `queries-and-indexes`: slow query / index / pagination / join / search in the database / two users change the same row
+- `row-rules-and-supabase`: users see each others data / row level security / supabase rules / people read things that are not theirs
+- `api-design`: design endpoints / rest routes / what should the server return / error format / status codes
+- `file-uploads-and-storage`: upload photos / profile picture upload / store files / check the file type / s3 bucket
+- `jobs-webhooks-and-emails`: send emails / background job / scheduled task / cron / webhook arrives twice / run later
+- `server-with-node`: write a backend / node server / express / receive a form on the server
+- `payments-with-stripe`: charge money / stripe / subscription / monthly plan / checkout / refund / sell my product
+- `roles-and-teams`: permissions / admin only / invite teammates / who can delete / organisations
+- `secrets-and-keys`: api key / password in the code / leaked token / env file / committed a secret
+- `sign-in-and-sessions`: login / sign up / forgot password / sign in with google / stay logged in / accounts for users
+- `dashboards-and-tables`: admin panel / dashboard / table with sort and filter / show my numbers / export csv / kpi
+- `fast-pages`: website is slow / takes forever to load / speed up / lighthouse score / images too big / slow on phone
+- `forms-that-work`: contact form / booking form on the site / people give up on sign up / validation messages
+- `landing-page-that-sells`: landing page / home page that converts / headline and pricing / get more sign ups
+- `backups-and-restore`: backup / restore deleted data / lost my database / copy of the data every night
+- `deploy-and-go-back`: put it online / deploy / hosting / roll back a bad release / go live
+- `errors-and-logs`: app crashes and i dont know why / see errors of users / logging / monitoring / alerts
+- `tests-that-matter`: write tests / what should i test first / unit test / i keep breaking things
+- `ai-features-in-apps`: add a chatbot / ai in my app / answer questions about their documents / use an llm
+- `app-for-android-and-iphone`: mobile app from my website / iphone and android / publish to app store / play store
+- `installable-app-and-offline`: works offline / pwa / install on home screen / no internet
+- `search-and-sharing`: seo / not on google / link preview / og image / sitemap
+- `debug-live-apps`: production is down / live site broken / customers cannot log in / urgent bug in production
+- `diagnosing-bugs`: hard bug / find the cause / it used to work / got slower / flaky / weird behaviour
+- `motion-kit`: press effect / slide up sheet / dialog animation / counting numbers / css animations for my app
+- `motion-for-apps-and-sites`: page transitions / scroll animation / loading animation / animate my website
+- `motion-basics`: easing / how long should an animation take / movement feels stiff and lifeless / timing of transitions
+- `motion-ui`: react animation library / framer motion / vue transitions / card grows into a page
+- `animejs-motion`: anime.js / svg line draws itself / letters appear one by one / timeline animation
+- `quality-ten-of-ten`: make it excellent / polish my app / rate it out of ten / it works but feels average / feels mediocre
+- `remotion-videos`: remotion / video from react / personalised videos for each user
+- `break-ui`: stress test the ui / very long names / weird input breaks layout / empty and huge data / edge cases of a component
+- `code-review`: review my code / review the pull request / look over my changes before merge
+- `frontend-design`: looks generic / looks like every ai site / make the design distinctive / fonts and colours / redesign the page
+- `mobile-native`: feels like a website on phone / page bounces and zooms on iphone / tap highlight / safe area / notch
+- `security-best-practices`: security review / is my code secure / vulnerabilities / injection / harden the app
+- `webapp-testing`: playwright / test in the browser / click through the site / screenshots / end to end test
+- `comics-and-picture-stories`: comic / speech bubbles / picture book / story told in pictures
+- `edit-a-photo`: remove background / erase a person / fix old photo / brighten my picture / change the sky
+- `find-and-mend-ai-faults`: extra fingers / weird hands / garbled text in image / ai picture looks wrong / melted face
+- `one-idea-many-sizes`: resize for instagram and facebook / every social size / banner and story from one design
+- `patterns-wallpapers-and-stickers`: seamless pattern / wallpaper / sticker pack / tileable background
+- `picture-looks`: art style for my image / watercolour look / lino print / what styles can a picture have
+- `picture-prompts`: prompt for image generator / what do i type to get this picture / midjourney words / generate an image of
+- `product-photos`: photos of my product / shop pictures on white / sell online photos
+- `same-character-every-time`: same character in all pictures / face changes between images / consistent mascot
+- `thumbnails-posters-and-covers`: thumbnail / poster / flyer / book cover / album cover
+- `ads-and-product-videos`: advert / commercial / promo video for my business
+- `edit-phone-footage`: edit my videos / cut clips together / trim / shaky phone video
+- `film-look-and-colour`: colour grading / video looks washed out / skin tones / cinematic colours
+- `music-video-and-beat-cuts`: music video / cut to the beat / sync pictures to song
+- `picture-to-video`: animate a still photo / image to video / join clips smoothly
+- `short-video-people-finish`: tiktok / reels / youtube shorts / vertical video that keeps viewers
+- `storyboard-and-shots`: storyboard / shot list / plan the scenes of a video
+- `video-shot-prompts`: prompt for video model / camera movement / one clip from text
+- `logo-motion-and-loops`: animated logo / gif / looping animation / animated sticker
+- `titles-and-text-motion`: animated titles / lower third / kinetic typography / words appearing on screen
+- `threejs-film-scene`: 3d intro for website / three.js scene / rotating product in 3d / camera fly around
+- `charts-and-maps-that-move`: animated chart / bar chart race / moving map / data video
+- `coding-lesson-video`: coding tutorial video / code typing animation / teach programming on video
+- `explainer-script`: script for explainer / what to say in the video / explain a topic simply
+- `explainer-video-by-code`: explainer video / animated explanation made with code
+- `music-and-song-prompts`: write a song / lyrics / suno prompt / ai music words
+- `one-look-for-a-whole-project`: consistent style everywhere / brand look / same vibe across pictures and videos
+- `podcast-and-audio-stories`: podcast episode / turn text into audio show / bedtime story audio
+- `sound-effects-and-mix`: mix voice and music / which sound effects for my video / audio levels in a video
+- `talking-person-videos`: talking head / ai presenter / avatar speaking / spokesperson video
+- `voice-over-and-captions`: voice over / narration / subtitles / captions
+- `app-website-and-game-ideas`: what should i build / ideas for an app or website / side project idea
+- `idea-finder`: brainstorm / many different ideas / party ideas / gift ideas / name ideas
+- `plan-anything`: plan my trip / schedule / moving house checklist / launch plan / study plan
+- `words-that-work`: write an email / apology message / product text / social post / sounds too robotic
+- `cv-and-letters`: cv / resume / cover letter / job application
+- `invoices-forms-and-lists`: invoice / bill a client / receipt / quote / checklist / certificate / menu to print
+- `long-files-to-short`: summarise / tldr of a long document / main points of a report
+- `look-it-up-and-check`: fact check / is this true / double check numbers / find the right answer with sources
+- `pdf-files`: pdf / merge / split / fill in a form / make the file smaller
+- `word-files`: word document / docx / headings and page numbers
+- `spreadsheets`: excel / csv / formulas / budget sheet / messy table
+- `slides`: powerpoint / slide deck / presentation / pitch deck
+- `scene-director`: cinematic intro / product reveal scene / title sequence direction
+- `shot-timeline`: deterministic timeline / shots as data / scrub the animation
+- `look-inspector`: review the cinematic scene / compare shots with the brief
+- `render-producer`: export the scene to video / record the three.js animation
+- `target-router`: how does this software work / reverse engineer my own app / start investigating a program
+- `feature-investigator`: trace a feature / how does it do this / follow the data through the code
+- `evidence-reporter`: write up the findings of an investigation / feature report
+- `implementation-planner`: turn the findings into a build plan / brief to rebuild a feature
+- `verification-reviewer`: did we meet the requirements / which checks actually ran
+- `game-sounds`: sound effect from code / coin jump and hit sounds / sfx wav files
+- `mixing-and-loudness`: same volume for all sounds / too loud / music drowns the voice / lufs
+- `robot-and-monster-voices`: robot voice / monster growl / creature babble / ghost voice
+- `weather-and-places`: rain sound / wind / ocean / forest ambience / background noise of a place
+- `music-from-code`: make background music / music without licence / loop for a menu or battle
+- `pictures-from-code`: icon / svg illustration / simple background drawn by code
+- `video-from-code`: mp4 from code / intro video without ai / ffmpeg animation
+- `3d-world-look`: my 3d world looks flat and plastic / lighting and fog for a three.js scene
+- `ghost-sketch-to-mesh`: make a 3d model / model a prop / turn a sketch into 3d / blender model from words
+- `ghost-game-ready`: is this model ready / glb too heavy / check triangles and size
+- `ghost-godot-drop`: put model into godot / import glb
+- `ghost-credit-gate`: cost of 3d generation service / credits / paid api for models

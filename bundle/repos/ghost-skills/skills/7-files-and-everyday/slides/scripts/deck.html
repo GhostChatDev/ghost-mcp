@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reed Lane Repair Table, January to April</title>
+<!--
+  A slide deck in one file, no network, no packages. Copy it, change the <section> parts, open it in a browser.
+  Keys: arrows, space or a swipe = go on or back. Home, End. F = full screen. N = notes for the speaker.
+  Print (Ctrl+P, Save as PDF, background graphics on) gives one slide on each page.
+  Open it with ?check at the end of the address: it lists each slide with too much text, small letters or no notes.
+-->
+<style>
+  :root { --ink: #1d2526; --soft: #566163; --paper: #f6f8f7; --accent: #1f5f5b; --quiet: #a9bdb9; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { background: #101616; overflow: hidden; color: var(--ink); font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; }
+  #stage { position: absolute; left: 50%; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+  section { position: absolute; inset: 0; padding: 56px 78px; background: var(--paper); font-size: 40px; line-height: 1.25; visibility: hidden; overflow: hidden; }
+  section.now { visibility: visible; }
+  h1 { font-size: 72px; line-height: 1.1; text-wrap: balance; max-width: 15em; }
+  h2 { font-size: 50px; line-height: 1.15; text-wrap: balance; }
+  h2 + * { position: absolute; left: 78px; right: 78px; top: 210px; }
+  .open { background: var(--accent); color: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .open p { font-size: 32px; margin-top: 28px; }
+  ul { list-style: none; padding: 0; }
+  li { padding-left: 34px; position: relative; margin-bottom: 22px; }
+  li::before { content: ""; position: absolute; left: 0; top: .48em; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+  .number b { display: block; font-size: 230px; line-height: 1; color: var(--accent); }
+  .number { padding-top: 10px; }
+  .bars { display: grid; grid-template-columns: auto 1fr; gap: 26px 20px; align-items: center; font-size: 28px; }
+  .bars span:nth-child(odd) { text-align: right; }
+  .bars i { display: inline-block; height: 92px; width: calc(var(--n) / var(--most) * 88%); background: var(--quiet); vertical-align: middle; margin-right: 12px; }
+  .bars .loud { background: var(--accent); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 76px; font-size: 35px; }
+  .two h3 { font-size: 40px; margin-bottom: 24px; color: var(--soft); }
+  .two div:last-child h3 { color: var(--accent); }
+  .steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 48px; padding-top: 50px; }
+  .steps div { border-top: 7px solid var(--accent); padding-top: 18px; font-size: 27px; color: var(--soft); }
+  .steps b { display: block; font-size: 38px; line-height: 1.15; color: var(--ink); margin-bottom: 8px; }
+  .steps b::before { counter-increment: step; content: counter(step); display: block; font-size: 54px; color: var(--accent); margin-bottom: 14px; }
+  .steps { counter-reset: step; }
+  .pic { position: absolute; left: 720px; top: 200px; width: 482px; height: 402px; }
+  .source { position: absolute; left: 78px; bottom: 34px; font-size: 20px; color: var(--soft); }
+  aside { display: none; }
+  #notes { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; padding: 18px 28px; overflow: auto; background: #101616; color: #eef3f2; font-size: 22px; line-height: 1.4; white-space: pre-wrap; }
+  #count { position: absolute; right: 24px; bottom: 18px; font-size: 18px; color: var(--soft); }
+  #count.light { color: #cfe3df; }
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    html, body { height: auto; background: none; overflow: visible; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    #stage { position: static; width: auto; height: auto; transform: none !important; }
+    section { position: relative; inset: auto; width: 1280px; height: 720px; visibility: visible; break-after: page; }
+    section:last-of-type { break-after: auto; }
+    #notes, #count { display: none; }
+  }
+</style>
+</head>
+<body>
+<main id="stage">
+  <section class="open"><h1>We can mend almost anything</h1><p>Reed Lane Repair Table, January to April</p>
+    <aside>Hello. In five minutes I show you what we did this spring, and what stops us from doing more. (20 seconds)</aside></section>
+
+  <section><h2>Most things leave our table working</h2>
+    <p class="number"><b>38</b>of 46 broken things were mended this spring</p>
+    <aside>Lamps, radios, zips, bicycles. Pause here. Then ask: what about the other eight? (30 seconds)</aside></section>
+
+  <section><h2>When a repair fails, a spare part is missing</h2>
+    <div class="bars" style="--most:6">
+      <span>No spare part</span><span><i class="loud" style="--n:6"></i>6</span>
+      <span>Broken beyond repair</span><span><i style="--n:1"></i>1</span>
+      <span>Not enough time</span><span><i style="--n:1"></i>1</span></div>
+    <p class="source">Our own list, January to April. 8 repairs that failed.</p>
+    <aside>Six of the eight failed for want of a part that costs less than two euros. (40 seconds)</aside></section>
+
+  <section><h2>Three small parts would have saved them</h2>
+    <ul><li>Fuses for lamps and kettles</li><li>Zips in four lengths</li><li>Inner tubes for bicycles</li></ul>
+    <svg class="pic" viewBox="0 0 480 400" role="img" aria-label="Drawing of a green tool box with a yellow lock."><rect width="480" height="400" fill="#dfe8e5"/><rect y="318" width="480" height="82" fill="#8a5a3b"/><path d="M170 130 v-46 h140 v46" fill="none" stroke="#163f3d" stroke-width="20"/><rect x="60" y="130" width="360" height="190" rx="12" fill="#1f5f5b"/><rect x="60" y="186" width="360" height="12" fill="#163f3d"/><rect x="216" y="172" width="48" height="44" rx="6" fill="#e0a63c"/></svg>
+    <aside>These three came up again and again. All of them fit in one box. (30 seconds)</aside></section>
+
+  <section><h2>One box changes the day for a visitor</h2>
+    <div class="two"><div><h3>Today</h3><ul><li>Come, wait, hear "no part"</li><li>Order it alone</li><li>Come back, or never</li></ul></div>
+      <div><h3>With the box</h3><ul><li>Come and wait</li><li>Go home with a working lamp</li></ul></div></div>
+    <aside>Tell the story of the woman with the lamp: she came twice and gave up. (50 seconds)</aside></section>
+
+  <section><h2>We can be ready for the May table</h2>
+    <div class="steps"><div><b>Say yes today</b>This evening</div><div><b>Buy the parts</b>By 24 April</div><div><b>Label the box</b>By 30 April</div><div><b>Mend with it</b>Saturday, 1 May</div></div>
+    <aside>If we decide tonight, the box stands on the table on the first of May. (30 seconds)</aside></section>
+
+  <section class="open"><h1>We ask for 120 euros and one more person</h1><p>The box of parts, and a helper on the first Saturday of each month</p>
+    <aside>Say the sentence, then stop talking and wait. Questions.</aside></section>
+  <div id="count" aria-hidden="true"></div>
+</main>
+<div id="notes" hidden></div>
+<script>
+  const stage = document.getElementById('stage'), notes = document.getElementById('notes'), count = document.getElementById('count')
+  const slides = [...document.querySelectorAll('section')]
+  let now = 0
+  function size() {
+    const high = innerHeight * (notes.hidden ? 1 : 0.74), k = Math.min(innerWidth / 1280, high / 720)
+    stage.style.transform = `translate(${-640 * k}px, ${(high - 720 * k) / 2}px) scale(${k})`
+  }
+  function go(n) {
+    now = Math.max(0, Math.min(slides.length - 1, n))
+    slides.forEach((s, i) => { s.classList.toggle('now', i === now); s.setAttribute('aria-hidden', i !== now) })
+    notes.textContent = slides[now].querySelector('aside')?.textContent.trim() || 'No notes for this slide.'
+    count.textContent = `${now + 1} / ${slides.length}`
+    count.classList.toggle('light', slides[now].classList.contains('open'))
+    history.replaceState(null, '', `#${now + 1}`)
+  }
+  addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return
+    const step = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 }[e.key]
+    if (step) go(now + step)
+    else if (e.key === 'Home') go(0)
+    else if (e.key === 'End') go(slides.length - 1)
+    else if (e.key === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+    else if (e.key === 'n') { notes.hidden = !notes.hidden; size() }
+    else return
+    e.preventDefault()
+  })
+  let from = null
+  stage.addEventListener('pointerdown', (e) => { from = e.clientX })
+  addEventListener('pointerup', (e) => {
+    if (from === null) return
+    const way = e.clientX - from
+    from = null
+    if (Math.abs(way) > 40) go(now + (way < 0 ? 1 : -1))
+    else if (!getSelection().toString()) go(now + (e.clientX > innerWidth / 3 ? 1 : -1))
+  })
+  addEventListener('resize', size)
+  addEventListener('hashchange', () => go((parseInt(location.hash.slice(1)) || 1) - 1))
+
+  /** What a careful person would mend. Also callable by a test: deckFaults() */
+  function deckFaults() {
+    const faults = []
+    slides.forEach((s, i) => {
+      const say = (t) => faults.push(`slide ${i + 1}: ${t}`)
+      const box = s.getBoundingClientRect(), k = box.width / 1280
+      const parts = [...s.querySelectorAll('*')].filter((e) => !e.closest('aside') && e.getClientRects().length)
+      for (const e of parts) {
+        const r = e.getBoundingClientRect(), text = [...e.childNodes].some((c) => c.nodeType === 3 && c.data.trim())
+        if (r.right > box.right + 1 || r.bottom > box.bottom - 20 * k || r.left < box.left - 1) say(`<${e.localName}> goes over the edge: ${e.textContent.trim().slice(0, 40)}`)
+        if (text && parseFloat(getComputedStyle(e).fontSize) < 20) say(`letters too small: ${e.textContent.trim().slice(0, 40)}`)
+      }
+      const head = s.querySelector('h1, h2')
+      if (!head) say('no heading')
+      else if (head.localName === 'h2' && head.getBoundingClientRect().bottom > box.top + 200 * k) say('the heading takes more than two lines')
+      const words = parts.filter((e) => !e.children.length || e.localName === 'li' || e.localName === 'p').map((e) => e.textContent).join(' ').split(/\s+/).length
+      if (words > 45) say(`${words} words, under 30 is good`)
+      if (!s.querySelector('aside')) say('no notes for the speaker')
+    })
+    return faults
+  }
+  go((parseInt(location.hash.slice(1)) || 1) - 1)
+  size()
+  if (location.search === '?check') document.fonts.ready.then(() => { notes.hidden = false; size(); notes.textContent = deckFaults().join('\n') || 'Nothing to mend found. Now look at each slide.' })
+</script>
+</body>
+</html>

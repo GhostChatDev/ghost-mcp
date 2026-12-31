@@ -1,0 +1,23 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # The owner's own Mac while this repository is private and the variable GHOST_MAC_CHECKS is "on".
+    runs-on: ${{ (github.event.repository.private && vars.GHOST_MAC_CHECKS == 'on') && fromJSON('["self-hosted","macOS"]') || 'ubuntu-24.04' }}
+    timeout-minutes: ${{ (github.event.repository.private && vars.GHOST_MAC_CHECKS == 'on') && 720 || 10 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: ffmpeg
+        run: command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y ffmpeg; }
+      - run: npm ci
+      - run: npm test

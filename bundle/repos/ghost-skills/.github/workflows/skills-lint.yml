@@ -1,0 +1,28 @@
+name: Skills Lint
+# Every skill has a good header, links work, and the list fits: check.py.
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    # The owner's own Mac while this repository is private and the variable GHOST_MAC_CHECKS is "on"; GitHub's machine otherwise.
+    runs-on: ${{ (github.event.repository.private && vars.GHOST_MAC_CHECKS == 'on') && fromJSON('["self-hosted","macOS"]') || 'ubuntu-24.04' }}
+    # On the Mac a job waits for its turn inside the job, so the limit there is long.
+    timeout-minutes: ${{ (github.event.repository.private && vars.GHOST_MAC_CHECKS == 'on') && 720 || 5 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Skills, links and lists fit
+        run: |
+          python3 check.py index
+          git diff --exit-code -- skills/INDEX.md || { echo "::error::run python3 check.py index and commit it"; exit 1; }
+          python3 check.py
+      - name: add-ghost-skills.sh copies every skill
+        run: |
+          out="$RUNNER_TEMP/project"; mkdir -p "$out"
+          bash add-ghost-skills.sh "$out" | tail -1
+          test "$(find "$out/.claude/skills" -name SKILL.md | wc -l)" -eq "$(find skills -name SKILL.md | wc -l)"
+          if bash add-ghost-skills.sh "$out" --only no-such-skill; then echo "::error::an unknown name must fail"; exit 1; fi

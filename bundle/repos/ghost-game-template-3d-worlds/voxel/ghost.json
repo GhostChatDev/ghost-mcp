@@ -1,0 +1,7 @@
+{
+  "genre": "voxel",
+  "bot": "voxel",
+  "slug": "glimmer-dig",
+  "engine": "three",
+  "touch": { "from": [0.22, 0.72], "to": [0.38, 0.72] }
+}

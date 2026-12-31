@@ -1,0 +1,14 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2433; color: #111; font: 16px/1.4 system-ui, sans-serif; }
+#game { position: fixed; inset: 0; }
+#game canvas { display: block; touch-action: none; }
+#hud { position: fixed; top: 8px; left: 8px; z-index: 1; display: flex; gap: 16px; padding: 8px 16px; font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.9); border-radius: 8px; pointer-events: none; }
+button { min-height: 44px; min-width: 44px; padding: 10px 24px; border: 0; border-radius: 8px; font: 600 16px system-ui, sans-serif;
+  color: #fff; background: #2f6fde; cursor: pointer; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#pause-btn { position: fixed; top: 8px; right: 8px; z-index: 1; color: #111; background: rgba(255, 255, 255, 0.9); }
+#pause-btn[hidden], .screen[hidden] { display: none; }
+.screen { position: fixed; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px;
+  text-align: center; color: #fff; background: rgba(27, 36, 51, 0.82); }
+.screen h1, .screen h2, .screen p { margin: 0; }
+button.quiet { color: #fff; background: transparent; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6); }

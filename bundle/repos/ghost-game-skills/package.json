@@ -1,0 +1,10 @@
+{
+  "name": "ghost-game-skills-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local preview and tests for the ghost-game-skills website and helper.",
+  "scripts": {
+    "test": "node mcp/test.mjs && node mcp/studio-test.mjs && node mcp/files-test.mjs && node mcp/wishes-test.mjs && node mcp/install-test.mjs && node scripts/install-skills-test.mjs && node scripts/look-at-ui-test.mjs && node scripts/model-page-test.mjs && node site/serve-test.mjs && node site/room-test.mjs && node site/page-test.mjs && python3 scripts/model-check-test.py && python3 scripts/look-at-menu-test.py && python3 scripts/feel-probe-test.py && python3 scripts/feel-hit-test.py && python3 scripts/feel-3d-test.py && python3 scripts/feel-panel-test.py && node scripts/feel-browser-test.mjs && node scripts/feel-browser-hit-test.mjs && node scripts/feel-browser-panel-test.mjs && python3 scripts/blender-to-godot-test.py && node scripts/browser-kits-test.mjs && python3 scripts/code-in-skills-test.py --planted && python3 scripts/code-in-skills-test.py && python3 scripts/commands-in-skills-test.py && python3 scripts/pin-version-test.py && python3 check.py && python3 scripts/check-site.py"
+  }
+}

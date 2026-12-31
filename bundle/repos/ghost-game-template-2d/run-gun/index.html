@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Iron Rain: run-and-gun starter</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#d8603a">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "phaser": "https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.esm.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="game" role="img" aria-label="A side view of a desert war zone at dusk: a commando with a rifle, soldiers, drones, hostages, and a tank at the end."></div>
+  <div id="hud"><div class="bar" aria-hidden="true"><div id="life"></div></div><span id="score" aria-live="polite">Score 0</span><span id="lives">Lives 3</span><span id="gun">Pistol</span><span id="bombs">Grenades 8</span><span id="time">Time 300</span><span id="best">Best 0</span></div>
+  <div id="boss" hidden><span>Tank</span><div class="bar" aria-hidden="true"><div id="boss-life"></div></div></div>
+  <div id="touch"><button type="button" data-key="ArrowUp">Up</button><button type="button" data-key="KeyK">Bomb</button><button type="button" data-key="KeyJ">Fire</button><button type="button" data-key="Space" class="main">Jump</button></div>
+  <button id="pause-btn" type="button" data-action="pause" hidden>Pause</button>
+  <section id="screen-title" class="screen" aria-labelledby="t"><h1 id="t">Iron Rain</h1>
+    <p>Fight through the desert to the tank's yard. Free the hostages on the way, grab new guns from crates, and blow the tank apart.</p>
+    <p class="keys">Run: arrows or A / D. Jump: Space or Z. Fire: J or X (hold). Aim: Up for up, Up with a direction for a diagonal,
+      Down in the air to fire down; Down on the ground to crouch under bullets. Grenade: K or C.
+      On a phone: a finger low on the game runs toward it, high jumps; the buttons do the rest.</p>
+    <button type="button" data-action="play">Play</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Pixel</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-paused" class="screen" hidden><h2>Paused</h2><button type="button" data-action="resume">Resume</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Pixel</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-over" class="screen" hidden><h2 id="over-title">Game over</h2><p id="over-text"></p>
+    <button type="button" data-action="again">Play again</button></section>
+  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/offline.js"></script>
+</body>
+</html>

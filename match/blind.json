@@ -1,0 +1,648 @@
+[
+ [
+  "i have an idea for an app where neighbours lend each other tools, help me actually ship something",
+  [
+   "app-idea-to-plan"
+  ]
+ ],
+ [
+  "what should i use to make my online shop? no idea about frameworks",
+  [
+   "choose-the-stack"
+  ]
+ ],
+ [
+  "set up a fresh repo for my recipe app so it doesnt turn into a mess",
+  [
+   "project-setup"
+  ]
+ ],
+ [
+  "before we code, what pages does my gym app need and what do they look like when theres nothing in them",
+  [
+   "screens-and-flows"
+  ]
+ ],
+ [
+  "i need to store customers, their pets and appointments, how should that be layed out",
+  [
+   "database-design"
+  ]
+ ],
+ [
+  "i want to rename a column but people are using the site right now",
+  [
+   "database-migrations"
+  ]
+ ],
+ [
+  "my list page takes 8 seconds to load since we got lots of rows",
+  [
+   "queries-and-indexes",
+   "fast-pages",
+   "diagnosing-bugs",
+   "debug-live-apps"
+  ]
+ ],
+ [
+  "any user can see everyone elses orders in supabase!! fix it",
+  [
+   "row-rules-and-supabase",
+   "roles-and-teams",
+   "debug-live-apps",
+   "security-best-practices"
+  ]
+ ],
+ [
+  "how should my frontend and backend talk, what should the urls and error replys be",
+  [
+   "api-design"
+  ]
+ ],
+ [
+  "let users add a profile pic",
+  [
+   "file-uploads-and-storage"
+  ]
+ ],
+ [
+  "send a reminder email every morning to people with a booking that day",
+  [
+   "jobs-webhooks-and-emails"
+  ]
+ ],
+ [
+  "i just need a tiny backend that receives the contact thing and saves it",
+  [
+   "server-with-node",
+   "api-design",
+   "forms-that-work"
+  ]
+ ],
+ [
+  "charge people 5 dollars a month and let them cancel",
+  [
+   "payments-with-stripe"
+  ]
+ ],
+ [
+  "only the boss should be able to remove stuff, staff can just look",
+  [
+   "roles-and-teams",
+   "row-rules-and-supabase"
+  ]
+ ],
+ [
+  "i think i pushed my openai key to github",
+  [
+   "secrets-and-keys",
+   "security-best-practices"
+  ]
+ ],
+ [
+  "people keep getting logged out and there is no way to reset a pasword",
+  [
+   "sign-in-and-sessions"
+  ]
+ ],
+ [
+  "make me an admin home screen with todays sales and a table of orders i can export",
+  [
+   "dashboards-and-tables"
+  ]
+ ],
+ [
+  "my site is super slow on my moms old phone",
+  [
+   "fast-pages"
+  ]
+ ],
+ [
+  "half the people give up on our booking page, make it easier to fill in",
+  [
+   "forms-that-work"
+  ]
+ ],
+ [
+  "i need a page that convinces people to sign up for my habit tracker",
+  [
+   "landing-page-that-sells",
+   "frontend-design"
+  ]
+ ],
+ [
+  "what happens if the database gets wiped? set something up",
+  [
+   "backups-and-restore"
+  ]
+ ],
+ [
+  "put it on the internet and make sure i can undo if it breaks",
+  [
+   "deploy-and-go-back"
+  ]
+ ],
+ [
+  "users say it crashes sometimes but i never find out why or when",
+  [
+   "errors-and-logs",
+   "debug-live-apps",
+   "diagnosing-bugs"
+  ]
+ ],
+ [
+  "i keep breaking the checkout when i change things, how do i catch that automaticaly",
+  [
+   "tests-that-matter",
+   "webapp-testing"
+  ]
+ ],
+ [
+  "add a chatbot that answers questions about the documents someone uploaded",
+  [
+   "ai-features-in-apps"
+  ]
+ ],
+ [
+  "can this be in the app store and play store?",
+  [
+   "app-for-android-and-iphone"
+  ]
+ ],
+ [
+  "it should work on the train with no signal",
+  [
+   "installable-app-and-offline"
+  ]
+ ],
+ [
+  "when i paste my link in whatsapp it shows nothing, and google cant find us",
+  [
+   "search-and-sharing"
+  ]
+ ],
+ [
+  "URGENT checkout is failing for real customers right now",
+  [
+   "debug-live-apps",
+   "diagnosing-bugs"
+  ]
+ ],
+ [
+  "buttons and menus feel dead, make them move a bit when tapped",
+  [
+   "motion-kit",
+   "motion-for-apps-and-sites",
+   "motion-basics",
+   "mobile-native"
+  ]
+ ],
+ [
+  "it works but it looks kinda meh, keep polishing until its really good",
+  [
+   "quality-ten-of-ten",
+   "frontend-design"
+  ]
+ ],
+ [
+  "make a year-in-review clip for each user using react",
+  [
+   "remotion-videos",
+   "video-from-code"
+  ]
+ ],
+ [
+  "what if someone has a really long name, will the cards explode",
+  [
+   "break-ui"
+  ]
+ ],
+ [
+  "can you look over what i changed since yesterdays commit",
+  [
+   "code-review"
+  ]
+ ],
+ [
+  "this memory leak has beaten me for two days",
+  [
+   "diagnosing-bugs",
+   "debug-live-apps"
+  ]
+ ],
+ [
+  "my app looks like every other ai generated thing, give it some personality",
+  [
+   "frontend-design",
+   "quality-ten-of-ten"
+  ]
+ ],
+ [
+  "on iphone the page bounces and zooms when i tap inputs, feels like a website",
+  [
+   "mobile-native",
+   "installable-app-and-offline"
+  ]
+ ],
+ [
+  "is my express app safe from hackers? check it",
+  [
+   "security-best-practices"
+  ]
+ ],
+ [
+  "click through my localhost site and see if the login still works",
+  [
+   "webapp-testing"
+  ]
+ ],
+ [
+  "make a 4 panel thing showing how to descale a kettle",
+  [
+   "comics-and-picture-stories"
+  ]
+ ],
+ [
+  "remove the guy in the background of this pic",
+  [
+   "edit-a-photo"
+  ]
+ ],
+ [
+  "the generated picture has six fingers lol",
+  [
+   "find-and-mend-ai-faults"
+  ]
+ ],
+ [
+  "i need this flyer as an insta story, a facebook header and a printout too",
+  [
+   "one-idea-many-sizes"
+  ]
+ ],
+ [
+  "make a seamless background with little lemons",
+  [
+   "patterns-wallpapers-and-stickers",
+   "pictures-from-code",
+   "picture-prompts"
+  ]
+ ],
+ [
+  "show me some different art styles i could try for my cat portrait",
+  [
+   "picture-looks",
+   "picture-prompts"
+  ]
+ ],
+ [
+  "i want an image of a cozy cabin but the AI keeps giving me garbage, what do i type",
+  [
+   "picture-prompts",
+   "picture-looks"
+  ]
+ ],
+ [
+  "need nice shots of my handmade candles for etsy",
+  [
+   "product-photos"
+  ]
+ ],
+ [
+  "my little fox looks different in every image, fix that",
+  [
+   "same-character-every-time"
+  ]
+ ],
+ [
+  "youtube thumbnail for my sourdough video",
+  [
+   "thumbnails-posters-and-covers",
+   "picture-prompts"
+  ]
+ ],
+ [
+  "15 sec commercial for my dads bakery",
+  [
+   "ads-and-product-videos",
+   "short-video-people-finish",
+   "storyboard-and-shots"
+  ]
+ ],
+ [
+  "i got like 20 clips from our holiday, turn them into one vid",
+  [
+   "edit-phone-footage"
+  ]
+ ],
+ [
+  "my footage looks washed out and orange",
+  [
+   "film-look-and-colour",
+   "edit-phone-footage"
+  ]
+ ],
+ [
+  "cut the pictures to the drum hits of my song",
+  [
+   "music-video-and-beat-cuts"
+  ]
+ ],
+ [
+  "can you make this painting wiggle like its alive",
+  [
+   "picture-to-video"
+  ]
+ ],
+ [
+  "help me plan a tiktok that people dont swipe away",
+  [
+   "short-video-people-finish",
+   "storyboard-and-shots"
+  ]
+ ],
+ [
+  "before i spend credits lets plan out scene by scene",
+  [
+   "storyboard-and-shots"
+  ]
+ ],
+ [
+  "what do i write in the video generator so the camera slowly goes round the dog",
+  [
+   "video-shot-prompts"
+  ]
+ ],
+ [
+  "animate our logo for the start of videos",
+  [
+   "logo-motion-and-loops",
+   "motion-basics"
+  ]
+ ],
+ [
+  "my animation looks stiff and robotic, like it just slides",
+  [
+   "motion-basics",
+   "motion-for-apps-and-sites"
+  ]
+ ],
+ [
+  "add some fancy text that pops up with each word as im talking",
+  [
+   "titles-and-text-motion",
+   "voice-over-and-captions"
+  ]
+ ],
+ [
+  "animated bar race of city populations",
+  [
+   "charts-and-maps-that-move",
+   "video-from-code"
+  ]
+ ],
+ [
+  "i want a clip where python code types itself out and explains a loop",
+  [
+   "coding-lesson-video"
+  ]
+ ],
+ [
+  "write what the narrator says in a 1 minute vid about how vaccines work",
+  [
+   "explainer-script",
+   "voice-over-and-captions"
+  ]
+ ],
+ [
+  "make an mp4 that explains compound interest, no filming, you do it all in code",
+  [
+   "explainer-video-by-code",
+   "video-from-code",
+   "explainer-script"
+  ]
+ ],
+ [
+  "write me a prompt for a birthday song about my grandpa who loves fishing",
+  [
+   "music-and-song-prompts"
+  ]
+ ],
+ [
+  "turn this blog post into two people chatting i can listen to",
+  [
+   "podcast-and-audio-stories"
+  ]
+ ],
+ [
+  "the music is so loud you cant hear me talking in my video",
+  [
+   "sound-effects-and-mix",
+   "mixing-and-loudness",
+   "edit-phone-footage"
+  ]
+ ],
+ [
+  "i dont want to be on camera but i want somebody to present my course",
+  [
+   "talking-person-videos"
+  ]
+ ],
+ [
+  "subtitles for my video pls",
+  [
+   "voice-over-and-captions",
+   "edit-phone-footage"
+  ]
+ ],
+ [
+  "im bored, what could i build this weekend",
+  [
+   "app-website-and-game-ideas",
+   "idea-finder"
+  ]
+ ],
+ [
+  "need something original for my sisters 30th, everything i think of is the same",
+  [
+   "idea-finder"
+  ]
+ ],
+ [
+  "we're moving flat in march, help me not forget anything",
+  [
+   "plan-anything"
+  ]
+ ],
+ [
+  "how do i tell my client the price is going up without sounding like a bot",
+  [
+   "words-that-work"
+  ]
+ ],
+ [
+  "need a resume for a warehouse job",
+  [
+   "cv-and-letters",
+   "word-files",
+   "pdf-files"
+  ]
+ ],
+ [
+  "bill my client for 3 days of painting",
+  [
+   "invoices-forms-and-lists"
+  ]
+ ],
+ [
+  "tldr these 6 reports and tell me which page each thing is on",
+  [
+   "long-files-to-short",
+   "pdf-files"
+  ]
+ ],
+ [
+  "is it true the deadline for tax returns moved? double check",
+  [
+   "look-it-up-and-check"
+  ]
+ ],
+ [
+  "glue these two pdfs together and make it small enough to email",
+  [
+   "pdf-files"
+  ]
+ ],
+ [
+  "powerpoint for monday about our quarter",
+  [
+   "slides"
+  ]
+ ],
+ [
+  "this excel of members is a total mess, duplicates everywhere",
+  [
+   "spreadsheets"
+  ]
+ ],
+ [
+  "fix the headings and page numbers in my thesis docx",
+  [
+   "word-files"
+  ]
+ ],
+ [
+  "my three.js intro is done, check the shots match what we wanted",
+  [
+   "look-inspector"
+  ]
+ ],
+ [
+  "export the finished 3d intro scene as an actual video file",
+  [
+   "render-producer"
+  ]
+ ],
+ [
+  "i want a short 3d title sequence for my game but only have a vague idea",
+  [
+   "scene-director",
+   "threejs-film-scene"
+  ]
+ ],
+ [
+  "make the camera timing in the cutscene so i can scrub to any second",
+  [
+   "shot-timeline"
+  ]
+ ],
+ [
+  "how does the export button in this program work under the hood? trace it",
+  [
+   "feature-investigator",
+   "target-router"
+  ]
+ ],
+ [
+  "did we actually test everything in the requirments list",
+  [
+   "verification-reviewer"
+  ]
+ ],
+ [
+  "i need a coin pickup and a sword swoosh, no downloaded files",
+  [
+   "game-sounds"
+  ]
+ ],
+ [
+  "some of my sound files are way louder than others",
+  [
+   "mixing-and-loudness",
+   "sound-effects-and-mix"
+  ]
+ ],
+ [
+  "little gibberish voice for my npc when the text bubble shows",
+  [
+   "robot-and-monster-voices"
+  ]
+ ],
+ [
+  "looping rain noise for my cozy app",
+  [
+   "weather-and-places"
+  ]
+ ],
+ [
+  "chill menu tune for my puzzle game, generate it yourself",
+  [
+   "music-from-code"
+  ]
+ ],
+ [
+  "i need an app icon and dont have any image tool",
+  [
+   "pictures-from-code",
+   "picture-prompts"
+  ]
+ ],
+ [
+  "quick intro vid with floating circles and the title, just code it",
+  [
+   "video-from-code",
+   "explainer-video-by-code",
+   "remotion-videos"
+  ]
+ ],
+ [
+  "my 3d diorama looks flat and boring",
+  [
+   "3d-world-look"
+  ]
+ ],
+ [
+  "the model generator charges per go, dont let it burn my money",
+  [
+   "ghost-credit-gate"
+  ]
+ ],
+ [
+  "is this glb ok to drop into my game? its from some website",
+  [
+   "ghost-game-ready"
+  ]
+ ],
+ [
+  "get the chest model into godot",
+  [
+   "ghost-godot-drop"
+  ]
+ ],
+ [
+  "i drew a mushroom house, can u turn it into a 3d model",
+  [
+   "ghost-sketch-to-mesh"
+  ]
+ ]
+]

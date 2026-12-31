@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- The same page after the rounds: a tool board as it hangs in a workshop. A tool that is gone leaves its painted outline. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc21a">
+<title>Shed 12: borrow a tool on Linden Street</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffc21a'/%3E%3Cpath d='M12 12h32l8 8H40v6h-8v28h-8V26h-8z' fill='%2316242c'/%3E%3C/svg%3E">
+<style>
+  :root { --ink: #16242c; --board: #ffc21a; --deep: #f2ae00; --wall: #eef3f5; --quiet: #4a5b65; }
+  * { box-sizing: border-box; } [hidden] { display: none !important; } p { text-wrap: pretty; }
+  body { margin: 0; background: var(--wall); color: var(--ink); font: 17px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; }
+  .wrap { max-width: 1136px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+  header a { color: inherit; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px; }
+  header a:first-child { font-weight: 800; text-decoration: none; }
+  h1 { font-size: clamp(30px, 5.2vw, 52px); line-height: 1.06; letter-spacing: -.025em; margin: 12px 0 0; max-width: 15em; text-wrap: balance; }
+  .mine { margin: 12px 0 0; color: var(--quiet); }
+  .board .back { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .find { display: flex; align-items: center; gap: 12px; margin: 14px 0 18px; }
+  .find label { font-weight: 650; }
+  .find input { flex: 1; max-width: 340px; min-width: 0; height: 48px; border: 2px solid var(--ink); border-radius: 8px; padding: 0 14px; font: inherit; background: #fff; color: inherit; }
+  .find input::placeholder { color: #5c6c75; }
+  button { font: inherit; font-weight: 650; min-height: 44px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; cursor: pointer; padding: 0 14px; transition: transform .12s; touch-action: manipulation; }
+  button:active { transform: scale(.97); }
+  :focus-visible { outline: 3px solid #0a56c2; outline-offset: 3px; }
+  .board { background: var(--board); border-radius: 14px; padding: 8px; list-style: none; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(155px, 48%), 1fr)); box-shadow: inset 0 0 0 3px var(--deep); }
+  .board li { padding: 14px 12px 16px; display: flex; flex-direction: column; text-align: center; min-width: 0; }
+  .peg { height: 108px; position: relative; }
+  .peg::before { content: ""; position: absolute; left: 50%; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+  .peg svg { height: 92px; width: 92px; margin-top: 14px; fill: var(--ink); stroke: var(--ink); stroke-width: 0; transform-origin: 50% 0; overflow: visible; }
+  .out .peg svg { fill: var(--deep); stroke-width: 1.4; stroke-dasharray: 3.5 2.5; }
+  .board h2 { font-size: 19px; line-height: 1.2; margin: 10px 0 2px; }
+  .board p { margin: 0 0 12px; font-size: 15px; line-height: 1.35; flex: 1; }
+  .board button { width: 100%; }
+  .none { padding: 20px 0; max-width: 32em; } .none p { margin: 0 0 14px; } .none strong { overflow-wrap: anywhere; }
+  footer { padding: 26px 0 96px; color: var(--quiet); max-width: 38em; } footer p { margin: 0 0 8px; } footer a { color: var(--ink); }
+  .say { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); margin: 0 auto; max-width: 480px; background: var(--ink); color: #fff; border-radius: 10px; padding: 8px 8px 8px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 8px 28px #16242c55; }
+  .say button { background: var(--board); color: var(--ink); flex: none; }
+  @media (min-width: 900px) { .board { grid-template-columns: repeat(4, 1fr); padding: 16px; } .peg { height: 134px; } .peg svg { width: 118px; height: 118px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .swing svg { animation: swing .7s ease-out; } @keyframes swing { 0% { transform: rotate(9deg); } 35% { transform: rotate(-6deg); } 70% { transform: rotate(3deg); } }
+    .say { animation: up .2s ease-out; } @keyframes up { from { transform: translateY(16px); opacity: 0; } }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="/after">Shed 12</a><a href="/rules">House rules</a></header>
+  <main>
+    <h1 id="count"></h1>
+    <p class="mine" id="mine"></p>
+    <form class="find" role="search" onsubmit="return false"><label for="q">Find</label><input id="q" type="search" placeholder="drill, saw, ladder" autocomplete="off" enterkeyhint="search"></form>
+    <ul class="board" id="board"></ul>
+    <div class="none" id="none" hidden></div>
+  </main>
+  <footer><p>Every tool goes out for a week. Bring it back dry and clean, and hang it on its outline.</p><p>Something broken? <a href="mailto:shed@example.com">Write to the shed</a>. Nobody pays for wear.</p></footer>
+</div>
+<div class="say" id="say" role="status" hidden></div>
+<script>
+  const draw = {
+    drill: "M8 12h34v20H30l4 18H20l-3-18H8zM43 16h7v12h-7zM51 20h11v4H51zM16 51h22v9H16z",
+    ladder: "M18 2h5l-.5 10h19L41 2h5l4 60h-6l-.7-10H20.7L20 62h-6zM22.3 16l-.5 8h20.4l-.5-8zM21.5 28l-.4 8h21.8l-.4-8zM20.900 40l-.4 8h23l-.4-8z",
+    saw: "M20 23h24l-6 39h-8l-1-4-1.9-.6.2-4.4-1.9-.6.2-4.4-1.9-.6.2-4.4-1.9-.6.2-4.4-1.9-.6.2-4.4-1.9-.6zM21 1h24a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4zm3 6v9h18V7z",
+    barrow: "M2 14h9l5 6h38l-9 21H22L11 20H2zM53 41a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM24 43h6l-2 16h-6z",
+    level: "M22 1h20v62H22zM27 8v10h10V8zM27 26v12h10V26zM27 46v10h10V46z",
+    roller: "M8 4h42v14H8zM51 9h7v21H35v8h-5V25h23V14h-2zM28 39h9v23h-9z",
+    hammer: "M12 4h30l10 9-2 3-10-3v8H27v-4H12zM29 22h9l2 40H27z",
+    spade: "M20 1h24v6h-9v26h9c4 0 6 3 6 7 0 12-7 19-18 24-11-5-18-12-18-24 0-4 2-7 6-7h9V7h-9z" };
+  // a day as people say it: tomorrow, Monday, and only from a week on with a date
+  const day = (n) => n === 1 ? "tomorrow" : new Intl.DateTimeFormat("en-GB", { weekday: "long", ...(n > 6 && { day: "numeric", month: "long" }) }).format(new Date(Date.now() + n * 864e5)).replace(/(\d) /, "$1\u00a0");
+  const tools = [["drill", "Drill", "18 volt, two batteries"], ["ladder", "Ladder", "Reaches 4 metres"], ["saw", "Hand saw", "For wood", "Mira", 2], ["barrow", "Wheelbarrow", "New tyre, 90 litres"],
+    ["level", "Spirit level", "60 centimetres"], ["roller", "Paint roller", "With a 2 metre pole", "Tomasz", 5], ["hammer", "Hammer", "500 grams"], ["spade", "Spade", "Ash handle", "you", 1]]
+    .map(([id, name, about, who, days]) => ({ id, name, about, who, days, until: who && day(days) }));
+  const $ = (id) => document.getElementById(id); let before = null, timer;
+  function show(swing) {
+    const q = $("q").value.trim().toLowerCase(), found = tools.filter((t) => `${t.name} ${t.about}`.toLowerCase().includes(q)), here = tools.filter((t) => !t.who).length;
+    $("count").textContent = here ? `${here} of ${tools.length} tools hang in the shed` : "Every tool is out today";
+    const mine = tools.filter((t) => t.who === "you").sort((a, b) => a.days - b.days), first = mine[0];
+    $("mine").textContent = !first ? "You have nothing out. Take what you need for a week." : mine.length === 1 ? `You have the ${first.name.toLowerCase()} until ${first.until}.` : `${mine.length} tools with you. ${first.name} due ${first.until}.`;
+    $("board").hidden = !found.length; $("none").hidden = !!found.length;
+    $("board").innerHTML = found.map((t) => `<li class="${t.who ? "out" : ""} ${t.id === swing ? "swing" : ""}"><div class="peg"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill-rule="evenodd" d="${draw[t.id]}"/></svg></div><h2>${t.name}</h2>` +
+      (t.who ? `<p>${t.who === "you" ? "With you" : `${t.who} has it`} until ${t.until}</p>${t.who === "you" ? `<button class="back" data-back="${t.id}" aria-label="Return it: ${t.name.toLowerCase()}">Return it</button>` : ""}` : `<p>${t.about}</p><button data-take="${t.id}" aria-label="Take it: ${t.name.toLowerCase()}">Take it</button>`) + "</li>").join("");
+    if (!found.length) { $("none").innerHTML = "<p>We have no <strong></strong>. Perhaps a neighbour does.</p><button data-all>Show all tools</button>"; $("none").querySelector("strong").textContent = $("q").value.trim(); }
+  }
+  function say(text, undo) { clearTimeout(timer); before = undo; $("say").innerHTML = `<span>${text}</span><button data-undo>Undo</button>`; $("say").hidden = false; timer = setTimeout(() => { if ($("say").contains(document.activeElement) || $("say").matches(":hover")) return; $("say").hidden = true; }, 8000); }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button")?.dataset; if (!b) return;
+    const t = tools.find((x) => x.id === (b.take || b.back));
+    if (t) { const was = [t.who, t.until, t.days]; if (b.take) { t.who = "you"; t.days = 7; t.until = day(7); } else t.who = t.until = undefined;
+      show(b.back); say(b.take ? `The ${t.name.toLowerCase()} is yours until ${t.until}.` : `The ${t.name.toLowerCase()} hangs again. Thank you.`, () => { [t.who, t.until, t.days] = was; show(t.id); }); $("say").querySelector("button").focus({ preventScroll: true }); }
+    if ("undo" in b) { before?.(); $("say").hidden = true; $("q").focus({ preventScroll: true }); }
+    if ("all" in b) { $("q").value = ""; show(); $("q").focus(); }
+  });
+  $("q").addEventListener("input", () => show()); show();
+</script>
+</body>
+</html>

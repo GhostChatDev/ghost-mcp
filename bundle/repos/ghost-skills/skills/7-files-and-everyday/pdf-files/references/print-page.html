@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Balcony garden in twelve weeks</title>
+<!-- A page made for paper. Copy it, change the words, print it with scripts/print_html.mjs. -->
+<style>
+  @page { size: A4; margin: 22mm 22mm 24mm; }        /* or: size: letter */
+  :root { --ink: #1d2526; --soft: #566163; --rule: #cfd6d6; --accent: #1f5f5b; --wash: #eef3f2; }
+  * { box-sizing: border-box; }
+  html { print-color-adjust: exact; }                 /* keep the colours of bars and boxes */
+  body { margin: 0; color: var(--ink); font: 10.5pt/1.5 "Liberation Sans", Arial, sans-serif; hyphens: manual; }
+  h1, h2, h3 { line-height: 1.25; break-after: avoid; text-wrap: balance; }
+  h1 { font-size: 25pt; margin: 0 0 2mm; }
+  h2 { font-size: 16pt; margin: 9mm 0 2.5mm; }
+  h3 { font-size: 12pt; margin: 6mm 0 1.5mm; }
+  p, ul, ol { margin: 0 0 3mm; orphans: 3; widows: 3; }
+  ul, ol { padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  li::marker { color: var(--accent); }
+  a { color: var(--accent); }
+  .under { color: var(--soft); font-size: 12pt; margin-bottom: 7mm; }
+  .note { background: var(--wash); padding: 4mm 5mm; margin: 5mm 0; break-inside: avoid; }
+  .note p { margin: 0; }
+  figure { margin: 5mm 0; break-inside: avoid; }
+  figure svg, figure img { display: block; width: 100%; height: auto; }
+  figcaption, caption { color: var(--soft); font-size: 9pt; text-align: left; padding-bottom: 2mm; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 5mm 0; font-size: 9.5pt; line-height: 1.35; }
+  thead { display: table-header-group; }              /* the head comes back on every page */
+  tr { break-inside: avoid; }
+  table:not(.long) { break-inside: avoid; }           /* a table longer than half a page: class="long" */
+  th, td { text-align: left; vertical-align: top; padding: 1.6mm 2mm; border-bottom: .3mm solid var(--rule); }
+  thead th { border-bottom: .5mm solid var(--accent); }
+  .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.sum th, tr.sum td { font-weight: 700; border-top: .5mm solid var(--accent); break-before: avoid; }
+  .new-page { break-before: page; }
+</style>
+</head>
+<body>
+<h1>Balcony garden in twelve weeks</h1>
+<p class="under">What to plant, when, and what it costs for four square metres</p>
+
+<p>You need about <strong>two hours a week</strong>, a balcony with four hours of sun, and eleven boxes. This plan starts in the middle of March. If the nights where you live are still near zero, start two weeks later.</p>
+<div class="note"><p><strong>If you do only one thing:</strong> buy big boxes. Small ones dry out in a day, and that is why most balcony plants die.</p></div>
+
+<h2>The three parts</h2>
+<h3>Weeks 1 to 3: get ready</h3>
+<ol>
+  <li>Watch where the sun falls at 9, 12 and 16 o'clock.</li>
+  <li>Buy the boxes and fill them to 3 cm under the edge.</li>
+  <li>Sow lettuce and radish outside, tomatoes on the window sill.</li>
+</ol>
+<h3>Weeks 4 to 8: grow</h3>
+<p>Water in the morning, not at noon. Put a finger 2 cm into the soil: if it is dry there, give water until it runs out below. More about watering is in this <a href="https://example.org/water">short guide</a>.</p>
+<h3>Weeks 9 to 12: eat</h3>
+<p>Cut lettuce leaf by leaf, from the outside. One plant gives food for about five weeks that way.</p>
+
+<figure>
+  <figcaption>Litres of water a week for eleven boxes</figcaption>
+  <svg viewBox="0 0 640 150" role="img" aria-label="Bar chart. Water a week: 14 litres in weeks 1 to 4, 35 in weeks 5 to 8, 58 in weeks 9 to 12." font-family="Liberation Sans, Arial, sans-serif" font-size="14">
+    <g fill="#1f5f5b"><rect x="110" y="8" width="108" height="32"/><rect x="110" y="56" width="269" height="32"/><rect x="110" y="104" width="446" height="32"/></g>
+    <g fill="#1d2526"><g text-anchor="end"><text x="98" y="29">Weeks 1 to 4</text><text x="98" y="77">Weeks 5 to 8</text><text x="98" y="125">Weeks 9 to 12</text></g>
+    <text x="228" y="29">14</text><text x="389" y="77">35</text><text x="566" y="125">58</text></g>
+  </svg>
+</figure>
+
+<h2>What to buy</h2>
+<table>
+  <caption>Prices are examples in euros. Check them in your own shop.</caption>
+  <thead><tr><th scope="col">Thing</th><th scope="col">Why</th><th scope="col" class="n">Pieces</th><th scope="col" class="n">Each</th><th scope="col" class="n">Together</th></tr></thead>
+  <tbody>
+  <tr><td>Box, 60 cm long, 25 cm deep</td><td>Deep enough for tomatoes</td><td class="n">11</td><td class="n">9.00</td><td class="n">99.00</td></tr>
+  <tr><td>Potting soil, 40 litres, without peat</td><td>One bag fills one box</td><td class="n">11</td><td class="n">6.50</td><td class="n">71.50</td></tr>
+  <tr><td>Clay balls, 10 litres</td><td>2 cm at the bottom, so that water can run off</td><td class="n">3</td><td class="n">5.00</td><td class="n">15.00</td></tr>
+  <tr><td>Seeds: lettuce, radish, beans</td><td>Easy to grow from seed</td><td class="n">3</td><td class="n">2.20</td><td class="n">6.60</td></tr>
+  <tr><td>Young tomato plants</td><td>Saves eight weeks</td><td class="n">4</td><td class="n">3.50</td><td class="n">14.00</td></tr>
+  <tr><td>Herbs in pots</td><td>Basil, chives and parsley</td><td class="n">3</td><td class="n">2.90</td><td class="n">8.70</td></tr>
+  <tr><td>Sticks, 120 cm</td><td>One for each tomato</td><td class="n">4</td><td class="n">1.50</td><td class="n">6.00</td></tr>
+  <tr><td>Watering can, 8 litres</td><td>A bigger one is too heavy when full</td><td class="n">1</td><td class="n">12.00</td><td class="n">12.00</td></tr>
+  <tr class="sum"><th scope="row" colspan="4">Total</th><td class="n">232.80</td></tr>
+  </tbody>
+</table>
+</body>
+</html>

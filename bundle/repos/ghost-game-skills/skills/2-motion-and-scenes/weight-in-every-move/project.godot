@@ -1,0 +1,8 @@
+; Godot 4. Lets the scripts here run on their own.
+config_version=5
+
+[application]
+config/name="weight-in-every-move"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

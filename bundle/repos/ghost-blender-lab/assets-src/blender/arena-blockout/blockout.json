@@ -1,0 +1,25 @@
+{
+  "grid": 0.5,
+  "bounds": [12, 12],
+  "pieces": [
+    { "id": "floor", "type": "floor", "shape": "box", "at": [0, 0], "size": [12, 12, 0.2], "on": "ground" },
+    { "id": "wall_north", "type": "wall", "shape": "box", "at": [0, 5.75], "size": [12, 0.5, 1.5], "on": "floor" },
+    { "id": "wall_south", "type": "wall", "shape": "box", "at": [0, -5.75], "size": [12, 0.5, 1.5], "on": "floor" },
+    { "id": "wall_east", "type": "wall", "shape": "box", "at": [5.75, 0], "size": [0.5, 8, 1.5], "on": "floor" },
+    { "id": "wall_west", "type": "wall", "shape": "box", "at": [-5.75, 0], "size": [0.5, 8, 1.5], "on": "floor" },
+    { "id": "platform", "type": "platform", "shape": "box", "at": [3.5, 2.5], "size": [3, 3, 1], "on": "floor" },
+    { "id": "ramp", "type": "ramp", "shape": "ramp", "at": [3.5, -0.25], "size": [2, 3, 1], "on": "floor" },
+    { "id": "pillar_a", "type": "cover", "shape": "cylinder", "at": [-3, 1], "size": [1, 1, 1.2], "on": "floor" },
+    { "id": "pillar_b", "type": "cover", "shape": "cylinder", "at": [-1.5, -2], "size": [1, 1, 1.2], "on": "floor" },
+    { "id": "low_wall", "type": "cover", "shape": "box", "at": [-3.5, 3.5], "size": [2, 0.5, 0.8], "on": "floor", "rot": 90 },
+    { "id": "lava", "type": "hazard", "shape": "box", "at": [0.5, -4], "size": [3, 1, 0.05], "on": "floor" }
+  ],
+  "markers": [
+    { "id": "spawn", "at": [-4.5, -4.5], "on": "floor" },
+    { "id": "goal", "at": [3.5, 3], "on": "platform" }
+  ],
+  "props": [
+    { "asset": "supply-crate", "at": [-1, 4], "on": "floor" },
+    { "asset": "supply-crate", "at": [4.5, 1.5], "on": "platform", "rot": 90 }
+  ]
+}

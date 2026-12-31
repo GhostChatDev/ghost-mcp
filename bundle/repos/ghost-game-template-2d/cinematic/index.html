@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lantern Halls</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#3a2622">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "phaser": "https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.esm.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="game" role="img" aria-label="A side view of lantern-lit stone halls, one room at a time: a lamplighter with a sword, masked wardens, spikes, crumbling floors and barred gates."></div>
+  <div id="hud"><div class="bar" aria-hidden="true"><div id="life"></div></div><span id="score" aria-live="polite">Score 0</span><span id="lives">Lives 3</span><span id="lanterns">Lanterns 0/4</span><span id="time">Time 600</span><span id="best">Best 0</span><span id="map" aria-hidden="true"><i data-room="0,0"></i><i data-room="1,0"></i><i data-room="2,0"></i><i data-room="0,1"></i><i data-room="1,1"></i><i data-room="2,1"></i></span></div>
+  <div id="boss" hidden><span>Captain</span><div class="bar" aria-hidden="true"><div id="boss-life"></div></div></div>
+  <div id="touch"><button type="button" data-key="ShiftLeft">Step</button><button type="button" data-key="KeyK">Parry</button><button type="button" data-key="KeyJ">Sword</button><button type="button" data-key="Space" class="main">Jump</button></div>
+  <button id="pause-btn" type="button" data-action="pause" hidden>Pause</button>
+  <section id="screen-title" class="screen" aria-labelledby="t"><h1 id="t">Lantern Halls</h1>
+    <p>Carry your lamp down through the old halls and out. Step carefully: a fall of four tiles hurts and eight kills,
+      spikes cut anyone who hurries, and loose floors give way. Stand on a plate to lift the gates for a few seconds, and
+      cross swords with the masked wardens: parry a strike, then answer while they reel. Their captain holds the key to
+      the way out. Lanterns you light heal you and bring you back if you fall.</p>
+    <p class="keys">Move: arrows or A / D. Careful step: hold Shift (stops at edges, crosses spikes). Jump: Space or Z
+      (jump at a wall to catch its ledge; Up or Jump climbs, Down lets go). Sword: J or X (three cuts in a row).
+      Parry: K, C or Up. On a phone: a finger low on the game walks toward it, high jumps; the buttons do the rest.</p>
+    <button type="button" data-action="play">Play</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Pixel</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-paused" class="screen" hidden><h2>Paused</h2><button type="button" data-action="resume">Resume</button>
+    <div class="row"><button type="button" class="quiet" data-action="look">Look: Pixel</button>
+      <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+      <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></div></section>
+  <section id="screen-over" class="screen" hidden><h2 id="over-title">Game over</h2><p id="over-text"></p>
+    <button type="button" data-action="again">Play again</button></section>
+  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/offline.js"></script>
+</body>
+</html>

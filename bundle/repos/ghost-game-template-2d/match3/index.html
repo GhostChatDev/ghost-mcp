@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gem Swap: match-3 starter</title>
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#a66cff">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "phaser": "https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.esm.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="hud"><span id="score" aria-live="polite">Score: 0</span><span id="lives">Lives: 3</span><span id="best">Best: 0</span></div>
+  <button id="pause-btn" type="button" data-action="pause" hidden>Pause</button>
+  <section id="screen-title" class="screen" aria-labelledby="t"><h1 id="t">Gem Swap</h1>
+    <p>Swap two neighbouring gems to line up three or more. Chains score double, triple...<br>Tap a gem then a neighbour, or swipe. Keys: arrows move, Space picks, then an arrow swaps.</p>
+    <button type="button" data-action="play">Play</button>
+    <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+    <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></section>
+  <section id="screen-paused" class="screen" hidden><h2>Paused</h2><button type="button" data-action="resume">Resume</button>
+    <button type="button" class="quiet" data-action="sound" aria-pressed="true">Sound: on</button>
+    <button type="button" class="quiet" data-action="music" aria-pressed="true">Music: on</button></section>
+  <section id="screen-over" class="screen" hidden><h2 id="over-title">Game over</h2><p id="over-text"></p>
+    <button type="button" data-action="again">Play again</button></section>
+  <div id="game" role="img" aria-label="An 8 by 8 board of gems, each kind with its own colour and shape."></div>
+  <script type="module" src="src/main.js"></script>
+  <script type="module" src="src/offline.js"></script>
+</body>
+</html>

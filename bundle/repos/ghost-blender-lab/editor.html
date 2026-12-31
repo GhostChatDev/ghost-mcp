@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockout editor</title>
+<link rel="icon" href="data:,">
+<!-- Lay out a blockout level on a grid and get its blockout.json (the plan tools/blender/blockout.py builds).
+     ?plan=<asset> opens assets-src/blender/<asset>/blockout.json. The checks here are the same rules as the builder;
+     the builder stays the final word (it also checks that prop assets exist). -->
+<style>
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #111; background: #eef1f4; display: grid; grid-template-columns: 300px 1fr; height: 100vh; }
+  aside { padding: 12px; overflow: auto; background: #fff; border-right: 1px solid #d8dde3; }
+  main { display: grid; grid-template-rows: 1fr auto; min-width: 0; }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  fieldset { border: 1px solid #d8dde3; border-radius: 8px; margin: 0 0 10px; padding: 8px; }
+  legend { font-weight: 600; } label { display: block; margin: 4px 0; } input[type=number] { width: 64px; }
+  button { min-height: 36px; padding: 6px 12px; border: 0; border-radius: 6px; background: #2f6fde; color: #fff; font: 600 13px system-ui; cursor: pointer; margin: 2px 0; }
+  button.secondary { background: #e3e8ee; color: #111; }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  #problems { margin: 0; padding-left: 18px; color: #b3261e; } #problems.ok { color: #1b6e20; list-style: none; padding: 0; }
+  textarea { width: 100%; height: 160px; font: 12px ui-monospace, monospace; box-sizing: border-box; }
+  #status { padding: 6px 12px; background: #fff; border-top: 1px solid #d8dde3; }
+</style>
+</head>
+<body>
+<aside>
+  <h1 style="font-size:18px;margin:0 0 8px">Blockout editor</h1>
+  <fieldset><legend>Tool</legend>
+    <label><input type="radio" name="tool" value="piece" checked> Add a piece</label>
+    <label><input type="radio" name="tool" value="spawn"> Place spawn</label>
+    <label><input type="radio" name="tool" value="goal"> Place goal</label>
+    <label><input type="radio" name="tool" value="prop"> Add a prop slot</label>
+    <label><input type="radio" name="tool" value="select"> Select (Delete removes, arrows move)</label>
+  </fieldset>
+  <fieldset><legend>Piece</legend>
+    <label>Type <select id="type"></select></label>
+    <label>Shape <select id="shape"><option>box</option><option>ramp</option><option>cylinder</option></select></label>
+    <label>Size (m) <input id="w" type="number" step="0.5" min="0.5" value="1"> × <input id="d" type="number" step="0.5" min="0.5" value="1"> × <input id="h" type="number" step="0.05" min="0.05" value="1"></label>
+    <label>Turn <select id="rot"><option>0</option><option>90</option><option>180</option><option>270</option></select>°</label>
+    <label>Prop asset <input id="asset" value="supply-crate" size="14"></label>
+  </fieldset>
+  <button id="delete" class="secondary" type="button">Delete selected</button>
+  <button id="new" class="secondary" type="button">New empty plan</button>
+  <h2 style="font-size:15px;margin:12px 0 4px">Checks</h2>
+  <ul id="problems"></ul>
+  <h2 style="font-size:15px;margin:12px 0 4px">blockout.json</h2>
+  <textarea id="out" aria-label="The plan as blockout.json" readonly></textarea>
+  <button id="copy" type="button">Copy</button> <button id="download" type="button">Download</button>
+</aside>
+<main>
+  <canvas id="view" aria-label="The level from above: click to place, a grid every half metre"></canvas>
+  <div id="status" aria-live="polite">Loading…</div>
+</main>
+<script type="module">
+// The same colours and rules as tools/blender/blockout.py.
+const COLOURS = { floor: "#9AA5B1", wall: "#5F6B7A", platform: "#D6B85A", ramp: "#7FA7D9", cover: "#B07A5A", prop: "#6FAF6F", hazard: "#D9544D" };
+const SHAPES = ["box", "ramp", "cylinder"];
+const NAME = /^[A-Za-z0-9_-]+$/;
+const $ = (id) => document.getElementById(id);
+for (const t of Object.keys(COLOURS)) $("type").append(new Option(t, t));
+$("type").value = "cover";
+
+let plan = { grid: 0.5, bounds: [12, 12], pieces: [], markers: [], props: [] };
+let selected = null; // { kind: "pieces" | "markers" | "props", index }
+const snap = (v) => Math.round(v / (plan.grid / 2)) * (plan.grid / 2);
+const footprint = (p) => {
+  let [w, d] = p.size;
+  if ((p.rot || 0) % 180 === 90) [w, d] = [d, w];
+  return [p.at[0] - w / 2, p.at[0] + w / 2, p.at[1] - d / 2, p.at[1] + d / 2];
+};
+const inside = (pt, f, e = 1e-6) => f[0] - e <= pt[0] && pt[0] <= f[1] + e && f[2] - e <= pt[1] && pt[1] <= f[3] + e;
+const tops = () => { const t = { ground: 0 }; for (const p of plan.pieces) t[p.id] = (t[p.on || "ground"] ?? 0) + p.size[2]; return t; };
+// What a new thing at pt stands on: the highest flat top under it (ramps hold nothing), else the ground.
+function supportAt(pt) {
+  const t = tops();
+  let best = "ground";
+  for (const p of plan.pieces) if (p.shape !== "ramp" && inside(pt, footprint(p)) && t[p.id] >= (t[best] ?? 0)) best = p.id;
+  return best;
+}
+
+function validate() {
+  const out = [], ids = new Set();
+  for (const p of [...plan.pieces, ...plan.markers]) {
+    if (!NAME.test(p.id || "") || ids.has(p.id)) out.push(`plan: id "${p.id}" is empty, repeated or not a plain name`);
+    ids.add(p.id);
+  }
+  for (const p of plan.pieces) {
+    if (!SHAPES.includes(p.shape)) out.push(`plan: ${p.id} has an unknown shape`);
+    if (!COLOURS[p.type]) out.push(`plan: ${p.id} has an unknown type`);
+    if (![0, 90, 180, 270].includes(p.rot || 0)) out.push(`plan: ${p.id} rot must be 0, 90, 180 or 270`);
+    if (p.size.length !== 3 || Math.min(...p.size) <= 0) out.push(`plan: ${p.id} size must be three positive numbers`);
+  }
+  const [hw, hd] = [plan.bounds[0] / 2, plan.bounds[1] / 2];
+  const area = [-hw, hw, -hd, hd];
+  for (const p of plan.pieces) { const f = footprint(p); if (!inside([f[0], f[2]], area) || !inside([f[1], f[3]], area)) out.push(`in bounds: ${p.id} is outside ${plan.bounds} m`); }
+  for (const m of [...plan.markers, ...plan.props]) if (!inside(m.at, area)) out.push(`in bounds: ${m.id || m.asset} is outside ${plan.bounds} m`);
+  const step = plan.grid / 2, on = (v) => Math.abs(v / step - Math.round(v / step)) < 1e-6;
+  for (const p of plan.pieces) if (![...p.at, p.size[0], p.size[1]].every(on)) out.push(`on the grid: ${p.id} is not on the ${step} m half-grid`);
+  for (const m of [...plan.markers, ...plan.props]) if (!m.at.every(on)) out.push(`on the grid: ${m.id || m.asset} is not on the ${step} m half-grid`);
+  const byId = {};
+  for (const item of [...plan.pieces, ...plan.markers, ...plan.props]) {
+    const s = item.on || "ground";
+    if (s !== "ground") {
+      const base = byId[s];
+      if (!base) out.push(`supported: ${item.id || item.asset} stands on "${s}", which is not an earlier piece`);
+      else if (base.shape === "ramp") out.push(`supported: ${item.id || item.asset} stands on a ramp`);
+      else if (!inside(item.at, footprint(base))) out.push(`supported: ${item.id || item.asset} is not over "${s}"`);
+    }
+    if (plan.pieces.includes(item)) byId[item.id] = item;
+  }
+  const have = new Set(plan.markers.map((m) => m.id));
+  for (const r of ["spawn", "goal"]) if (!have.has(r)) out.push(`markers: no ${r} marker`);
+  return out;
+}
+
+// ---- drawing: x to the right, y up (Blender's ground plane), one canvas pixel per (scale) of a metre ----
+const cv = $("view"), g = cv.getContext("2d");
+let scale = 40, ox = 0, oy = 0;
+function layout() {
+  const r = cv.getBoundingClientRect();
+  cv.width = Math.round(r.width * devicePixelRatio);
+  cv.height = Math.round(r.height * devicePixelRatio);
+  scale = Math.min(cv.width / (plan.bounds[0] + 1), cv.height / (plan.bounds[1] + 1));
+  ox = cv.width / 2; oy = cv.height / 2;
+}
+const toPx = (x, y) => [ox + x * scale, oy - y * scale];
+const toWorld = (px, py) => [(px - ox) / scale, (oy - py) / scale];
+function draw() {
+  layout();
+  g.fillStyle = "#e9edf1"; g.fillRect(0, 0, cv.width, cv.height);
+  const [x0, y0] = toPx(-plan.bounds[0] / 2, plan.bounds[1] / 2);
+  g.fillStyle = "#fff"; g.fillRect(x0, y0, plan.bounds[0] * scale, plan.bounds[1] * scale);
+  g.strokeStyle = "#dfe4ea"; g.lineWidth = 1;
+  for (let x = -plan.bounds[0] / 2; x <= plan.bounds[0] / 2 + 1e-9; x += plan.grid / 2) { const [px] = toPx(x, 0); g.beginPath(); g.moveTo(px, y0); g.lineTo(px, y0 + plan.bounds[1] * scale); g.stroke(); }
+  for (let y = -plan.bounds[1] / 2; y <= plan.bounds[1] / 2 + 1e-9; y += plan.grid / 2) { const [, py] = toPx(0, y); g.beginPath(); g.moveTo(x0, py); g.lineTo(x0 + plan.bounds[0] * scale, py); g.stroke(); }
+  const t = tops();
+  plan.pieces.forEach((p, i) => {
+    const f = footprint(p), [ax, ay] = toPx(f[0], f[3]);
+    g.globalAlpha = 0.55 + Math.min(0.45, t[p.id] / 4);
+    g.fillStyle = COLOURS[p.type] || "#999";
+    if (p.shape === "cylinder") { const [cx, cy] = toPx(...p.at); g.beginPath(); g.arc(cx, cy, p.size[0] / 2 * scale, 0, Math.PI * 2); g.fill(); }
+    else g.fillRect(ax, ay, (f[1] - f[0]) * scale, (f[3] - f[2]) * scale);
+    g.globalAlpha = 1;
+    if (p.shape === "ramp") { // an arrow up the slope
+      const a = ((p.rot || 0) + 90) * Math.PI / 180, [cx, cy] = toPx(...p.at), L = Math.min(p.size[0], p.size[1]) * scale * 0.35;
+      g.strokeStyle = "#1d2a3a"; g.lineWidth = 2; g.beginPath(); g.moveTo(cx - Math.cos(a) * L, cy + Math.sin(a) * L); g.lineTo(cx + Math.cos(a) * L, cy - Math.sin(a) * L); g.stroke();
+    }
+    if (selected?.kind === "pieces" && selected.index === i) { g.strokeStyle = "#111"; g.lineWidth = 3; g.strokeRect(ax, ay, (f[1] - f[0]) * scale, (f[3] - f[2]) * scale); }
+  });
+  const dot = (m, colour, label, sel) => {
+    const [cx, cy] = toPx(...m.at);
+    g.fillStyle = colour; g.beginPath(); g.arc(cx, cy, Math.max(6, scale * 0.22), 0, Math.PI * 2); g.fill();
+    if (sel) { g.strokeStyle = "#111"; g.lineWidth = 3; g.stroke(); }
+    g.fillStyle = "#111"; g.font = `${Math.max(11, scale * 0.28)}px system-ui`; g.fillText(label, cx + scale * 0.3, cy - scale * 0.3);
+  };
+  plan.markers.forEach((m, i) => dot(m, m.id === "goal" ? "#f2b705" : "#2f6fde", m.id, selected?.kind === "markers" && selected.index === i));
+  plan.props.forEach((m, i) => dot(m, "#6FAF6F", m.asset, selected?.kind === "props" && selected.index === i));
+}
+
+function refresh() {
+  const problems = validate();
+  $("problems").className = problems.length ? "" : "ok";
+  $("problems").innerHTML = problems.length ? problems.map((p) => `<li>${p.replace(/[&<]/g, (c) => ({ "&": "&amp;", "<": "&lt;" })[c])}</li>`).join("") : "<li>Every check passes.</li>";
+  $("out").value = JSON.stringify(plan, null, 2);
+  $("status").textContent = `${plan.pieces.length} pieces, ${plan.markers.length} markers, ${plan.props.length} prop slots · ${problems.length ? `${problems.length} problem(s)` : "ready to build"}`;
+  draw();
+}
+
+function pick(pt) {
+  const hit = (list, kind, r) => { for (let i = list.length - 1; i >= 0; i--) if (r(list[i])) return { kind, index: i }; return null; };
+  const near = (m) => Math.hypot(m.at[0] - pt[0], m.at[1] - pt[1]) < 0.4;
+  return hit(plan.markers, "markers", near) || hit(plan.props, "props", near) || hit(plan.pieces, "pieces", (p) => inside(pt, footprint(p)));
+}
+function nextId(type) { let n = 1; while ([...plan.pieces, ...plan.markers].some((p) => p.id === `${type}_${n}`)) n++; return `${type}_${n}`; }
+
+cv.addEventListener("pointerdown", (e) => {
+  const r = cv.getBoundingClientRect();
+  const raw = toWorld((e.clientX - r.left) * devicePixelRatio, (e.clientY - r.top) * devicePixelRatio);
+  const pt = [snap(raw[0]), snap(raw[1])];
+  const tool = document.querySelector("input[name=tool]:checked").value;
+  if (tool === "select") selected = pick(raw);
+  else if (tool === "piece") {
+    const piece = { id: nextId($("type").value), type: $("type").value, shape: $("shape").value, at: pt,
+      size: [Number($("w").value), Number($("d").value), Number($("h").value)], on: supportAt(pt) };
+    if (Number($("rot").value)) piece.rot = Number($("rot").value);
+    plan.pieces.push(piece);
+    selected = { kind: "pieces", index: plan.pieces.length - 1 };
+  } else if (tool === "spawn" || tool === "goal") {
+    plan.markers = plan.markers.filter((m) => m.id !== tool);
+    plan.markers.push({ id: tool, at: pt, on: supportAt(pt) });
+    selected = { kind: "markers", index: plan.markers.length - 1 };
+  } else {
+    plan.props.push({ asset: $("asset").value.trim() || "supply-crate", at: pt, on: supportAt(pt), ...(Number($("rot").value) ? { rot: Number($("rot").value) } : {}) });
+    selected = { kind: "props", index: plan.props.length - 1 };
+  }
+  refresh();
+});
+function removeSelected() {
+  if (!selected) return;
+  const gone = plan[selected.kind][selected.index];
+  plan[selected.kind].splice(selected.index, 1);
+  // Things that stood on a removed piece fall to whatever is under them now.
+  if (selected.kind === "pieces") for (const x of [...plan.pieces, ...plan.markers, ...plan.props]) if (x.on === gone.id) x.on = supportAt(x.at);
+  selected = null;
+  refresh();
+}
+$("delete").addEventListener("click", removeSelected);
+addEventListener("keydown", (e) => {
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLTextAreaElement) return;
+  if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removeSelected(); }
+  const mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+  if (mv && selected) {
+    e.preventDefault();
+    const item = plan[selected.kind][selected.index];
+    item.at = [snap(item.at[0] + mv[0] * plan.grid / 2), snap(item.at[1] + mv[1] * plan.grid / 2)];
+    refresh();
+  }
+});
+$("new").addEventListener("click", () => { plan = { grid: 0.5, bounds: [12, 12], pieces: [{ id: "floor", type: "floor", shape: "box", at: [0, 0], size: [12, 12, 0.2], on: "ground" }], markers: [], props: [] }; selected = null; refresh(); });
+$("copy").addEventListener("click", async () => { await navigator.clipboard?.writeText($("out").value).catch(() => {}); $("status").textContent = "Copied blockout.json"; });
+$("download").addEventListener("click", () => {
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([$("out").value + "\n"], { type: "application/json" })), download: "blockout.json" });
+  a.click();
+});
+addEventListener("resize", draw);
+
+// Read-only view for tools/check_editor.mjs.
+Object.defineProperty(window, "editor", { value: Object.freeze({
+  get plan() { return JSON.parse(JSON.stringify(plan)); }, get problems() { return validate(); },
+  toScreen(x, y) { const r = cv.getBoundingClientRect(), [px, py] = toPx(x, y); return [r.left + px / devicePixelRatio, r.top + py / devicePixelRatio]; },
+}) });
+
+const name = new URLSearchParams(location.search).get("plan") || "arena-blockout";
+try {
+  const res = await fetch(`assets-src/blender/${encodeURIComponent(name)}/blockout.json`);
+  if (!res.ok) throw new Error(`${res.status}`);
+  plan = await res.json();
+  for (const k of ["pieces", "markers", "props"]) plan[k] ||= [];
+} catch (e) { $("status").textContent = `Could not open ${name} (${e.message}): starting empty`; $("new").click(); }
+refresh();
+window.editorReady = true;
+</script>
+</body>
+</html>
