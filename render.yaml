@@ -1,0 +1,11 @@
+# Render "Blueprint": puts the read-only web address online. Render makes the password (GHOST_TOKEN) itself.
+services:
+  - type: web
+    name: ghost-mcp
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node src/cli.mjs web --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GHOST_TOKEN
+        generateValue: true

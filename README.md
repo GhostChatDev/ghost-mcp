@@ -48,9 +48,14 @@ Without MCP: `node ~/ghost-mcp/src/cli.mjs tools`, then `node ~/ghost-mcp/src/cl
 
 ## Web address (read-only)
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/GhostChatDev/ghost-mcp)
+
+The button uses `render.yaml`. Afterwards, copy `GHOST_TOKEN` from the service's Environment page. The address to give a web
+app is the service's address plus `/mcp`, with that token.
+
 `node src/cli.mjs web` serves the five read tools at `http://127.0.0.1:8787/mcp`. For other computers it needs a password:
 `GHOST_TOKEN=<16 characters or more> node src/cli.mjs web --host 0.0.0.0`, behind HTTPS from your host. It cannot write
-or run anything. Anyone with the password can read every bundled skill. It is not hosted anywhere yet.
+or run anything. Anyone with the password can read every bundled skill.
 
 ## Safety
 
