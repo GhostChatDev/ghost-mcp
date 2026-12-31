@@ -19,9 +19,10 @@ files such as PDFs, Word files, tables and slides.
 | `skills/7-files-and-everyday/` | PDF, Word, tables, slides, CVs, invoices, summaries, checking facts |
 | `skills/ghost-cinematics/` | short 3D scenes for the web, from brief to video |
 | `skills/ghost-inspect/` | studying software you are allowed to study, and planning an own one |
+| `skills/ghost-web-apps/` | looks, phones, bugs and tests for websites (copied, see its README) |
 
 The game skills moved to https://github.com/GhostChatDev/ghost-game-skills on 26 December 2026. Skills for apps, servers and databases
-are in https://github.com/GhostChatDev/ghost-app-skills, and so are the web skills that were also here. `docs/checks*.md` and `docs/verification.md` were
+are in https://github.com/GhostChatDev/ghost-app-skills. `completebuildplan.md`, `docs/checks*.md` and `docs/verification.md` were
 written before that and still speak of the game skills.
 
 ## Checks

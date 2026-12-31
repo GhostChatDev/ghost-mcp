@@ -20,7 +20,7 @@ Find the line that fits, read those skills in that order, and nothing else. Skip
 | A video that teaches coding | `explainer-script`, `coding-lesson-video` |
 | Numbers or maps that move | `charts-and-maps-that-move` |
 | **Motion:** titles, logo, loops, GIFs | `motion-basics`, `titles-and-text-motion`, `logo-motion-and-loops` |
-| Motion in an app or a page | `motion-basics`, `motion-for-apps-and-sites` (libraries anime.js and Motion: ghost-app-skills) |
+| Motion in an app or a page | `motion-basics`, `motion-for-apps-and-sites`, `animejs-motion` or `motion-ui` |
 | A 3D scene for the web, an intro | `scene-director`, `shot-timeline`, `threejs-film-scene`, `look-inspector`, `render-producer` |
 | **A song or music** | `music-and-song-prompts` |
 | Sound effects, a mix, a podcast | `sound-effects-and-mix`, `podcast-and-audio-stories` |
@@ -30,8 +30,9 @@ Find the line that fits, read those skills in that order, and nothing else. Skip
 | A CV, an invoice, a form | `cv-and-letters`, `invoices-forms-and-lists`, then `pdf-files` |
 | A text, a post, a plan | `words-that-work`, `plan-anything` |
 | Long files made short, facts checked | `long-files-to-short`, `look-it-up-and-check` |
+| A website's look, or a look through an app | `frontend-design`, `mobile-native`, `break-ui`, `webapp-testing` |
 
-Games: the repository `ghost-game-skills`. Apps, websites, servers and databases (also a website's look, phone fixes and browser tests): the repository `ghost-app-skills`.
+Games: the repository `ghost-game-skills`. Apps, servers and databases: the repository `ghost-app-skills`.
 
 ## Rules
 

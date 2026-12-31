@@ -98,7 +98,7 @@ A 10 gets sent without a change, and the answer comes the same day. Mend the low
 ## Works well with
 
 `idea-finder` when it is not clear what to say, `plan-anything` for when to send it, `explainer-script` and `voice-over-and-captions` for spoken words,
-`thumbnails-posters-and-covers` for words on a picture, `titles-and-text-motion` for words that move, `frontend-design` in ghost-app-skills for a page around them.
+`thumbnails-posters-and-covers` for words on a picture, `titles-and-text-motion` for words that move, `frontend-design` in `skills/ghost-web-apps` for a page around them.
 
 Tried here: the script with Python 3.13 and Pillow 13.0; the bike texts and the after texts were run through it. It knows English only, and cannot tell whether a fact is true.
 Not tried: sending these texts to real people, other languages.

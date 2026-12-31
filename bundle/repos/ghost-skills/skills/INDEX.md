@@ -34,9 +34,11 @@ Made by `python3 check.py index`. Which ones to read for your task: `AGENTS.md`.
 
 | Skill | What for |
 |---|---|
+| [`animejs-motion`](3-motion/animejs-motion/SKILL.md) | Builds sequences in a web page with one timeline: a line that draws itself, letters that rise one by one, a title |
 | [`logo-motion-and-loops`](3-motion/logo-motion-and-loops/SKILL.md) | Moves a logo in 2 to 4 seconds and makes loops, stickers and GIFs whose end runs into the start without a jump |
 | [`motion-basics`](3-motion/motion-basics/SKILL.md) | Makes things move with weight instead of sliding like cardboard: how long, how fast, what goes first, when to rest |
 | [`motion-for-apps-and-sites`](3-motion/motion-for-apps-and-sites/SKILL.md) | Gives apps and websites good motion: presses, lists, sheets, page changes, loading and scrolling |
+| [`motion-ui`](3-motion/motion-ui/SKILL.md) | Makes screens in a React or Vue app move well: a card grows into a page, panels come and go, lists make room |
 | [`threejs-film-scene`](3-motion/threejs-film-scene/SKILL.md) | Builds a small 3D scene for a web page, an intro or a video: a thing on a table, good light, a slow camera |
 | [`titles-and-text-motion`](3-motion/titles-and-text-motion/SKILL.md) | Moving titles, name lines and spoken words for videos: what to write, how it moves, how long it must stand |
 
@@ -100,3 +102,15 @@ Made by `python3 check.py index`. Which ones to read for your task: `AGENTS.md`.
 | [`implementation-planner`](ghost-inspect/implementation-planner/SKILL.md) | Turn a supported feature report into an original implementation brief with required behaviour, optional choices, acceptance criteria, dependencies, unknowns and ordered tasks |
 | [`target-router`](ghost-inspect/target-router/SKILL.md) | Start a software investigation: pick the target, one question, the operating mode and the method, and check authorisation and tools |
 | [`verification-reviewer`](ghost-inspect/verification-reviewer/SKILL.md) | Compare declared requirements with the checks that actually ran, and report each as passed, failed, not run or blocked |
+
+## ghost-web-apps
+
+| Skill | What for |
+|---|---|
+| [`break-ui`](ghost-web-apps/break-ui/SKILL.md) | Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it b |
+| [`code-review`](ghost-web-apps/code-review/SKILL.md) | Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating iss |
+| [`diagnosing-bugs`](ghost-web-apps/diagnosing-bugs/SKILL.md) | Diagnosis loop for hard bugs and performance regressions |
+| [`frontend-design`](ghost-web-apps/frontend-design/SKILL.md) | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one |
+| [`mobile-native`](ghost-web-apps/mobile-native/SKILL.md) | Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser" from something that feels installed |
+| [`security-best-practices`](ghost-web-apps/security-best-practices/SKILL.md) | Perform language and framework specific security best-practice reviews and suggest improvements |
+| [`webapp-testing`](ghost-web-apps/webapp-testing/SKILL.md) | Toolkit for interacting with and testing local web applications using Playwright |

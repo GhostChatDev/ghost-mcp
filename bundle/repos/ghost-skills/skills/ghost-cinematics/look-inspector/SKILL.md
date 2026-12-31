@@ -18,7 +18,7 @@ loop at 3 rounds, and never claim a fix worked without a new screenshot.
 - After any visual change to a cinematic scene, before `render-producer`
   exports anything.
 - Engine and browser habits come from
-  `webapp-testing` (in ghost-app-skills) — use its console
+  `../../ghost-web-apps/webapp-testing/SKILL.md` — use its console
   capture, software-WebGL flags and phone-width checks by reference;
   this skill does not restate them and adds only what cinematics need.
 

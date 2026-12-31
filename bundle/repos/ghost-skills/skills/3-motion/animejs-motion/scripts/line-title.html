@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- A title that is drawn: one line becomes a kettle, letters rise, steam goes up. 4.6 seconds, one tap skips it.
+     Beside this file belongs anime.umd.min.js: npm install animejs@5.1.0, then copy node_modules/animejs/dist/bundles/anime.umd.min.js
+     Film it with film.mjs of the skill titles-and-text-motion. -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>The slow kettle</title>
+<style>
+  html,body{margin:0;height:100%;background:#17323a;color:#f6e7c8}
+  main{height:100%;display:grid;place-content:center;justify-items:center;gap:3vmin}
+  svg{width:46vmin} path{fill:none;stroke:#f2a65a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  h1{margin:0;font:700 11vmin/1 Georgia,serif} p{margin:0;font:500 4vmin/1.3 system-ui,sans-serif}
+</style>
+<main>
+  <svg viewBox="0 0 220 170" aria-hidden="true">
+    <path class="line" d="M20 150H190M48 148C24 120 30 74 74 66H124C160 72 168 118 150 148M150 96C170 96 172 70 196 66M66 66C64 20 138 20 134 66"/>
+    <path class="steam" d="M200 52C190 40 210 32 200 18"/>
+  </svg>
+  <h1 aria-label="The slow kettle"><span aria-hidden="true">The slow kettle</span></h1>
+  <p>Tea room, open when it is ready</p>
+</main>
+<script src="anime.umd.min.js"></script>
+<script>
+  const { createTimeline, splitText, stagger, svg } = anime
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, filming = new URLSearchParams(location.search).has('film')
+  const letters = splitText('h1 span', { chars: true }).chars
+  // All times are milliseconds. The third value is the place on the timeline.
+  const tl = createTimeline({ autoplay: false })
+    .add(svg.createDrawable('.line'), { draw: ['0 0', '0 1'], duration: 1100, ease: 'inOut(3)' }, 200)
+    .add(letters, { opacity: [0, 1], y: ['.35em', 0], duration: 300, delay: stagger(40), ease: 'out(4)' }, 900)
+    .add('p', { opacity: [0, 1], duration: 350, ease: 'linear' }, 1900)
+    .add(svg.createDrawable('.steam'), { draw: ['0 0', '0 1', '1 1'], duration: 1400, ease: 'inOut(2)' }, 2100)
+  const LENGTH = 4.6
+  window.film = { length: LENGTH, fps: 30, width: innerWidth, height: innerHeight, seek: t => tl.seek(t * 1000), ready: document.fonts.ready }
+  if (calm) tl.seek(tl.duration)            // less motion: the finished picture, at once
+  else if (!filming) { tl.play(); onclick = () => tl.seek(tl.duration) }     // one tap skips it
+</script>

@@ -128,7 +128,7 @@ A 10 is a stranger using it for their own dinner. Mend the weakest first, then l
 ## Works well with
 
 `idea-finder` when none of these fits, `plan-anything` for the week, `words-that-work` for the name and the first line, `thumbnails-posters-and-covers` for the store picture,
-`short-video-people-finish` to show it. In ghost-app-skills: `frontend-design` for the look, `mobile-native` for the phone, `security-best-practices` before others' data goes in.
+`short-video-people-finish` to show it. In the pack `skills/ghost-web-apps`: `frontend-design` for the look, `mobile-native` for the phone, `security-best-practices` before others' data goes in.
 
 Tried here: only A5 is built, in Chromium, sums checked on 300 made-up meals. What you type is kept on the device when
 the file comes from a web address; opened as a plain file it was sometimes gone after a reload. Not tried: the other 59, a real phone, a real dinner, prices, whether an idea or a name is already taken.
