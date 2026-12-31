@@ -3,54 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ghost-mcp</title>
-<meta name="description" content="One MCP server for the Ghost skills, game starters, sound, 3D and checks.">
+<title>ghost-mcp: your coding app uses your Ghost skills</title>
+<meta name="description" content="One MCP server that lets a coding app find 268 guides, start browser games, make sounds and 3D models, and check the result.">
+<meta property="og:title" content="ghost-mcp">
+<meta property="og:description" content="Ask your coding app in plain words. It opens the right Ghost guide or tool itself.">
+<meta property="og:url" content="https://ghostchatdev.github.io/ghost-mcp/">
+<meta name="theme-color" content="#12283a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230f7c80' d='M4 30V14a12 12 0 0 1 24 0v16l-4-3-4 3-4-3-4 3-4-3z'/%3E%3C/svg%3E">
 <style>
-  :root { --bg:#12151c; --card:#1b202b; --line:#2e3646; --text:#eef1f6; --muted:#a9b3c4; --accent:#5fc7c9; }
+  :root { --mist:#e8eff1; --paper:#fbfdfd; --ink:#12283a; --soft:#46606f; --teal:#0b6e72; --lamp:#ffd46b; --line:#c3d3d8;
+    --head: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
-  h1 { font-size: 40px; line-height: 1.2; margin: 0 0 8px; }
-  h2 { font-size: 22px; margin: 48px 0 12px; }
-  p.lead { color: var(--muted); margin: 0 0 24px; }
-  a { color: var(--accent); }
-  .button { display: inline-block; background: var(--accent); color: #0b1416; font-weight: 600; text-decoration: none; padding: 10px 18px; border-radius: 8px; margin: 0 8px 8px 0; }
-  pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
-  code { font-family: ui-monospace, Menlo, Consolas, monospace; }
-  table { width: 100%; border-collapse: collapse; }
-  td { border-bottom: 1px solid var(--line); padding: 10px 8px; vertical-align: top; }
-  td:first-child { font-weight: 600; width: 30%; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--mist); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.12; letter-spacing: -0.015em; }
+  h1 { font-size: clamp(36px, 7vw, 60px); margin: 0 0 16px; }
+  h2 { font-size: clamp(26px, 4vw, 34px); margin: 0 0 20px; }
+  h3 { font-size: 20px; margin: 0 0 6px; }
+  p { margin: 0 0 16px; max-width: 62ch; }
+  a { color: var(--teal); }
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .night :focus-visible { outline-color: var(--lamp); }
+  header { display: flex; align-items: center; gap: 10px; padding-top: 20px; font: 700 20px var(--head); }
+  header a { margin-left: auto; font: 16px system-ui, sans-serif; min-height: 44px; display: flex; align-items: center; }
+  .hero { display: grid; gap: 32px; padding-block: 40px 72px; align-items: center; }
+  .hero p { font-size: 20px; color: var(--soft); }
+  .main { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 650; text-decoration: none; transition: transform .12s; }
+  .main:active, button:active { transform: scale(.97); }
+  small { display: block; color: var(--soft); margin-top: 10px; }
+  .night { background: var(--ink); color: #eaf3f5; border-radius: 28px; padding: 24px; min-width: 0; }
+  .night h2 { font-size: 20px; margin-bottom: 14px; }
+  .asks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  button { font: inherit; cursor: pointer; transition: transform .12s; }
+  .asks button, .apps button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #47667a; background: transparent; color: inherit; }
+  .asks button[aria-pressed=true] { background: var(--lamp); border-color: var(--lamp); color: var(--ink); font-weight: 650; }
+  .answer { min-height: 158px; border-top: 1px solid #2f4a5f; padding-top: 18px; }
+  .answer strong { display: block; font: 700 26px var(--head); color: var(--lamp); overflow-wrap: anywhere; }
+  .answer span { display: block; margin-top: 6px; }
+  .answer em { display: block; margin-top: 14px; font-style: normal; color: #a9c2cc; font-size: 15px; }
+  .in { animation: in .24s ease-out; }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+  section { padding: 56px 0; }
+  .paper { background: var(--paper); }
+  .can { display: grid; gap: 28px 40px; }
+  .can p { color: var(--soft); margin: 0; }
+  ol { padding-left: 22px; } ol li { margin-bottom: 18px; }
+  .apps { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .apps button { border-color: var(--line); }
+  .apps button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .code { position: relative; }
+  pre { background: var(--ink); color: #eaf3f5; border-radius: 16px; padding: 56px 18px 18px; overflow-x: auto; font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; margin: 0; }
+  .copy { position: absolute; top: 8px; right: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--lamp); color: var(--ink); font-weight: 650; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 650; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; list-style: none; }
+  summary::after { content: "+"; font-size: 24px; color: var(--teal); }
+  details[open] summary::after { content: "−"; }
+  summary::-webkit-details-marker { display: none; }
+  footer { padding-block: 40px 64px; }
+  @media (min-width: 880px) { .hero { grid-template-columns: 1fr 1fr; } .can { grid-template-columns: 1fr 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
+<header class="wrap">
+  <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path fill="#0b6e72" d="M4 30V14a12 12 0 0 1 24 0v16l-4-3-4 3-4-3-4 3-4-3z"/><circle cx="12" cy="14" r="2.6" fill="#fff"/><circle cx="20" cy="14" r="2.6" fill="#fff"/></svg>
+  ghost-mcp
+  <a href="https://github.com/GhostChatDev/ghost-mcp">View on GitHub</a>
+</header>
+
 <main>
-  <h1>ghost-mcp</h1>
-  <p class="lead">Plug the Ghost skills and tools into your AI coding app. Ask in plain words; it finds the right guide, starts games, makes sounds and 3D models, and checks the result.</p>
-  <a class="button" href="https://github.com/GhostChatDev/ghost-mcp">View on GitHub</a>
+  <div class="wrap hero">
+    <div>
+      <h1>Your coding app can open your Ghost skills.</h1>
+      <p>Ask in plain words. ghost-mcp finds the guide or runs the tool, inside the project folder you choose.</p>
+      <a class="main" href="#install">Install ghost-mcp</a>
+      <small>Needs Node 22 and Git on your computer.</small>
+    </div>
+    <div class="night">
+      <h2>Try asking</h2>
+      <div class="asks" role="group" aria-label="Example requests">
+        <button aria-pressed="true" data-skill="fast-pages" data-why="Find why a page is slow and fix it.">My website is slow</button>
+        <button aria-pressed="false" data-skill="feel-tricks" data-why="Small fixes that make moves feel right.">My jump feels floaty</button>
+        <button aria-pressed="false" data-skill="payments-with-stripe" data-why="Take money in an app or shop with Stripe.">Add Stripe subscriptions</button>
+        <button aria-pressed="false" data-skill="game-sounds" data-why="Makes game sound effects from numbers alone, as WAV files.">Coin and jump sounds</button>
+        <button aria-pressed="false" data-skill="cv-and-letters" data-why="A CV and letter from what the person really did.">Write my CV</button>
+      </div>
+      <div class="answer" aria-live="polite">
+        <div id="answer"><strong>fast-pages</strong><span>Find why a page is slow and fix it.</span></div>
+        <em>Real first answers from ghost-mcp. It is not always right: see the questions below.</em>
+      </div>
+    </div>
+  </div>
 
-  <h2>What is inside</h2>
-  <table>
-    <tr><td>Skills</td><td>268 guides for games, apps, media and 3D</td></tr>
-    <tr><td>Projects</td><td>14 browser game starters, specs, checks, packaging</td></tr>
-    <tr><td>Making</td><td>Sound, music, simple pictures and short videos from code</td></tr>
-    <tr><td>3D</td><td>Levels and imported models with Blender</td></tr>
-  </table>
+  <section class="paper">
+    <div class="wrap">
+      <h2>What your app can do with it</h2>
+      <div class="can">
+        <div><h3>Read 268 guides</h3><p>Games, apps, media and 3D. It reads only the one the step needs.</p></div>
+        <div><h3>Start and check a game</h3><p>14 browser game starters. It plays the game in a hidden browser and reports what passed.</p></div>
+        <div><h3>Make files from code</h3><p>Sound effects, music, simple pictures and short videos, without a paid model.</p></div>
+        <div><h3>Build 3D with Blender</h3><p>Levels from a plan, and outside models cut to size, with their licence recorded.</p></div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Install on your computer</h2>
-  <p>Needs Node 22 or newer and Git.</p>
-  <pre><code>git clone https://github.com/GhostChatDev/ghost-mcp "$HOME/ghost-mcp"
+  <section id="install">
+    <div class="wrap">
+      <h2>Install it</h2>
+      <ol>
+        <li>Pick your app.
+          <div class="apps" role="group" aria-label="Your coding app">
+            <button aria-pressed="true" data-app="claude-code">Claude Code</button><button aria-pressed="false" data-app="claude-desktop">Claude Desktop</button><button aria-pressed="false" data-app="cursor">Cursor</button><button aria-pressed="false" data-app="vscode">VS Code</button><button aria-pressed="false" data-app="codex">Codex</button><button aria-pressed="false" data-app="gemini">Gemini CLI</button><button aria-pressed="false" data-app="opencode">OpenCode</button><button aria-pressed="false" data-app="windsurf">Windsurf</button>
+          </div>
+        </li>
+        <li>Run this in a terminal. Change <code>/full/path/my-project</code> to your own project folder.
+          <div class="code"><button class="copy" type="button">Copy</button>
+<pre><code id="cmd">git clone https://github.com/GhostChatDev/ghost-mcp "$HOME/ghost-mcp"
 cd "$HOME/ghost-mcp"
 npm ci --omit=dev
-node src/cli.mjs install cursor --project "/full/path/my-project" --write</code></pre>
-  <p>Use your own app instead of <code>cursor</code>: <code>claude-code</code>, <code>claude-desktop</code>, <code>vscode</code>, <code>codex</code>, <code>gemini</code>, <code>opencode</code>, <code>windsurf</code> or <code>all</code>. Restart the app afterwards.</p>
+node src/cli.mjs install <span id="app">claude-code</span> --project "/full/path/my-project" --write</code></pre></div>
+        </li>
+        <li>Restart your app. If it asks you to approve the server or trust the folder, say yes.</li>
+      </ol>
+      <p>Extras only when you need them: <code>npx playwright install chromium</code> for game checks, <code>node src/cli.mjs setup-blender</code> for 3D (about 1 GB), and ffmpeg for video.</p>
+    </div>
+  </section>
 
-  <h2>For web apps</h2>
-  <p>A web app needs a running server with an <code>https://</code> address. <strong>This page is not that address.</strong> You can run your own, which only finds and reads skills:</p>
-  <a class="button" href="https://render.com/deploy?repo=https://github.com/GhostChatDev/ghost-mcp">Deploy to Render</a>
-  <p>Then give your web app the service's address plus <code>/mcp</code>, and the <code>GHOST_TOKEN</code> from its Environment page.</p>
-
-  <h2>More</h2>
-  <p>Full list of tools, safety rules and limits: <a href="https://github.com/GhostChatDev/ghost-mcp#readme">README</a>.</p>
+  <section class="paper">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Will it change my files?</summary><p>It writes only inside the project folder you give it, and does not overwrite files that are there. The installer adds one entry to your app's settings and keeps a backup.</p></details>
+      <details><summary>Does it work in a web chat app?</summary><p>Only with a server of your own, which finds and reads skills and makes no files. <a href="https://render.com/deploy?repo=https://github.com/GhostChatDev/ghost-mcp">Deploy it to Render</a>, then give the app the service's address plus <code>/mcp</code> and the <code>GHOST_TOKEN</code>. This page is not that address.</p></details>
+      <details><summary>Does it always pick the right skill?</summary><p>No. In a test with requests written by someone who had not seen its matching phrases, the right skill was named 75 times out of 99. When the first answer is wrong, ask your app to list the skills.</p></details>
+      <details><summary>Which apps were tried?</summary><p>OpenCode connected to it. Claude Code, Codex and Gemini CLI read the settings. Cursor, VS Code, Claude Desktop and Windsurf have not been tried yet.</p></details>
+    </div>
+  </section>
 </main>
+
+<footer class="wrap">
+  <a class="main" href="#install">Install ghost-mcp</a>
+  <small>Code, safety rules and limits: <a href="https://github.com/GhostChatDev/ghost-mcp#readme">README on GitHub</a>.</small>
+</footer>
+
+<script>
+  const press = (group, b) => group.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  document.querySelector(".asks").onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    press(e.currentTarget, b);
+    const box = document.getElementById("answer"), name = document.createElement("strong"), why = document.createElement("span");
+    name.textContent = b.dataset.skill; why.textContent = b.dataset.why;
+    box.replaceChildren(name, why); box.classList.remove("in"); void box.offsetWidth; box.classList.add("in");
+  };
+  document.querySelector(".apps").onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    press(e.currentTarget, b); document.getElementById("app").textContent = b.dataset.app;
+  };
+  document.querySelector(".copy").onclick = async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(document.getElementById("cmd").textContent); b.textContent = "Copied"; }
+    catch { getSelection().selectAllChildren(document.getElementById("cmd")); b.textContent = "Press copy keys"; }
+    setTimeout(() => (b.textContent = "Copy"), 2000);
+  };
+</script>
 </body>
 </html>

@@ -53,7 +53,7 @@ export function recommender(root, skills, data, asksText, areas = new Map()) {
   const kinds = new Map(pages.filter(([n]) => !n.includes("-")).map(([n]) => [stem(n), n]));
   const cues = new Set([...rows.flatMap((r) => r.groups.flat()), ...kinds.keys()]);
   const little = new Set(words("cant cannot anything everything old new up down the and are but for from has him his her its not off our out she too was who why you all any can did get got how one per put use way every when while because without over under again after before been being i"));
-  const says = (w) => !empty.has(w) && !little.has(w) && (w.length > 2 || /^(2d|3d|ui|ai|go)$/.test(w)); // does the word tell anything
+  const says = (w) => !empty.has(w) && !little.has(w) && (w.length > 2 || /^(2d|3d|ui|ai|go|cv)$/.test(w)); // does the word tell anything
   const asks_ = new Map(asksText.split("\n").map((l) => l.match(/^- `([a-z0-9-]+)`: (.*)$/)).filter(Boolean).map((m) => [m[1], m[2]]));
   const asks = new Map([...asks_].map(([n, a]) => [n, a.split(" / ").map(words)]));
   // how each of those is written, to say what a misspelled word was read as
